@@ -1,0 +1,5 @@
+# Alternative to Nginx — Caddy gets HTTPS automatically.
+nbhunter.2bd.net {
+    encode gzip
+    reverse_proxy 127.0.0.1:3000
+}

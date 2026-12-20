@@ -1,0 +1,22 @@
+# /etc/systemd/system/nbhunter.service
+# Runs the site as a system service, restarts on crash and on reboot.
+
+[Unit]
+Description=NB Hunter personal site (Next.js)
+After=network.target
+
+[Service]
+Type=simple
+User=www-data
+WorkingDirectory=/var/www/nbhunter
+Environment=NODE_ENV=production
+Environment=PORT=3000
+Environment=HOSTNAME=127.0.0.1
+Environment=DB_PATH=/var/www/nbhunter/data/nbhunter.db
+Environment=NEXT_PUBLIC_SITE_URL=https://nbhunter.2bd.net
+ExecStart=/usr/bin/npm start
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
