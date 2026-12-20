@@ -1,1 +1,247 @@
-# NB-Hunter
+# NB Hunter — এক জায়গায় সবকিছু
+
+**nbhunter.2bd.net**-এর জন্য বানানো ফুল-স্ট্যাক ওয়েবসাইট: একাডেমিক রেকর্ড, প্রজেক্ট, লেখালেখি, ব্যক্তিগত তথ্য এবং ভবিষ্যতের কোম্পানি — সব এক ড্যাশবোর্ড থেকে নিয়ন্ত্রণ করা যায়।
+
+> A full-stack personal platform: academic record, portfolio, writing and a company page — all editable from one admin panel. No CMS subscription, no third-party database, no vendor lock-in. One SQLite file holds everything.
+
+---
+
+## ১. দ্রুত শুরু (Quick start)
+
+```bash
+npm install
+npm run dev          # http://localhost:3000
+```
+
+প্রথমবার ব্রাউজারে `http://localhost:3000/admin` খুললে সাইট আপনাকে `/setup` পেজে নিয়ে যাবে — সেখানে **নিজের নাম, ইউজারনেম ও পাসওয়ার্ড** দিয়ে ওনার অ্যাকাউন্ট তৈরি করুন। ওই পাসওয়ার্ড আর কেউ রিসেট করতে পারবে না, তাই কোথাও লিখে রাখুন।
+
+অ্যাডমিন প্যানেল: `http://localhost:3000/admin`
+
+> ডেমো কনটেন্ট (কিছু নমুনা ডিগ্রি, প্রজেক্ট, নোট) আগে থেকেই দেওয়া আছে যাতে সাইটটা খালি না লাগে। অ্যাডমিন প্যানেল থেকে সব মুছে নিজের তথ্য বসিয়ে নিন — প্রতিটি সেকশনে "Delete" আছে।
+
+---
+
+## ২. কী কী আছে
+
+### পাবলিক সাইট
+| রুট | কী আছে |
+| --- | --- |
+| `/` | হিরো, "এখন কী করছি", ফিচার্ড প্রজেক্ট, একাডেমিক সারাংশ, সর্বশেষ লেখা, স্টুডিও CTA |
+| `/about` | বায়ো (Markdown), পূর্ণ টাইমলাইন, দক্ষতার বার |
+| `/academics` | ডিগ্রি/ফলাফল টাইমলাইন, সার্টিফিকেট, ক্যাটাগরি-ভিত্তিক স্কিল, একাডেমিক লেখা |
+| `/projects` | স্ট্যাটাস ফিল্টার (live / building / planned / archived) + প্রতিটির কেস-স্টাডি পেজ |
+| `/notes` | ক্যাটাগরি ফিল্টারসহ লেখার তালিকা, প্রতিটি নোটের আলাদা পেজ, prev/next |
+| `/company` | কোম্পানির ভিশন, সার্ভিস, রোডম্যাপ, প্রজেক্ট এনকোয়ারি |
+| `/contact` | মেসেজ ফর্ম → সরাসরি অ্যাডমিন ইনবক্সে |
+| `/cv` | প্রিন্ট/PDF-রেডি ওয়ান-পেজ সিভি |
+| `/search` | নোট ও প্রজেক্টের ভেতরে ফুল-টেক্সট খোঁজা |
+| `/feed.xml` | RSS ফিড |
+| `/sitemap.xml`, `/robots.txt` | SEO |
+
+### অ্যাডমিন
+- `/admin` — ড্যাশবোর্ড: কাউন্ট, আনরিড মেসেজ, ক্যাটাগরি চার্ট, কুইক অ্যাকশন
+- `/admin/notes`, `/projects`, `/education`, `/certifications`, `/skills`, `/services`, `/milestones` — সবই তৈরি (create), সম্পাদনা (edit), সরানো (reorder), মুছে ফেলা (delete) যায়
+- `/admin/messages` — ইনবক্স: read / unread / archive / delete, ইমেইল রিপ্লাই
+- `/admin/profile` — সাইটের নাম, ট্যাগলাইন, বায়ো, সোশ্যাল লিংক, কোম্পানির ভিশন
+- `/admin/backup` — পুরো ডেটার JSON ব্যাকআপ ডাউনলোড
+- `/login` — ওনার লগইন (scrypt হ্যাশ + HttpOnly কুকি সেশন, ৩০ দিন)
+
+### টেক স্ট্যাক
+- **Next.js 15** (App Router, Server Components, Server Actions)
+- **TypeScript** — strict mode
+- **SQLite** — Node 22-এর বিল্ট-ইন `node:sqlite`; কোনো নেটিভ মডিউল কম্পাইল করতে হয় না
+- **হাতে লেখা CSS** — কোনো Tailwind/UI লাইব্রেরি নেই, তাই সাইট হালকা ও সম্পূর্ণ নিয়ন্ত্রণে
+- **ডিজাইন ল্যাঙ্গুয়েজ** — "paper & ink" এডিটরিয়াল আর্কাইভ: ওয়ার্ম পেপার, হেয়ারলাইন রুল, নম্বরযুক্ত সেকশন, ইনডেক্স-রো, ক্রপ-মার্ক প্লেট, একটা ভের্মিলিয়ন অ্যাকসেন্ট। লাইট = Paper Edition, ডার্ক = Night Edition (একই জ্যামিতি, উল্টো রঙ)
+- **টাইপোগ্রাফি** — Archivo (variable, width+weight axis) · Instrument Serif italic · JetBrains Mono · Noto Sans Bengali
+- **কোনো ORM নেই**, ছোট `src/lib/db.ts` লেয়ার
+- Markdown রেন্ডারার নিজের লেখা (HTML আগে escape হয় — XSS নিরাপদ)
+
+---
+
+## ৩. ডেটা মডেল
+
+```
+profile      একটি সারি: ব্র্যান্ড, নাম, বায়ো, সোশ্যাল, কোম্পানির ভিশন
+education    প্রতিষ্ঠান, ডিগ্রি, বছর, ফলাফল, visible
+certifications  টাইটেল, ইস্যুয়ার, বছর, ভেরিফাই লিংক
+skills       নাম, ক্যাটাগরি, লেভেল (0–100)
+projects     টাইটেল, slug, summary, কেস-স্টাডি, stack, repo/live, status, featured
+notes        টাইটেল, slug, excerpt, body, tags, category, published
+services     সার্ভিস কার্ড
+milestones   টাইমলাইন (academic / work / company / personal)
+messages     কন্টাক্ট ফর্মের সব মেসেজ
+users        ওনার অ্যাকাউন্ট (scrypt হ্যাশ)
+sessions     লগইন সেশন (token + expiry)
+```
+
+ডেটাবেস ফাইল: `data/nbhunter.db` (WAL মোড)। `DB_PATH` এনভায়রনমেন্ট ভ্যারিয়েবল দিয়ে অন্য জায়গায় রাখতে পারেন।
+
+---
+
+## ৪. কাস্টমাইজ
+
+| কী বদলাবেন | কোথায় |
+| --- | --- |
+| নাম, ট্যাগলাইন, বায়ো, সোশ্যাল | `/admin/profile` |
+| রঙ, ফন্ট, স্পেসিং | `src/app/globals.css` — উপরের `:root` ভ্যারিয়েবলগুলো (`--paper`, `--ink`, `--accent`) |
+| ফন্ট বদলানো | `src/app/layout.tsx`-এ `@fontsource` import + CSS-এর `--font-*` ভ্যারিয়েবল |
+| ডিফল্ট থিম (লাইট/ডার্ক) | `src/app/layout.tsx`-এর `themeScript` |
+| নতুন কনটেন্ট টাইপ | `src/lib/collections.ts`-এ একটি অবজেক্ট যোগ করুন (টেবিল + ফিল্ড লিস্ট) → অ্যাডমিনে অটোমেটিক পেজ তৈরি হবে |
+| হোমপেজের সেকশন | `src/app/(site)/page.tsx` |
+| নেভিগেশন | `src/components/site-header.tsx` |
+| ডেমো ডেটা | `src/lib/seed.ts` (শুধু ফাঁকা ডেটাবেসে চলে) |
+| সাইটের URL | `.env`-এ `NEXT_PUBLIC_SITE_URL` |
+
+### থেকে যাওয়া ফিচার যোগ করার সহজ রেসিপি
+1. `src/lib/db.ts`-এর `SCHEMA`-তে নতুন `CREATE TABLE IF NOT EXISTS` যোগ করুন।
+2. `src/lib/collections.ts`-এ ফিল্ড ডেসক্রিপশন দিন।
+3. ব্যস — `/admin/<slug>` তৈরি, ফর্ম, ভ্যালিডেশন, ডিলিট সব কাজ করবে।
+
+---
+
+## ৫. সার্ভারে ডিপ্লয় (nbhunter.2bd.net)
+
+### ধাপ ১ — DNS
+`2bd.net`-এর DNS প্যানেলে একটি **A রেকর্ড** যোগ করুন:
+
+```
+Type: A    Name: nbhunter    Value: <আপনার সার্ভারের IP>    TTL: 300
+```
+
+(যদি হোস্টিং CNAME চায়: `Name: nbhunter` → `Value: your-host.example.com`।)
+
+### ধাপ ২ — সার্ভার (Ubuntu VPS)
+
+```bash
+sudo apt update && sudo apt install -y nginx git
+curl -fsSL https://deb.nodesource.com/setup_22.x | sudo -E bash -
+sudo apt install -y nodejs
+
+sudo mkdir -p /var/www && cd /var/www
+sudo git clone <your-repo> nbhunter && cd nbhunter
+sudo npm ci
+sudo npm run build
+```
+
+### ধাপ ৩ — সার্ভিস চালু
+
+```bash
+sudo cp deploy/nbhunter.service /etc/systemd/system/
+sudo systemctl daemon-reload
+sudo systemctl enable --now nbhunter
+sudo systemctl status nbhunter      # 127.0.0.1:3000-এ চলছে
+```
+
+### ধাপ ৪ — Nginx + HTTPS
+
+```bash
+sudo cp deploy/nginx.conf /etc/nginx/sites-available/nbhunter.2bd.net
+sudo ln -s /etc/nginx/sites-available/nbhunter.2bd.net /etc/nginx/sites-enabled/
+sudo nginx -t && sudo systemctl reload nginx
+sudo apt install -y certbot python3-certbot-nginx
+sudo certbot --nginx -d nbhunter.2bd.net      # ফ্রি SSL, অটো রিনিউ
+```
+
+Caddy পছন্দ হলে `deploy/Caddyfile` ব্যবহার করুন — HTTPS নিজেই সেট করে নেবে।
+
+### Docker দিয়ে (ঐচ্ছিক)
+
+```bash
+docker build -t nbhunter .
+docker run -d --name nbhunter -p 127.0.0.1:3000:3000 \
+  -v nbhunter-data:/data \
+  -e NEXT_PUBLIC_SITE_URL=https://nbhunter.2bd.net \
+  nbhunter
+```
+
+`/data` ভলিউমটাই আপনার ডেটাবেস — এটাই ব্যাকআপ করবেন।
+
+### ধাপ ৫ — প্রথম লগইন
+ব্রাউজারে `https://nbhunter.2bd.net/setup` খুলে ওনার অ্যাকাউন্ট বানান। তারপর `/admin`।
+
+---
+
+## ৫.১. ফ্রি হোস্টিং — ১ বছরের জন্য কোনটা ভালো?
+
+এই সাইটের সব ডেটা (নোট, প্রজেক্ট, মেসেজ, ডিগ্রি) **একটা SQLite ফাইলে** থাকে। তাই হোস্টিং এমন হতে হবে যেখানে ফাইলটা রিস্টার্ট/ডিপ্লয়ের পরেও টিকে থাকে (persistent disk বা volume)। এই শর্তে ২০২৬-এর ফ্রি অপশনগুলো:
+
+| অপশন | ফ্রি-তে কী পাবেন | SQLite টিকবে? | ক্যাচ |
+| --- | --- | --- | --- |
+| **Oracle Cloud Always Free** ⭐ | ARM VM ৪ core / ২৪ GB RAM + ২টি AMD micro + ২০০ GB ডিস্ক — **মেয়াদ নেই** | ✅ | সাইনআপে কার্ড ভেরিফিকেশন (চার্জ হয় না); জনপ্রিয় রিজিয়নে ARM capacity পেতে অপেক্ষা করতে হতে পারে |
+| **GitHub Student Pack → DigitalOcean** ⭐ | $২০০ ক্রেডিট (১ বছর) — $৬ ড্রপলেটে ২ বছরের বেশি চলে | ✅ | শিক্ষার্থী ভেরিফিকেশন লাগে |
+| **Fly.io** | মাসে $৫ ব্যবহার (কার্ড দিলে), ২৫৬ MB মেশিন + ১ GB ভলিউম | ✅ (volume সহ) | কার্ড লাগে; মাসিক ব্যবহার $৫-এর নিচে থাকলে চার্জ ০ |
+| Render (free) | ৫১২ MB, ৭৫০ ঘণ্টা/মাস | ❌ ফাইল প্রতি ডিপ্লয়ে মুছে যায়, free-তে disk নেই | ১৫ মিনিট নিষ্ক্রিয় থাকলে ঘুমায় (~১ মিনিটে ওঠে) |
+| Koyeb (free) | ১ সার্ভিস, ৫১২ MB, ২ GB SSD | ❌ free-তে volume নেই | কার্ড হোল্ড, idle-এ scale-to-zero |
+| Vercel / Netlify | সার্ভারলেস | ❌ ফাইলসিস্টেম নেই | ডেটাবেস Turso/Neon-এ সরালে চলবে (কোড বদলাতে হবে) |
+
+**সুপারিশ**
+
+1. **দীর্ঘমেয়াদে ফ্রি:** Oracle Cloud **Always Free** ARM VM — "১ বছর" নয়, অনির্দিষ্টকাল ফ্রি। উপরের ৫ নম্বর ধাপ (Ubuntu + Node 22 + systemd + Nginx + certbot) হুবহু খাটবে। রিজিয়ন হিসেবে `ap-singapore` বা `ap-mumbai` নিন।
+2. **সবচেয়ে ঝামেলাহীন:** GitHub Student Pack-এ **DigitalOcean $২০০** — একটা $৬ ড্রপলেট নিলে ২ বছরের বেশি চলবে, স্ন্যাপশট/ব্যাকআপও সহজ।
+3. **কার্ড দিতে আপত্তি না থাকলে:** **Fly.io** — `fly.toml` রেডি আছে:
+
+```bash
+fly launch --no-deploy --copy-config --name nbhunter
+fly volumes create nbhunter_data -s 1 -r sin      # SQLite এই ভলিউমে থাকবে
+fly deploy --ha=false                              # একটা মেশিনই, খরচ $৫-এর ভেতরে
+fly certs add nbhunter.2bd.net                     # DNS: A/AAAA রেকর্ড বা CNAME
+```
+
+> ⚠️ **Render free / Vercel / Netlify**-তে সরাসরি দিলে সাইট চলবে কিন্তু **আপনার লেখা ডেটা হারাবে** — ওখানে যেতে হলে ডেটাবেস PostgreSQL/Turso-তে সরাতে হবে। বললে করে দেব।
+
+**ডোমেইন:** যেখানেই হোস্ট করুন, `2bd.net`-এর DNS-এ `nbhunter` নামে **A রেকর্ড** (সার্ভারের IP) বা প্ল্যাটফর্মের দেওয়া hostname-এ **CNAME** বসাবেন। HTTPS Let's Encrypt/certbot বা প্ল্যাটফর্ম নিজেই দেবে।
+
+## ৬. ব্যাকআপ
+
+```bash
+# সরাসরি ফাইল কপি (WAL মোডেও নিরাপদ)
+sqlite3 data/nbhunter.db ".backup ~/backups/nbhunter-$(date +%F).db"
+
+# অথবা অ্যাডমিন থেকে JSON
+/admin/backup → "Download JSON backup"
+```
+
+প্রতিদিন একবার cron দিয়ে চালালেই যথেষ্ট:
+
+```cron
+0 3 * * * sqlite3 /var/www/nbhunter/data/nbhunter.db ".backup /home/backup/nbhunter-$(date +\%F).db"
+```
+
+---
+
+## ৭. নিরাপত্তা
+
+- পাসওয়ার্ড **scrypt** (N=16384) দিয়ে হ্যাশ, `timingSafeEqual` তুলনা
+- সেশন টোকেন ৩২ বাইট র‍্যান্ডম, HttpOnly + SameSite=Lax, প্রোডাকশনে Secure
+- সব রাইট-অ্যাকশন `requireUser()` দিয়ে সুরক্ষিত
+- Markdown রেন্ডারারের আগে HTML escape → স্টোরড XSS নেই
+- কন্টাক্ট ফর্মে honeypot + প্রতি ইমেইলে রেট-লিমিট
+- `/setup` শুধু তখনই কাজ করে যখন কোনো ইউজার নেই
+- `robots.txt` অ্যাডমিন রুট ব্লক করে, অ্যাডমিন পেজে `noindex`
+
+> `.env`, `data/*.db`, সেশন কুকি — এগুলো কখনো গিটে কমিট করবেন না (`.gitignore`-এ আছে)।
+
+---
+
+## ৮. স্ক্রিপ্ট
+
+```bash
+npm run dev      # ডেভ সার্ভার (0.0.0.0:3000)
+npm run build    # প্রোডাকশন বিল্ড
+npm start        # প্রোডাকশন সার্ভার
+npx tsc --noEmit # টাইপ চেক
+```
+
+## ৯. সমস্যা হলে
+
+| লক্ষণ | সমাধান |
+| --- | --- |
+| `setup` পেজে "already exists" | ইতিমধ্যে অ্যাডমিন আছে → `/login` ব্যবহার করুন |
+| পাসওয়ার্ড ভুলে গেছেন | `sqlite3 data/nbhunter.db "DELETE FROM users; DELETE FROM sessions;"` → আবার `/setup` |
+| ছবি দেখাচ্ছে না | `/admin/profile`-এ avatar URL দিন (https), নাহলে মনোগ্রাম দেখাবে |
+| ফন্ট লোড হচ্ছে না | `@fontsource-variable/*` প্যাকেজ ইনস্টল আছে কিনা দেখুন (`npm ci`) |
+| ডেটা হারিয়ে গেছে | `data/nbhunter.db` রিস্টোর করুন, অথবা JSON ব্যাকআপ দেখুন |
+
+---
+
+Built for **NB Hunter** · Cox's Bazar, Bangladesh · Next.js + SQLite
