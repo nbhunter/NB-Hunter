@@ -27,27 +27,28 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
   return (
     <>
       <header className="page-head">
-        <div className="container container-narrow">
+        <div className="container">
           <nav className="breadcrumb" aria-label="Breadcrumb">
-            <Link href="/">Home</Link>
-            <span>/</span>
+            <Link href="/">Index</Link>
+            <span className="sep">/</span>
             <Link href="/projects">Projects</Link>
-            <span>/</span>
+            <span className="sep">/</span>
             <span>{project.title}</span>
           </nav>
+
           <div className="row wrap mt-3" style={{ gap: 10 }}>
             <span className={`badge badge-${statusTone(project.status)}`}>
               <span className="badge-dot" />
               {statusLabel(project.status)}
             </span>
             {project.year && <span className="badge">{project.year}</span>}
+            {project.stack && <span className="meta">{project.stack}</span>}
           </div>
-          <h1 className="display" style={{ fontSize: "clamp(2.2rem, 5vw, 3.4rem)", marginTop: 18 }}>
-            {project.title}
-          </h1>
+
+          <h1 className="display" style={{ maxWidth: "20ch" }}>{project.title}</h1>
           <p className="lead">{project.summary}</p>
 
-          <div className="hero-actions" style={{ marginTop: 26 }}>
+          <div className="row wrap mt-3" style={{ gap: 10 }}>
             {project.live_url && (
               <a href={project.live_url} target="_blank" rel="noopener noreferrer" className="btn btn-primary">
                 Visit live ↗
@@ -55,38 +56,58 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
             )}
             {project.repo_url && (
               <a href={project.repo_url} target="_blank" rel="noopener noreferrer" className="btn btn-ghost">
-                Source code ↗
+                Source ↗
               </a>
             )}
-            <Link href="/contact" className="btn btn-ghost">
-              Discuss a project
-            </Link>
+            <Link href="/contact" className="btn btn-ghost">Discuss a project</Link>
           </div>
         </div>
       </header>
 
       <section className="section">
         <div className="container">
-          <div className="split" style={{ gridTemplateColumns: "1.6fr 0.8fr" }}>
+          <div className="split">
             <article className="prose" dangerouslySetInnerHTML={{ __html: renderMarkdown(project.body) }} />
 
-            <aside className="stack">
-              <div className="card" style={{ padding: 22 }}>
-                <span className="eyebrow">Details</span>
-                <div className="stack mt-2" style={{ gap: 12 }}>
-                  <div>
-                    <div className="mono faint" style={{ fontSize: 10.5, letterSpacing: "0.12em" }}>STACK</div>
-                    <div style={{ fontSize: 14 }}>{project.stack || "—"}</div>
+            <aside>
+              <div className="aside-sticky stack" style={{ gap: 26 }}>
+                <div className="aside-block">
+                  <h4>File</h4>
+                  <div className="kv">
+                    <span>Status</span>
+                    <span>{statusLabel(project.status)}</span>
                   </div>
-                  <div>
-                    <div className="mono faint" style={{ fontSize: 10.5, letterSpacing: "0.12em" }}>YEAR</div>
-                    <div style={{ fontSize: 14 }}>{project.year || "—"}</div>
+                  <div className="kv">
+                    <span>Year</span>
+                    <span>{project.year || "—"}</span>
+                  </div>
+                  <div className="kv">
+                    <span>Stack</span>
+                    <span>{project.stack || "—"}</span>
+                  </div>
+                  <div className="kv">
+                    <span>Kind</span>
+                    <span>Project entry</span>
                   </div>
                 </div>
-                <div className="chips mt-3">
-                  {parseTags(project.tags).map((t) => (
-                    <span key={t} className="chip">{t}</span>
-                  ))}
+
+                <div className="aside-block">
+                  <h4>Tags</h4>
+                  <div className="tags">
+                    {parseTags(project.tags).map((t) => (
+                      <span key={t} className="tag">{t}</span>
+                    ))}
+                  </div>
+                </div>
+
+                <div className="plate plate-marks">
+                  <span className="meta">Need something like this?</span>
+                  <p style={{ fontSize: 13.5, marginTop: 10, color: "var(--ink-2)" }}>
+                    I take on one or two small builds at a time.
+                  </p>
+                  <Link href="/contact?kind=company" className="btn btn-sm btn-block mt-2">
+                    Start a conversation
+                  </Link>
                 </div>
               </div>
             </aside>
@@ -98,17 +119,27 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
         <section className="section" style={{ paddingTop: 0 }}>
           <div className="container">
             <div className="section-head">
-              <h2 className="h2">Keep exploring</h2>
-              <Link href="/projects" className="btn btn-ghost btn-sm">All projects →</Link>
+              <div>
+                <span className="kicker">
+                  <b>Next</b> In the same drawer
+                </span>
+                <h2 className="h2">Keep browsing</h2>
+              </div>
+              <div className="section-head-meta">
+                <Link href="/projects" className="link-arrow">All projects →</Link>
+              </div>
             </div>
-            <div className="grid grid-3">
-              {others.map((p) => (
-                <Link key={p.id} href={`/projects/${p.slug}`} className="card card-hover card-link">
-                  <div className="card-meta">
-                    <span className={`badge badge-${statusTone(p.status)}`}>{statusLabel(p.status)}</span>
-                  </div>
-                  <h3 className="card-title">{p.title}</h3>
-                  <p className="muted" style={{ fontSize: 14 }}>{p.summary}</p>
+
+            <div className="index-list">
+              {others.map((p, i) => (
+                <Link key={p.id} href={`/projects/${p.slug}`} className="index-row">
+                  <span className="idx">{String(i + 1).padStart(2, "0")}</span>
+                  <span>
+                    <span className="title">{p.title}</span>
+                    <span className="desc">{p.summary}</span>
+                  </span>
+                  <span className="side">{statusLabel(p.status)} · {p.year || "—"}</span>
+                  <span className="arrow">→</span>
                 </Link>
               ))}
             </div>

@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { Metadata } from "next";
-import { ProjectCard } from "@/components/cards";
 import { listProjects } from "@/lib/queries";
+import { parseTags } from "@/lib/db";
 import { statusLabel } from "@/lib/format";
 
 export const metadata: Metadata = {
@@ -25,32 +25,39 @@ export default async function ProjectsPage({
     <>
       <header className="page-head">
         <div className="container">
-          <nav className="breadcrumb" aria-label="Breadcrumb">
-            <Link href="/">Home</Link>
-            <span>/</span>
-            <span>Projects</span>
-          </nav>
-          <h1 className="display">Built, building, imagining.</h1>
+          <div className="row-between wrap">
+            <nav className="breadcrumb" aria-label="Breadcrumb">
+              <Link href="/">Index</Link>
+              <span className="sep">/</span>
+              <span>Projects</span>
+            </nav>
+            <span className="kicker">
+              <b>03</b> The work
+            </span>
+          </div>
+          <h1 className="display">
+            Built, building, <em className="serif">imagining</em>.
+          </h1>
           <p className="lead">
-            {all.length} things so far — some shipped, some half-finished, one still on paper. I keep the unfinished
-            ones visible because that is where the learning is.
+            {all.length} entries — some shipped, some half-finished, one still on paper. The unfinished ones stay
+            visible because that is where the learning is.
           </p>
 
-          <div className="chips mt-3">
+          <div className="row wrap mt-3" style={{ gap: 18 }}>
             {FILTERS.map((f) => {
               const count = f === "all" ? all.length : all.filter((p) => p.status === f).length;
               return (
                 <Link
                   key={f}
                   href={f === "all" ? "/projects" : `/projects?status=${f}`}
-                  className="chip"
-                  style={
-                    active === f
-                      ? { borderColor: "color-mix(in srgb, var(--accent) 55%, transparent)", color: "var(--accent)", background: "var(--accent-soft)" }
-                      : undefined
-                  }
+                  className="meta"
+                  style={{
+                    paddingBottom: 3,
+                    borderBottom: `1px solid ${active === f ? "var(--accent)" : "transparent"}`,
+                    color: active === f ? "var(--accent)" : undefined,
+                  }}
                 >
-                  {f === "all" ? "All" : statusLabel(f)} · {count}
+                  {f === "all" ? "All" : statusLabel(f)} ({count})
                 </Link>
               );
             })}
@@ -60,12 +67,33 @@ export default async function ProjectsPage({
 
       <section className="section">
         <div className="container">
-          <div className="grid grid-3">
-            {projects.map((p) => (
-              <ProjectCard key={p.id} project={p} />
+          <div className="index-list">
+            {projects.map((p, i) => (
+              <Link key={p.id} href={`/projects/${p.slug}`} className="index-row">
+                <span className="idx">{String(i + 1).padStart(2, "0")}</span>
+                <span>
+                  <span className="title">{p.title}</span>
+                  <span className="desc">{p.summary}</span>
+                  <span className="tags" style={{ marginTop: 8 }}>
+                    {parseTags(p.tags).slice(0, 3).map((t) => (
+                      <span key={t} className="tag">{t}</span>
+                    ))}
+                  </span>
+                </span>
+                <span className="side">
+                  {statusLabel(p.status)} · {p.year || "—"}
+                  {p.stack && (
+                    <>
+                      <br />
+                      <span style={{ textTransform: "none", letterSpacing: "0.04em" }}>{p.stack}</span>
+                    </>
+                  )}
+                </span>
+                <span className="arrow">→</span>
+              </Link>
             ))}
+            {!projects.length && <div className="empty">Nothing in this category yet.</div>}
           </div>
-          {!projects.length && <div className="empty">Nothing in this category yet.</div>}
         </div>
       </section>
     </>

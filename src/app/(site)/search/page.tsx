@@ -16,12 +16,22 @@ export default async function SearchPage({
   return (
     <>
       <header className="page-head">
-        <div className="container container-narrow">
-          <span className="eyebrow">Search</span>
-          <h1 className="display" style={{ fontSize: "clamp(2rem, 4.5vw, 2.9rem)" }}>
-            Find it again.
+        <div className="container">
+          <div className="row-between wrap">
+            <nav className="breadcrumb" aria-label="Breadcrumb">
+              <Link href="/">Index</Link>
+              <span className="sep">/</span>
+              <span>Search</span>
+            </nav>
+            <span className="kicker">
+              <b>⌕</b> Find it again
+            </span>
+          </div>
+          <h1 className="display">
+            Search the <em className="serif">archive</em>.
           </h1>
-          <form action="/search" method="get" className="row mt-3" style={{ gap: 10 }}>
+
+          <form action="/search" method="get" className="row mt-3" style={{ gap: 16, maxWidth: 760 }}>
             <input
               type="search"
               name="q"
@@ -30,6 +40,7 @@ export default async function SearchPage({
               placeholder="Try “sqlite”, “study”, “bangla”…"
               autoFocus
               aria-label="Search the site"
+              style={{ fontSize: 18 }}
             />
             <button type="submit" className="btn btn-primary">Search</button>
           </form>
@@ -37,31 +48,35 @@ export default async function SearchPage({
       </header>
 
       <section className="section">
-        <div className="container container-narrow">
+        <div className="container">
           {query ? (
             <>
-              <p className="faint" style={{ fontSize: 13 }}>
-                {results.length} result{results.length === 1 ? "" : "s"} for “{query}”
-              </p>
-              <div className="stack mt-3" style={{ gap: 12 }}>
-                {results.map((r) => (
-                  <Link key={`${r.kind}-${r.href}`} href={r.href} className="card card-hover" style={{ padding: 20 }}>
-                    <div className="card-meta">
-                      <span className="badge">{r.kind === "note" ? "Writing" : "Project"}</span>
-                      <span>{r.meta}</span>
-                    </div>
-                    <div className="card-title mt-1">{r.title}</div>
-                    <p className="muted" style={{ fontSize: 14, marginTop: 6 }}>
-                      {r.snippet.slice(0, 180)}
-                    </p>
+              <div className="row-between wrap" style={{ marginBottom: 18 }}>
+                <span className="meta">
+                  {results.length} result{results.length === 1 ? "" : "s"} for “{query}”
+                </span>
+                <Link href="/notes" className="link-arrow">Browse writing →</Link>
+              </div>
+
+              <div className="index-list">
+                {results.map((r, i) => (
+                  <Link key={`${r.kind}-${r.href}`} href={r.href} className="index-row">
+                    <span className="idx">{String(i + 1).padStart(2, "0")}</span>
+                    <span>
+                      <span className="title">{r.title}</span>
+                      <span className="desc">{r.snippet.slice(0, 180)}</span>
+                    </span>
+                    <span className="side">{r.kind === "note" ? "Writing" : "Project"}</span>
+                    <span className="arrow">→</span>
                   </Link>
                 ))}
-                {!results.length && (
-                  <div className="empty">
-                    Nothing matched. Try a shorter word — or browse <Link href="/notes" style={{ color: "var(--accent)" }}>the notes</Link>.
-                  </div>
-                )}
               </div>
+
+              {!results.length && (
+                <div className="empty">
+                  Nothing matched. Try a shorter word, or browse /notes.
+                </div>
+              )}
             </>
           ) : (
             <div className="empty">Searches titles, summaries, tags and full note bodies.</div>

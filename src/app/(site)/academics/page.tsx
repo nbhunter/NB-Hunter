@@ -14,171 +14,199 @@ export default function AcademicsPage() {
   const skills = listSkills();
   const academicNotes = listNotes({ category: "academic", limit: 4 });
 
-  const grouped = skills.reduce<Record<string, typeof skills>>((acc, skill) => {
-    const key = skill.category || "General";
-    (acc[key] ||= []).push(skill);
+  const grouped = skills.reduce<Record<string, typeof skills>>((acc, sk) => {
+    (acc[sk.category || "General"] ||= []).push(sk);
     return acc;
   }, {});
-
-  const bestResult = education.find((e) => e.grade);
 
   return (
     <>
       <header className="page-head">
         <div className="container">
-          <nav className="breadcrumb" aria-label="Breadcrumb">
-            <Link href="/">Home</Link>
-            <span>/</span>
-            <span>Academics</span>
-          </nav>
-          <h1 className="display">The academic record.</h1>
+          <div className="row-between wrap">
+            <nav className="breadcrumb" aria-label="Breadcrumb">
+              <Link href="/">Index</Link>
+              <span className="sep">/</span>
+              <span>Academics</span>
+            </nav>
+            <span className="kicker">
+              <b>02</b> The record
+            </span>
+          </div>
+          <h1 className="display">
+            The academic <em className="serif">record</em>.
+          </h1>
           <p className="lead">
-            Every institution, result and certificate in one place — because a CV is a summary, and this is the
-            evidence.
+            Every institution, result and certificate in one place. A CV summarises; this page is the evidence.
           </p>
         </div>
       </header>
 
-      <section className="section">
-        <div className="container">
-          <div className="split" style={{ gridTemplateColumns: "1.5fr 0.9fr" }}>
-            <div>
-              <span className="eyebrow">Education</span>
-              <div className="timeline mt-3">
-                {education.map((e) => (
-                  <div className="timeline-item" key={e.id}>
-                    <div className="timeline-period">{yearRange(e.start_year, e.end_year)}</div>
-                    <div className="row-between wrap" style={{ gap: 12 }}>
-                      <h3>{e.institution}</h3>
-                      {e.grade && <span className="badge badge-mint">{e.grade}</span>}
-                    </div>
-                    <p className="muted" style={{ marginTop: 6 }}>
-                      {[e.degree, e.field].filter(Boolean).join(" · ")}
-                    </p>
-                    {e.description && (
-                      <p className="muted" style={{ marginTop: 8, fontSize: 14 }}>
-                        {e.description}
-                      </p>
-                    )}
-                  </div>
-                ))}
-              </div>
-              {!education.length && <div className="empty">No education entries yet.</div>}
-            </div>
-
-            <aside className="stack">
-              <div className="card" style={{ padding: 22 }}>
-                <span className="eyebrow">At a glance</span>
-                <div className="stack mt-2" style={{ gap: 14 }}>
-                  <div>
-                    <div className="mono faint" style={{ fontSize: 10.5, letterSpacing: "0.12em" }}>DEGREES</div>
-                    <div style={{ fontSize: 22, fontFamily: "var(--font-display)" }}>{education.length}</div>
-                  </div>
-                  <div>
-                    <div className="mono faint" style={{ fontSize: 10.5, letterSpacing: "0.12em" }}>CERTIFICATES</div>
-                    <div style={{ fontSize: 22, fontFamily: "var(--font-display)" }}>{certificates.length}</div>
-                  </div>
-                  {bestResult?.grade && (
-                    <div>
-                      <div className="mono faint" style={{ fontSize: 10.5, letterSpacing: "0.12em" }}>LATEST RESULT</div>
-                      <div style={{ fontSize: 15 }}>{bestResult.grade}</div>
-                    </div>
-                  )}
-                </div>
-              </div>
-              <div className="card" style={{ padding: 22 }}>
-                <span className="eyebrow">Academic writing</span>
-                <div className="stack mt-2" style={{ gap: 12 }}>
-                  {academicNotes.map((n) => (
-                    <Link key={n.id} href={`/notes/${n.slug}`} style={{ fontSize: 14 }}>
-                      <div style={{ color: "var(--text)" }}>{n.title}</div>
-                      <div className="faint" style={{ fontSize: 12 }}>
-                        {formatDate(n.published_at)}
-                      </div>
-                    </Link>
-                  ))}
-                  {!academicNotes.length && <p className="faint" style={{ fontSize: 13 }}>No academic notes yet.</p>}
-                </div>
-              </div>
-            </aside>
-          </div>
-        </div>
-      </section>
-
-      <hr className="divider" />
-
+      {/* 01 — education */}
       <section className="section">
         <div className="container">
           <div className="section-head">
             <div>
-              <span className="eyebrow">Certificates</span>
-              <h2 className="h2">Courses, credentials and contests.</h2>
+              <span className="kicker">
+                <b>01</b> Education
+              </span>
+              <h2 className="h2">
+                Institutions &amp; <em className="serif">results</em>.
+              </h2>
+            </div>
+            <div className="section-head-meta">
+              <span className="meta">{education.length} entries</span>
             </div>
           </div>
-          <div className="grid grid-2">
-            {certificates.map((c) => (
-              <div key={c.id} className="card" style={{ padding: 20 }}>
-                <div className="row-between" style={{ alignItems: "flex-start", gap: 14 }}>
-                  <div>
-                    <div className="card-title">{c.title}</div>
-                    <div className="faint" style={{ fontSize: 13, marginTop: 4 }}>
-                      {[c.issuer, c.year].filter(Boolean).join(" · ")}
-                    </div>
-                  </div>
-                  {c.url ? (
-                    <a href={c.url} target="_blank" rel="noopener noreferrer" className="btn btn-ghost btn-sm">
-                      Verify ↗
-                    </a>
-                  ) : (
-                    <span className="badge">On file</span>
-                  )}
-                </div>
-                {c.credential_id && (
-                  <div className="mono faint mt-2" style={{ fontSize: 11 }}>
-                    ID {c.credential_id}
-                  </div>
-                )}
-              </div>
-            ))}
+
+          <div className="table-wrap">
+            <table className="table">
+              <thead>
+                <tr>
+                  <th style={{ width: "32%" }}>Institution</th>
+                  <th>Programme</th>
+                  <th>Years</th>
+                  <th>Result</th>
+                  <th>Notes</th>
+                </tr>
+              </thead>
+              <tbody>
+                {education.map((e) => (
+                  <tr key={e.id}>
+                    <td>
+                      <div className="cell-title">{e.institution}</div>
+                    </td>
+                    <td>
+                      {e.degree}
+                      {e.field && <span className="faint"> · {e.field}</span>}
+                    </td>
+                    <td className="num">{yearRange(e.start_year, e.end_year)}</td>
+                    <td className="num">{e.grade || "—"}</td>
+                    <td style={{ maxWidth: "38ch", fontSize: 13 }}>{e.description}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
           </div>
-          {!certificates.length && <div className="empty">No certificates yet.</div>}
         </div>
       </section>
 
+      {/* 02 — certificates */}
+      <section className="section" id="certificates" style={{ paddingTop: 0 }}>
+        <div className="container">
+          <div className="section-head">
+            <div>
+              <span className="kicker">
+                <b>02</b> Certificates
+              </span>
+              <h2 className="h2">
+                Courses, credentials &amp; <em className="serif">contests</em>.
+              </h2>
+            </div>
+            <div className="section-head-meta">
+              <span className="meta">{certificates.length} on file</span>
+            </div>
+          </div>
+
+          <div className="index-list">
+            {certificates.map((c, i) => (
+              <div key={c.id} className="index-row" style={{ cursor: "default" }}>
+                <span className="idx">{String(i + 1).padStart(2, "0")}</span>
+                <span>
+                  <span className="title">{c.title}</span>
+                  <span className="desc">
+                    {[c.issuer, c.credential_id ? `ID ${c.credential_id}` : ""].filter(Boolean).join(" · ")}
+                  </span>
+                </span>
+                <span className="side">{c.year || "—"}</span>
+                <span className="arrow" style={{ opacity: c.url ? 1 : 0 }}>
+                  {c.url ? (
+                    <a href={c.url} target="_blank" rel="noopener noreferrer" className="meta" style={{ letterSpacing: "0.1em" }}>
+                      verify ↗
+                    </a>
+                  ) : (
+                    "—"
+                  )}
+                </span>
+              </div>
+            ))}
+            {!certificates.length && <div className="empty">No certificates yet.</div>}
+          </div>
+        </div>
+      </section>
+
+      {/* 03 — skills */}
       <section className="section" id="skills" style={{ paddingTop: 0 }}>
         <div className="container">
           <div className="section-head">
             <div>
-              <span className="eyebrow">Skills</span>
-              <h2 className="h2">What I can actually do.</h2>
+              <span className="kicker">
+                <b>03</b> Skills
+              </span>
+              <h2 className="h2">
+                Hands, not <em className="serif">keywords</em>.
+              </h2>
             </div>
-            <span className="faint" style={{ fontSize: 12.5 }}>
-              Self-assessed, revised after every project.
-            </span>
+            <div className="section-head-meta">
+              <span className="meta">{skills.length} tracked · revised after every project</span>
+            </div>
           </div>
 
-          <div className="grid grid-2" style={{ gap: 30 }}>
+          <div className="grid grid-2" style={{ gap: "clamp(24px,4vw,52px)" }}>
             {Object.entries(grouped).map(([category, items]) => (
-              <div key={category} className="card" style={{ padding: 24 }}>
-                <h3 className="h3" style={{ marginBottom: 16 }}>{category}</h3>
-                <div className="stack" style={{ gap: 14 }}>
-                  {items.map((s) => (
-                    <div key={s.id}>
-                      <div className="skill-label">
-                        <span>{s.name}</span>
-                        <span className="mono faint" style={{ fontSize: 11 }}>{s.level}%</span>
-                      </div>
-                      <div className="skill-bar">
-                        <span style={{ width: `${Math.min(100, Math.max(0, s.level))}%` }} />
-                      </div>
-                    </div>
-                  ))}
-                </div>
+              <div key={category}>
+                <div className="skill-group-title">{category}</div>
+                {items.map((sk) => (
+                  <div key={sk.id} className="skill">
+                    <span>{sk.name}</span>
+                    <span className="skill-track">
+                      <i style={{ width: `${Math.min(100, Math.max(0, sk.level))}%` }} />
+                    </span>
+                    <span className="skill-val">{sk.level}</span>
+                  </div>
+                ))}
               </div>
             ))}
           </div>
         </div>
       </section>
+
+      {/* 04 — academic writing */}
+      {academicNotes.length > 0 && (
+        <section className="section" style={{ paddingTop: 0 }}>
+          <div className="container">
+            <div className="section-head">
+              <div>
+                <span className="kicker">
+                  <b>04</b> Academic writing
+                </span>
+                <h2 className="h2">
+                  Notes I wrote to <em className="serif">understand</em>.
+                </h2>
+              </div>
+              <div className="section-head-meta">
+                <Link href="/notes?category=academic" className="link-arrow">
+                  All academic notes →
+                </Link>
+              </div>
+            </div>
+
+            <div className="index-list">
+              {academicNotes.map((n, i) => (
+                <Link key={n.id} href={`/notes/${n.slug}`} className="index-row">
+                  <span className="idx">{String(i + 1).padStart(2, "0")}</span>
+                  <span>
+                    <span className="title">{n.title}</span>
+                    <span className="desc">{n.excerpt}</span>
+                  </span>
+                  <span className="side">{formatDate(n.published_at)}</span>
+                  <span className="arrow">→</span>
+                </Link>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
     </>
   );
 }

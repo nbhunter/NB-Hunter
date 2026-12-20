@@ -12,63 +12,62 @@ export default function SiteFooter({ profile }: { profile: Profile }) {
   ].filter((s) => s.href);
 
   return (
-    <footer className="site-footer">
+    <footer className="colophon">
       <div className="container">
-        <div className="footer-grid">
-          <div className="footer-col">
-            <div className="brand" style={{ marginBottom: 14 }}>
+        <div className="colophon-top">
+          <div>
+            <div className="brand" style={{ marginBottom: 18 }}>
               <span className="brand-mark">{brandMark(profile.brand)}</span>
-              <span>
-                {profile.brand}
-                <span className="brand-sub">{profile.headline || "Academics · Work · Studio"}</span>
-              </span>
+              <span className="brand-name">{profile.brand}</span>
             </div>
-            <p className="muted" style={{ fontSize: 14, maxWidth: "34ch" }}>
+            <p className="colophon-mark">
+              Everything in one <em className="serif">place</em>.
+            </p>
+            <p className="faint" style={{ fontSize: 13, marginTop: 14, maxWidth: "36ch" }}>
               {profile.tagline}
             </p>
-            <p className="footer-bangla faint mt-2" style={{ fontSize: 13.5, letterSpacing: "0.04em" }}>
+            <p className="bangla faint" style={{ fontSize: 13.5, marginTop: 18 }}>
               শিক্ষা · নির্মাণ · উদ্ভাবন
             </p>
           </div>
 
-          <div className="footer-col">
-            <h4>Explore</h4>
+          <div>
+            <h4>Index</h4>
             <Link href="/about">About</Link>
             <Link href="/academics">Academics</Link>
             <Link href="/projects">Projects</Link>
             <Link href="/notes">Writing</Link>
+            <Link href="/cv">Curriculum vitae</Link>
           </div>
 
-          <div className="footer-col">
+          <div>
             <h4>Studio</h4>
             <Link href="/company">{profile.company_name || "The studio"}</Link>
             <Link href="/company#services">Services</Link>
             <Link href="/company#roadmap">Roadmap</Link>
-            <Link href="/cv">Curriculum vitae</Link>
+            <Link href="/contact?kind=company">Project enquiry</Link>
           </div>
 
-          <div className="footer-col">
+          <div>
             <h4>Reach</h4>
             {profile.email && <a href={`mailto:${profile.email}`}>{profile.email}</a>}
             {socials.map((s) => (
               <a key={s.label} href={s.href} target="_blank" rel="noopener noreferrer">
-                {s.label}
+                {s.label} ↗
               </a>
             ))}
-            {profile.location && <span className="faint" style={{ fontSize: 14, display: "block", paddingBlock: 4 }}>{profile.location}</span>}
+            {profile.location && <span className="faint" style={{ display: "block", fontSize: 13, paddingBlock: 4 }}>{profile.location}</span>}
           </div>
         </div>
 
-        <div className="footer-bottom">
+        <div className="colophon-bottom">
           <span>
-            © {year} {profile.full_name || profile.brand}. All rights reserved.
+            © {year} {profile.full_name || profile.brand} — all rights reserved
           </span>
-          <span className="row" style={{ gap: 14 }}>
-            <Link href="/admin" className="faint">
-              Owner login
-            </Link>
-            <span aria-hidden>·</span>
-            <span>Built with Next.js &amp; SQLite</span>
+          <span>Set in Archivo, Instrument Serif &amp; JetBrains Mono</span>
+          <span className="row" style={{ gap: 16 }}>
+            <a href="/feed.xml">RSS</a>
+            <Link href="/admin">Owner login</Link>
           </span>
         </div>
       </div>

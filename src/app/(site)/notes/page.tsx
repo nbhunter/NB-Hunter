@@ -1,8 +1,8 @@
 import Link from "next/link";
 import type { Metadata } from "next";
-import { NoteCard } from "@/components/cards";
 import { listNotes } from "@/lib/queries";
-import { categoryLabel } from "@/lib/format";
+import { readingMinutes } from "@/lib/markdown";
+import { categoryLabel, formatDate } from "@/lib/format";
 
 export const metadata: Metadata = {
   title: "Writing",
@@ -25,37 +25,44 @@ export default async function NotesPage({
     <>
       <header className="page-head">
         <div className="container">
-          <nav className="breadcrumb" aria-label="Breadcrumb">
-            <Link href="/">Home</Link>
-            <span>/</span>
-            <span>Writing</span>
-          </nav>
-          <h1 className="display">Notes from the workbench.</h1>
+          <div className="row-between wrap">
+            <nav className="breadcrumb" aria-label="Breadcrumb">
+              <Link href="/">Index</Link>
+              <span className="sep">/</span>
+              <span>Writing</span>
+            </nav>
+            <span className="kicker">
+              <b>04</b> The notebook
+            </span>
+          </div>
+          <h1 className="display">
+            Notes from the <em className="serif">workbench</em>.
+          </h1>
           <p className="lead">
-            I write to find out what I think. Some of it is academic, some is personal, some is thinking-in-progress
-            about the studio. All of it is public.
+            I write to find out what I think. Some of it is academic, some personal, some thinking-in-progress about
+            the studio. All of it public.
           </p>
 
-          <div className="chips mt-3">
+          <div className="row wrap mt-3" style={{ gap: 18 }}>
             {TABS.map((t) => {
               const count = t === "all" ? all.length : all.filter((n) => n.category === t).length;
               return (
                 <Link
                   key={t}
                   href={t === "all" ? "/notes" : `/notes?category=${t}`}
-                  className="chip"
-                  style={
-                    active === t
-                      ? { borderColor: "color-mix(in srgb, var(--accent) 55%, transparent)", color: "var(--accent)", background: "var(--accent-soft)" }
-                      : undefined
-                  }
+                  className="meta"
+                  style={{
+                    paddingBottom: 3,
+                    borderBottom: `1px solid ${active === t ? "var(--accent)" : "transparent"}`,
+                    color: active === t ? "var(--accent)" : undefined,
+                  }}
                 >
-                  {t === "all" ? "All" : categoryLabel(t)} · {count}
+                  {t === "all" ? "All" : categoryLabel(t)} ({count})
                 </Link>
               );
             })}
-            <a href="/feed.xml" className="chip" style={{ marginLeft: "auto" }}>
-              RSS feed
+            <a href="/feed.xml" className="meta" style={{ marginLeft: "auto" }}>
+              RSS feed ↗
             </a>
           </div>
         </div>
@@ -63,12 +70,24 @@ export default async function NotesPage({
 
       <section className="section">
         <div className="container">
-          <div className="grid grid-3">
-            {notes.map((n) => (
-              <NoteCard key={n.id} note={n} />
+          <div className="index-list">
+            {notes.map((n, i) => (
+              <Link key={n.id} href={`/notes/${n.slug}`} className="index-row">
+                <span className="idx">{String(i + 1).padStart(2, "0")}</span>
+                <span>
+                  <span className="title">{n.title}</span>
+                  <span className="desc">{n.excerpt}</span>
+                </span>
+                <span className="side">
+                  {categoryLabel(n.category)} · {formatDate(n.published_at)}
+                  <br />
+                  <span style={{ textTransform: "none", letterSpacing: "0.04em" }}>{readingMinutes(n.body)} min read</span>
+                </span>
+                <span className="arrow">→</span>
+              </Link>
             ))}
+            {!notes.length && <div className="empty">No notes here yet.</div>}
           </div>
-          {!notes.length && <div className="empty">No notes here yet.</div>}
         </div>
       </section>
     </>

@@ -33,24 +33,21 @@ export default async function NotePage({ params }: { params: Promise<{ slug: str
       <header className="page-head">
         <div className="container container-narrow">
           <nav className="breadcrumb" aria-label="Breadcrumb">
-            <Link href="/">Home</Link>
-            <span>/</span>
+            <Link href="/">Index</Link>
+            <span className="sep">/</span>
             <Link href="/notes">Writing</Link>
-            <span>/</span>
+            <span className="sep">/</span>
             <span>{categoryLabel(note.category)}</span>
           </nav>
 
-          <div className="card-meta mt-3">
-            <span className="badge badge-accent">{categoryLabel(note.category)}</span>
+          <div className="article-meta mt-3">
+            <span style={{ color: "var(--accent)" }}>{categoryLabel(note.category)}</span>
             <span>{formatDate(note.published_at)}</span>
-            <span>·</span>
             <span>{readingMinutes(note.body)} min read</span>
           </div>
 
-          <h1 className="display" style={{ fontSize: "clamp(2rem, 4.6vw, 3.1rem)", marginTop: 18 }}>
-            {note.title}
-          </h1>
-          {note.excerpt && <p className="lead">{note.excerpt}</p>}
+          <h1 className="display" style={{ marginTop: 18, maxWidth: "24ch" }}>{note.title}</h1>
+          {note.excerpt && <p className="lead mt-2">{note.excerpt}</p>}
         </div>
       </header>
 
@@ -58,37 +55,41 @@ export default async function NotePage({ params }: { params: Promise<{ slug: str
         <div className="container container-narrow">
           <div className="prose" dangerouslySetInnerHTML={{ __html: renderMarkdown(note.body) }} />
 
-          <div className="chips mt-4">
+          <div className="tags mt-4">
             {parseTags(note.tags).map((t) => (
-              <span key={t} className="chip">{t}</span>
+              <span key={t} className="tag">{t}</span>
             ))}
           </div>
 
-          <hr className="divider" style={{ margin: "40px 0 28px" }} />
+          <div className="rule mt-4" />
 
-          <div className="grid grid-2">
+          <div className="split mt-3" style={{ gridTemplateColumns: "1fr 1fr", gap: 24 }}>
             {older ? (
-              <Link href={`/notes/${older.slug}`} className="card card-hover" style={{ padding: 18 }}>
-                <div className="card-meta">← Older</div>
-                <div className="card-title mt-1">{older.title}</div>
+              <Link href={`/notes/${older.slug}`}>
+                <span className="meta">← Previous</span>
+                <div style={{ fontSize: 16, marginTop: 8, letterSpacing: "-0.02em" }}>{older.title}</div>
               </Link>
             ) : (
-              <div />
+              <span />
             )}
             {newer && (
-              <Link href={`/notes/${newer.slug}`} className="card card-hover" style={{ padding: 18, textAlign: "right" }}>
-                <div className="card-meta" style={{ justifyContent: "flex-end" }}>Newer →</div>
-                <div className="card-title mt-1">{newer.title}</div>
+              <Link href={`/notes/${newer.slug}`} style={{ textAlign: "right" }}>
+                <span className="meta">Next →</span>
+                <div style={{ fontSize: 16, marginTop: 8, letterSpacing: "-0.02em" }}>{newer.title}</div>
               </Link>
             )}
           </div>
 
-          <div className="card mt-4" style={{ padding: 22, display: "flex", gap: 16, flexWrap: "wrap", alignItems: "center", justifyContent: "space-between" }}>
-            <div>
-              <div className="card-title">Found this useful?</div>
-              <p className="muted" style={{ fontSize: 13.5 }}>I reply to every message, usually within two days.</p>
+          <div className="cta-block mt-5" style={{ borderBottom: 0 }}>
+            <div className="row-between wrap" style={{ gap: 18 }}>
+              <div>
+                <span className="kicker">
+                  <b>◆</b> End of note
+                </span>
+                <p className="h3" style={{ marginTop: 10 }}>Found this useful? Say so.</p>
+              </div>
+              <Link href="/contact" className="btn btn-primary">Write to me</Link>
             </div>
-            <Link href="/contact" className="btn btn-primary btn-sm">Write to me</Link>
           </div>
         </div>
       </article>
