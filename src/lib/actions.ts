@@ -25,7 +25,7 @@ function refreshAll() {
 /* ---------------------------------------------------------------- auth ---- */
 
 export async function setupAction(formData: FormData) {
-  if (adminExists()) redirect("/login");
+  if (await adminExists()) redirect("/login");
 
   const username = str(formData.get("username")).toLowerCase();
   const name = str(formData.get("name")) || username;
@@ -42,7 +42,7 @@ export async function setupAction(formData: FormData) {
 }
 
 export async function loginAction(formData: FormData) {
-  if (!adminExists()) redirect("/setup");
+  if (!(await adminExists())) redirect("/setup");
   const username = str(formData.get("username"));
   const password = str(formData.get("password"));
   const user = await findUser(username);
@@ -77,11 +77,11 @@ function valueFor(field: FieldDef, formData: FormData): string | number {
   return str(formData.get(field.name));
 }
 
-function uniqueSlug(table: string, base: string, ignoreId?: number) {
+async function uniqueSlug(table: string, base: string, ignoreId?: number) {
   let slug = base;
   let n = 2;
   while (
-    get(`SELECT id FROM ${table} WHERE slug = ? AND id IS NOT ?`, slug, ignoreId ?? null)
+    await get(`SELECT id FROM ${table} WHERE slug = ? AND id IS NOT ?`, slug, ignoreId ?? null)
   ) {
     slug = `${base}-${n++}`;
     if (n > 50) break;
@@ -102,7 +102,7 @@ export async function saveItemAction(formData: FormData) {
 
   if ("slug" in values) {
     const base = slugify(str(formData.get("slug")) || String(values.title || ""));
-    values.slug = uniqueSlug(collection.table, base, id ?? undefined);
+    values.slug = await uniqueSlug(collection.table, base, id ?? undefined);
   }
   if (!values.published_at && collection.slug === "notes") {
     values.published_at = new Date().toISOString().slice(0, 10);
@@ -111,10 +111,10 @@ export async function saveItemAction(formData: FormData) {
 
   if (id) {
     const sets = Object.keys(values).map((k) => `${k} = ?`).join(", ");
-    run(`UPDATE ${collection.table} SET ${sets} WHERE id = ?`, ...Object.values(values), id);
+    await run(`UPDATE ${collection.table} SET ${sets} WHERE id = ?`, ...Object.values(values), id);
   } else {
     const cols = Object.keys(values);
-    run(
+    await run(
       `INSERT INTO ${collection.table} (${cols.join(", ")}) VALUES (${cols.map(() => "?").join(", ")})`,
       ...Object.values(values)
     );
@@ -129,7 +129,7 @@ export async function deleteItemAction(formData: FormData) {
   const collection = getCollection(str(formData.get("__collection")));
   const id = Number(str(formData.get("__id")));
   if (!collection || !Number.isFinite(id)) redirect("/admin");
-  run(`DELETE FROM ${collection.table} WHERE id = ?`, id);
+  await run(`DELETE FROM ${collection.table} WHERE id = ?`, id);
   refreshAll();
   redirect(`/admin/${collection.slug}?deleted=1`);
 }
@@ -163,7 +163,7 @@ export async function saveProfileAction(formData: FormData) {
   await requireUser();
   const values = PROFILE_FIELDS.map((f) => str(formData.get(f)));
   const sets = PROFILE_FIELDS.map((f) => `${f} = ?`).join(", ");
-  run(`UPDATE profile SET ${sets}, updated_at = datetime('now') WHERE id = 1`, ...values);
+  await run(`UPDATE profile SET ${sets}, updated_at = datetime('now') WHERE id = 1`, ...values);
   refreshAll();
   redirect("/admin/profile?saved=1");
 }
@@ -184,13 +184,13 @@ export async function contactAction(formData: FormData) {
     redirect("/contact?error=1");
   }
 
-  const recent = get<{ n: number }>(
+  const recent = await get<{ n: number }>(
     "SELECT COUNT(*) AS n FROM messages WHERE email = ? AND created_at > datetime('now', '-2 minutes')",
     email
   );
   if ((recent?.n ?? 0) >= 3) redirect("/contact?sent=1");
 
-  run(
+  await run(
     "INSERT INTO messages (name, email, subject, body, kind) VALUES (?, ?, ?, ?, ?)",
     name,
     email,
@@ -209,12 +209,12 @@ export async function messageAction(formData: FormData) {
   const op = str(formData.get("op"));
   if (!Number.isFinite(id)) redirect("/admin/messages");
 
-  if (op === "read") run("UPDATE messages SET is_read = 1 WHERE id = ?", id);
-  else if (op === "unread") run("UPDATE messages SET is_read = 0 WHERE id = ?", id);
-  else if (op === "archive") run("UPDATE messages SET is_archived = 1, is_read = 1 WHERE id = ?", id);
-  else if (op === "restore") run("UPDATE messages SET is_archived = 0 WHERE id = ?", id);
-  else if (op === "delete") run("DELETE FROM messages WHERE id = ?", id);
-  else if (op === "readall") run("UPDATE messages SET is_read = 1");
+  if (op === "read") await run("UPDATE messages SET is_read = 1 WHERE id = ?", id);
+  else if (op === "unread") await run("UPDATE messages SET is_read = 0 WHERE id = ?", id);
+  else if (op === "archive") await run("UPDATE messages SET is_archived = 1, is_read = 1 WHERE id = ?", id);
+  else if (op === "restore") await run("UPDATE messages SET is_archived = 0 WHERE id = ?", id);
+  else if (op === "delete") await run("DELETE FROM messages WHERE id = ?", id);
+  else if (op === "readall") await run("UPDATE messages SET is_read = 1");
   revalidatePath("/admin/messages");
   revalidatePath("/admin");
   redirect(`/admin/messages${str(formData.get("view")) === "archived" ? "?view=archived" : ""}`);
@@ -227,7 +227,7 @@ export async function reorderAction(formData: FormData) {
   const direction = str(formData.get("direction"));
   if (!collection || !Number.isFinite(id)) redirect("/admin");
 
-  const rows = all<{ id: number; sort: number }>(
+  const rows = await all<{ id: number; sort: number }>(
     `SELECT id, sort FROM ${collection.table} ORDER BY sort ASC, id ASC`
   );
   const index = rows.findIndex((r) => r.id === id);
@@ -236,8 +236,8 @@ export async function reorderAction(formData: FormData) {
     const a = rows[index];
     const b = rows[swapWith];
     const sa = a.sort;
-    run(`UPDATE ${collection.table} SET sort = ? WHERE id = ?`, b.sort, a.id);
-    run(`UPDATE ${collection.table} SET sort = ? WHERE id = ?`, sa, b.id);
+    await run(`UPDATE ${collection.table} SET sort = ? WHERE id = ?`, b.sort, a.id);
+    await run(`UPDATE ${collection.table} SET sort = ? WHERE id = ?`, sa, b.id);
   }
   refreshAll();
   redirect(`/admin/${collection.slug}`);

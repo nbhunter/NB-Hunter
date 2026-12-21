@@ -8,11 +8,11 @@ export const metadata: Metadata = {
   description: "Degrees, results, certificates and the skills behind them.",
 };
 
-export default function AcademicsPage() {
-  const education = listEducation();
-  const certificates = listCertifications();
-  const skills = listSkills();
-  const academicNotes = listNotes({ category: "academic", limit: 4 });
+export default async function AcademicsPage() {
+  const education = await listEducation();
+  const certificates = await listCertifications();
+  const skills = await listSkills();
+  const academicNotes = await listNotes({ category: "academic", limit: 4 });
 
   const grouped = skills.reduce<Record<string, typeof skills>>((acc, sk) => {
     (acc[sk.category || "General"] ||= []).push(sk);

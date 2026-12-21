@@ -3,7 +3,7 @@ import { listNotes, listProjects } from "@/lib/queries";
 
 export const dynamic = "force-dynamic";
 
-export default function sitemap(): MetadataRoute.Sitemap {
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const base = (process.env.NEXT_PUBLIC_SITE_URL || "https://nbhunter.2bd.net").replace(/\/$/, "");
   const now = new Date();
 
@@ -14,14 +14,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: p === "" ? 1 : 0.8,
   }));
 
-  const notes = listNotes().map((n) => ({
+  const notes = (await listNotes()).map((n) => ({
     url: `${base}/notes/${n.slug}`,
     lastModified: new Date(n.updated_at || n.published_at || now),
     changeFrequency: "monthly" as const,
     priority: 0.6,
   }));
 
-  const projects = listProjects().map((p) => ({
+  const projects = (await listProjects()).map((p) => ({
     url: `${base}/projects/${p.slug}`,
     lastModified: now,
     changeFrequency: "monthly" as const,

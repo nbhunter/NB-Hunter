@@ -24,7 +24,7 @@ export async function GET() {
     site: process.env.NEXT_PUBLIC_SITE_URL || "https://nbhunter.2bd.net",
   };
   for (const table of TABLES) {
-    dump[table] = all(`SELECT * FROM ${table}`);
+    dump[table] = await all(`SELECT * FROM ${table}`);
   }
 
   const stamp = new Date().toISOString().slice(0, 10);

@@ -5,8 +5,8 @@ import { brandMark } from "@/lib/format";
 
 export const dynamic = "force-dynamic";
 
-export default function SiteLayout({ children }: { children: React.ReactNode }) {
-  const profile = getProfile();
+export default async function SiteLayout({ children }: { children: React.ReactNode }) {
+  const profile = await getProfile();
   const base = process.env.NEXT_PUBLIC_SITE_URL || "https://nbhunter.2bd.net";
   const mark = brandMark(profile.brand);
   const socials = [

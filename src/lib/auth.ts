@@ -32,25 +32,28 @@ export function verifyPassword(password: string, stored: string): boolean {
   }
 }
 
-export function adminExists(): boolean {
-  const row = get<{ n: number }>("SELECT COUNT(*) AS n FROM users");
+export async function adminExists(): Promise<boolean> {
+  const row = await get<{ n: number }>("SELECT COUNT(*) AS n FROM users");
   return (row?.n ?? 0) > 0;
 }
 
 export async function createAdmin(username: string, name: string, password: string): Promise<User> {
   const hash = hashPassword(password);
-  run(
+  await run(
     "INSERT INTO users (username, name, password_hash) VALUES (?, ?, ?)",
     username.trim().toLowerCase(),
     name.trim() || username.trim(),
     hash
   );
-  const user = get<User>("SELECT id, username, name FROM users WHERE username = ?", username.trim().toLowerCase());
+  const user = await get<User>(
+    "SELECT id, username, name FROM users WHERE username = ?",
+    username.trim().toLowerCase()
+  );
   return user!;
 }
 
 export async function findUser(username: string) {
-  return get<{ id: number; username: string; name: string; password_hash: string }>(
+  return await get<{ id: number; username: string; name: string; password_hash: string }>(
     "SELECT id, username, name, password_hash FROM users WHERE username = ?",
     username.trim().toLowerCase()
   );
@@ -59,8 +62,8 @@ export async function findUser(username: string) {
 export async function startSession(userId: number) {
   const token = crypto.randomBytes(32).toString("base64url");
   const expires = Date.now() + MAX_AGE * 1000;
-  run("INSERT INTO sessions (token, user_id, expires_at) VALUES (?, ?, ?)", token, userId, expires);
-  run("DELETE FROM sessions WHERE expires_at < ?", Date.now());
+  await run("INSERT INTO sessions (token, user_id, expires_at) VALUES (?, ?, ?)", token, userId, expires);
+  await run("DELETE FROM sessions WHERE expires_at < ?", Date.now());
 
   const jar = await cookies();
   jar.set(COOKIE, token, {
@@ -75,7 +78,7 @@ export async function startSession(userId: number) {
 export async function endSession() {
   const jar = await cookies();
   const token = jar.get(COOKIE)?.value;
-  if (token) run("DELETE FROM sessions WHERE token = ?", token);
+  if (token) await run("DELETE FROM sessions WHERE token = ?", token);
   jar.delete(COOKIE);
 }
 
@@ -83,7 +86,7 @@ export async function currentUser(): Promise<User | null> {
   const jar = await cookies();
   const token = jar.get(COOKIE)?.value;
   if (!token) return null;
-  const row = get<{ id: number; username: string; name: string; expires_at: number }>(
+  const row = await get<{ id: number; username: string; name: string; expires_at: number }>(
     `SELECT u.id, u.username, u.name, s.expires_at
        FROM sessions s JOIN users u ON u.id = s.user_id
       WHERE s.token = ?`,
@@ -91,7 +94,7 @@ export async function currentUser(): Promise<User | null> {
   );
   if (!row) return null;
   if (row.expires_at < Date.now()) {
-    run("DELETE FROM sessions WHERE token = ?", token);
+    await run("DELETE FROM sessions WHERE token = ?", token);
     return null;
   }
   return { id: row.id, username: row.username, name: row.name };

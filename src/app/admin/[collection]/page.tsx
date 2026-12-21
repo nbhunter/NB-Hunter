@@ -23,7 +23,7 @@ export default async function CollectionList({
   const coll = getCollection(slug);
   if (!coll) notFound();
 
-  const rows = all<Record<string, string | number>>(`SELECT * FROM ${coll.table} ORDER BY ${coll.orderBy}`);
+  const rows = await all<Record<string, string | number>>(`SELECT * FROM ${coll.table} ORDER BY ${coll.orderBy}`);
   const metaFields = META_FIELDS.filter((name) => coll.fields.some((f) => f.name === name)).slice(0, 3);
 
   const displayValue = (row: Record<string, string | number>, name: string) => {

@@ -11,7 +11,7 @@ export default async function SearchPage({
 }) {
   const { q } = await searchParams;
   const query = (q || "").trim();
-  const results = query ? search(query) : [];
+  const results = query ? await search(query) : [];
 
   return (
     <>

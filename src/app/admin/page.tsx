@@ -5,16 +5,19 @@ import { formatDate } from "@/lib/format";
 
 export const dynamic = "force-dynamic";
 
-export default function AdminDashboard() {
-  const drafts = count("notes", "published = 0");
-  const published = count("notes", "published = 1");
-  const projects = count("projects");
-  const unread = count("messages", "is_read = 0 AND is_archived = 0");
-  const certificates = count("certifications");
-  const messages = listMessages().slice(0, 3);
-  const profile = getProfile();
+export default async function AdminDashboard() {
+  const [drafts, published, projects, unread, certificates, allMessages, profile] = await Promise.all([
+    count("notes", "published = 0"),
+    count("notes", "published = 1"),
+    count("projects"),
+    count("messages", "is_read = 0 AND is_archived = 0"),
+    count("certifications"),
+    listMessages(),
+    getProfile(),
+  ]);
+  const messages = allMessages.slice(0, 3);
 
-  const byCategory = all<{ category: string; n: number }>(
+  const byCategory = await all<{ category: string; n: number }>(
     "SELECT category, COUNT(*) AS n FROM notes WHERE published = 1 GROUP BY category ORDER BY n DESC"
   );
   const maxCategory = Math.max(1, ...byCategory.map((c) => c.n));

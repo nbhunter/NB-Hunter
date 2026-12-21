@@ -18,7 +18,7 @@ export default async function NotesPage({
 }) {
   const { category } = await searchParams;
   const active = category && TABS.includes(category) ? category : "all";
-  const all = listNotes();
+  const all = await listNotes();
   const notes = active === "all" ? all : all.filter((n) => n.category === active);
 
   return (

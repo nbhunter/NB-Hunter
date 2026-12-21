@@ -5,7 +5,7 @@ import { collections } from "@/lib/collections";
 
 export const dynamic = "force-dynamic";
 
-export default function BackupPage() {
+export default async function BackupPage() {
   const dbPath = process.env.DB_PATH || path.join(process.cwd(), "data", "nbhunter.db");
   let size = "—";
   try {
@@ -14,16 +14,10 @@ export default function BackupPage() {
     size = "not created yet";
   }
 
-  const rows = [
-    { name: "notes", n: all("SELECT id FROM notes").length },
-    { name: "projects", n: all("SELECT id FROM projects").length },
-    { name: "education", n: all("SELECT id FROM education").length },
-    { name: "certifications", n: all("SELECT id FROM certifications").length },
-    { name: "skills", n: all("SELECT id FROM skills").length },
-    { name: "services", n: all("SELECT id FROM services").length },
-    { name: "milestones", n: all("SELECT id FROM milestones").length },
-    { name: "messages", n: all("SELECT id FROM messages").length },
-  ];
+  const tables = ["notes", "projects", "education", "certifications", "skills", "services", "milestones", "messages"];
+  const rows = await Promise.all(
+    tables.map(async (table) => ({ name: table, n: (await all(`SELECT id FROM ${table}`)).length }))
+  );
 
   return (
     <>

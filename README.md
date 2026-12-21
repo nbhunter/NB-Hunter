@@ -13,6 +13,8 @@ npm install
 npm run dev          # http://localhost:3000
 ```
 
+> ডেটাবেস (`data/nbhunter.db`) প্রথম রিকোয়েস্টেই নিজে থেকে তৈরি হয়। আলাদা করে বানাতে চাইলে: `npm run db:init`।
+
 প্রথমবার ব্রাউজারে `http://localhost:3000/admin` খুললে সাইট আপনাকে `/setup` পেজে নিয়ে যাবে — সেখানে **নিজের নাম, ইউজারনেম ও পাসওয়ার্ড** দিয়ে ওনার অ্যাকাউন্ট তৈরি করুন। ওই পাসওয়ার্ড আর কেউ রিসেট করতে পারবে না, তাই কোথাও লিখে রাখুন।
 
 অ্যাডমিন প্যানেল: `http://localhost:3000/admin`
@@ -49,7 +51,7 @@ npm run dev          # http://localhost:3000
 ### টেক স্ট্যাক
 - **Next.js 15** (App Router, Server Components, Server Actions)
 - **TypeScript** — strict mode
-- **SQLite** — Node 22-এর বিল্ট-ইন `node:sqlite`; কোনো নেটিভ মডিউল কম্পাইল করতে হয় না
+- **SQLite** — লোকালে Node 22-এর বিল্ট-ইন `node:sqlite` (নেটিভ মডিউল লাগে না), আর হোস্টিং-এ একই কোড দিয়ে **Turso / libSQL** (`@libsql/client`) — শুধু `TURSO_DATABASE_URL` বসালেই ডেটাবেস ক্লাউডে চলে যায়
 - **হাতে লেখা CSS** — কোনো Tailwind/UI লাইব্রেরি নেই, তাই সাইট হালকা ও সম্পূর্ণ নিয়ন্ত্রণে
 - **ডিজাইন ল্যাঙ্গুয়েজ** — "paper & ink" এডিটরিয়াল আর্কাইভ: ওয়ার্ম পেপার, হেয়ারলাইন রুল, নম্বরযুক্ত সেকশন, ইনডেক্স-রো, ক্রপ-মার্ক প্লেট, একটা ভের্মিলিয়ন অ্যাকসেন্ট। লাইট = Paper Edition, ডার্ক = Night Edition (একই জ্যামিতি, উল্টো রঙ)
 - **টাইপোগ্রাফি** — Archivo (variable, width+weight axis) · Instrument Serif italic · JetBrains Mono · Noto Sans Bengali
@@ -173,7 +175,7 @@ docker run -d --name nbhunter -p 127.0.0.1:3000:3000 \
 | Azure for Students | $১০০ ক্রেডিট, কার্ড লাগে না | ⚠️ App Service F1-এ দিনে ৬০ মিনিট compute | B1 প্ল্যানে নিলে $১০০-তে ~৭ মাস |
 | Render (free) | ৫১২ MB, ৭৫০ ঘণ্টা/মাস | ❌ প্রতি ডিপ্লয়ে ফাইল মুছে যায় | ১৫ মিনিট নিষ্ক্রিয় থাকলে ঘুমায় |
 | Koyeb (free) | ১ সার্ভিস, ৫১২ MB | ❌ free-তে volume নেই | কার্ড হোল্ড, scale-to-zero |
-| Vercel / Netlify | সার্ভারলেস, দ্রুত CDN | ❌ ফাইলসিস্টেম নেই | Turso/Neon-এ ডেটাবেস সরালে চলবে (কোড বদলাতে হবে) |
+| **Vercel + Turso** ⭐ | সার্ভারলেস + ফ্রি CDN, কাস্টম ডোমেইন, অটো HTTPS | ✅ (Turso-তে) | Hobby শুধু non-commercial; এই রিপোতে Turso সাপোর্ট **রেডি** — §৫.২ দেখুন |
 
 > DigitalOcean-এর $২০০ স্টুডেন্ট ক্রেডিট **২০২৬ সালের ১ আগস্ট বন্ধ হয়ে গেছে** — পুরনো গাইডে যেটা দেখবেন, সেটা আর নেই।
 
@@ -189,11 +191,37 @@ fly deploy --ha=false                              # একটা মেশি�
 fly certs add nbhunter.2bd.net
 ```
 
-3. **ডেটাবেস সরিয়ে দিতে রাজি হলে** — Heroku student credit বা Vercel + Turso/Neon। কোডে `src/lib/db.ts`-এর জায়গায় libSQL/Postgres ক্লায়েন্ট বসাতে হবে; বললে করে দেব।
+3. **ডেটাবেস সরিয়ে দিতে রাজি হলে** — **Vercel + Turso** (কোড এখন রেডি, ধাপগুলো §৫.২ + [`DEPLOY-VERCEL.md`](DEPLOY-VERCEL.md)-এ) বা Heroku student credit। আর দ্রুততম, ঝামেলাহীন ফ্রি ডিপ্লয় চাইলে সোজা **§৫.২** পড়ুন।
 
-> ⚠️ **Render free / Vercel / Netlify**-তে সরাসরি দিলে সাইট চলবে, কিন্তু **আপনার লেখা ডেটা প্রতি ডিপ্লয়ে মুছে যাবে**।
+> ⚠️ **Render free / Vercel / Netlify**-তে শুধু ফাইল-ভিত্তিক SQLite নিয়ে দিলে **আপনার লেখা ডেটা প্রতি ডিপ্লয়ে মুছে যাবে**। ডেটাবেস Turso-তে নিলে এই সমস্যা নেই।
 
 **ডোমেইন:** যেখানেই হোস্ট করুন, `2bd.net`-এর DNS-এ `nbhunter` নামে **A রেকর্ড** (সার্ভারের IP) বা প্ল্যাটফর্মের hostname-এ **CNAME** বসাবেন। HTTPS Let's Encrypt/certbot বা প্ল্যাটফর্ম নিজেই দেবে।
+
+## ৫.২. Vercel + Turso — সবচেয়ে সহজ ফ্রি ডিপ্লয় (সুপারিশ)
+
+**কেন:** Vercel-এ ফাইলসিস্টেম নেই, তাই ডেটাবেসটা Turso (libSQL) — SQLite-এরই ক্লাউড ভার্সন। কোডে দুটোই একসাথে চলে: ভেরিয়েবল না থাকলে লোকাল ফাইল, থাকলে Turso। পুরো ধাপে-ধাপে গাইড: **[`DEPLOY-VERCEL.md`](DEPLOY-VERCEL.md)**।
+
+সংক্ষেপে:
+
+```bash
+# ১. Turso-তে ডেটাবেস + টোকেন
+turso db create nbhunter --location sin
+turso db show nbhunter --url
+turso db tokens create nbhunter
+
+# ২. .env.local-এ বসিয়ে টেবিল + ডেমো কনটেন্ট তৈরি
+#    TURSO_DATABASE_URL=libsql://... / TURSO_AUTH_TOKEN=...
+npm run db:init
+
+# ৩. GitHub-এ পুশ, তারপর vercel.com/new → Import → env ৩টি → Deploy
+```
+
+তারপর Vercel → **Settings → Domains** → `nbhunter.2bd.net` → DNS-এ `CNAME nbhunter → cname.vercel-dns.com`। ডিপ্লয়ের পর `/setup` খুলে নিজের অ্যাডমিন অ্যাকাউন্ট বানান।
+
+| | ফ্রি লিমিট |
+| --- | --- |
+| Vercel Hobby | ১০০ GB ব্যান্ডউইথ, ১০ লাখ ফাংশন কল, কাস্টম ডোমেইন + অটো HTTPS, কার্ড লাগে না — শুধু non-commercial |
+| Turso Free | ৫ GB স্টোরেজ, ৫০ কোটি row read / ১ কোটি write প্রতি মাসে, ১ দিনের restore, কার্ড লাগে না |
 
 ## ৬. ব্যাকআপ
 
@@ -233,6 +261,7 @@ sqlite3 data/nbhunter.db ".backup ~/backups/nbhunter-$(date +%F).db"
 npm run dev      # ডেভ সার্ভার (0.0.0.0:3000)
 npm run build    # প্রোডাকশন বিল্ড
 npm start        # প্রোডাকশন সার্ভার
+npm run db:init  # টেবিল + স্টার্টার কনটেন্ট (লোকাল ফাইল বা Turso), কানেকশন যাচাই
 npx tsc --noEmit # টাইপ চেক
 ```
 
@@ -245,7 +274,8 @@ npx tsc --noEmit # টাইপ চেক
 | ছবি দেখাচ্ছে না | `/admin/profile`-এ avatar URL দিন (https), নাহলে মনোগ্রাম দেখাবে |
 | ফন্ট লোড হচ্ছে না | `@fontsource-variable/*` প্যাকেজ ইনস্টল আছে কিনা দেখুন (`npm ci`) |
 | ডেটা হারিয়ে গেছে | `data/nbhunter.db` রিস্টোর করুন, অথবা JSON ব্যাকআপ দেখুন |
+| Vercel-এ ৫০০: `TURSO_DATABASE_URL is not set` | Vercel → Settings → Environment Variables-এ URL + token যোগ করে Redeploy করুন (§৫.২) |
 
 ---
 
-Built for **NB Hunter** · Cox's Bazar, Bangladesh · Next.js + SQLite
+Built for **NB Hunter** · Cox's Bazar, Bangladesh · Next.js + SQLite (লোকাল) / Turso (হোস্টেড)
