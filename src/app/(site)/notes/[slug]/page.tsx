@@ -48,6 +48,13 @@ export default async function NotePage({ params }: { params: Promise<{ slug: str
 
           <h1 className="display" style={{ marginTop: 18, maxWidth: "24ch" }}>{note.title}</h1>
           {note.excerpt && <p className="lead mt-2">{note.excerpt}</p>}
+
+          {note.cover_url && (
+            <figure className="figure-cover">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={note.cover_url} alt={`${note.title} cover`} />
+            </figure>
+          )}
         </div>
       </header>
 

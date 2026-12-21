@@ -93,6 +93,17 @@ sessions     লগইন সেশন (token + expiry)
 | নেভিগেশন | `src/components/site-header.tsx` |
 | ডেমো ডেটা | `src/lib/seed.ts` (শুধু ফাঁকা ডেটাবেসে চলে) |
 | সাইটের URL | `.env`-এ `NEXT_PUBLIC_SITE_URL` |
+| ছবি (avatar, cover) | `/admin/media` — আপলোড করে URL কপি করুন |
+
+### ছবি ও মিডিয়া
+
+ফোনের গ্যালারি বা ক্যামেরা থেকে সোজা ছবি আপলোড — `/admin/media` → **Upload a photo**।
+
+- আপলোডের আগে ব্রাউজারই ছবিটা **max 1600px, JPEG ~86%** করে ছোট করে নেয় (ফোনের ৫ MB ছবি ~৩০০ KB হয়ে যায়), তাই ধীর ইন্টারনেটেও ঠিকঠাক যায়।
+- ছবি **ডেটাবেসের ভেতরেই** (`media` টেবিল, BLOB) থাকে — Vercel-এ আলাদা স্টোরেজ/কার্ড লাগে না, ব্যাকআপেও একসাথে চলে যায়।
+- প্রতিটি ছবির নিচে **Copy URL** — `/media/3` (শর্ট) বা পুরো `https://nbhunter.2bd.net/media/3`।
+- কোথায় বসাবেন: profile-এর **Avatar URL**, note/project-এর **Cover image** ফিল্ড, অথবা নোটের Markdown-এ `![caption](/media/3)`।
+- সীমা: প্রতি ছবি সর্বোচ্চ ৪ MB (resize-এর পরে), ফরম্যাট JPG/PNG/WebP/GIF/AVIF। `media` রুটটা immutable ক্যাশ দেয়, তাই ছবি বারবার লোড হয় না।
 
 ### থেকে যাওয়া ফিচার যোগ করার সহজ রেসিপি
 1. `src/lib/db.ts`-এর `SCHEMA`-তে নতুন `CREATE TABLE IF NOT EXISTS` যোগ করুন।

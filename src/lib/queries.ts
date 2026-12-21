@@ -59,6 +59,7 @@ export type Project = {
   body: string;
   tags: string;
   stack: string;
+  cover_url: string;
   repo_url: string;
   live_url: string;
   status: string;
@@ -75,6 +76,7 @@ export type Note = {
   excerpt: string;
   body: string;
   tags: string;
+  cover_url: string;
   category: string;
   published: number;
   published_at: string;

@@ -220,6 +220,16 @@ export async function messageAction(formData: FormData) {
   redirect(`/admin/messages${str(formData.get("view")) === "archived" ? "?view=archived" : ""}`);
 }
 
+export async function deleteMediaAction(formData: FormData) {
+  await requireUser();
+  const id = Number(str(formData.get("id")));
+  if (Number.isInteger(id) && id > 0) {
+    await run("DELETE FROM media WHERE id = ?", id);
+  }
+  revalidatePath("/admin/media");
+  redirect("/admin/media?deleted=1");
+}
+
 export async function reorderAction(formData: FormData) {
   await requireUser();
   const collection = getCollection(str(formData.get("__collection")));

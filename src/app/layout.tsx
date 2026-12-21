@@ -29,8 +29,15 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image", title: "NB Hunter", description: "Academics, work and a studio in the making." },
   alternates: { canonical: "/", types: { "application/rss+xml": "/feed.xml" } },
   icons: {
-    icon: [{ url: "/icon.svg", type: "image/svg+xml" }],
+    icon: [
+      { url: "/icon.svg", type: "image/svg+xml" },
+      { url: "/icon-192.png", sizes: "192x192", type: "image/png" },
+      { url: "/favicon.ico", sizes: "any" },
+    ],
+    apple: [{ url: "/apple-icon.png", sizes: "180x180" }],
   },
+  manifest: "/manifest.webmanifest",
+  appleWebApp: { capable: true, title: "NB Hunter", statusBarStyle: "default" },
 };
 
 export const viewport: Viewport = {

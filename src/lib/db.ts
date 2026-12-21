@@ -86,6 +86,7 @@ CREATE TABLE IF NOT EXISTS projects (
   body TEXT NOT NULL DEFAULT '',
   tags TEXT NOT NULL DEFAULT '[]',
   stack TEXT NOT NULL DEFAULT '',
+  cover_url TEXT NOT NULL DEFAULT '',
   repo_url TEXT NOT NULL DEFAULT '',
   live_url TEXT NOT NULL DEFAULT '',
   status TEXT NOT NULL DEFAULT 'building',
@@ -102,6 +103,7 @@ CREATE TABLE IF NOT EXISTS notes (
   excerpt TEXT NOT NULL DEFAULT '',
   body TEXT NOT NULL DEFAULT '',
   tags TEXT NOT NULL DEFAULT '[]',
+  cover_url TEXT NOT NULL DEFAULT '',
   category TEXT NOT NULL DEFAULT 'personal',
   published INTEGER NOT NULL DEFAULT 1,
   published_at TEXT NOT NULL DEFAULT (datetime('now')),
@@ -124,6 +126,16 @@ CREATE TABLE IF NOT EXISTS milestones (
   description TEXT NOT NULL DEFAULT '',
   kind TEXT NOT NULL DEFAULT 'personal',
   sort INTEGER NOT NULL DEFAULT 0
+);
+
+CREATE TABLE IF NOT EXISTS media (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  filename TEXT NOT NULL DEFAULT '',
+  mime TEXT NOT NULL DEFAULT 'image/jpeg',
+  size INTEGER NOT NULL DEFAULT 0,
+  alt TEXT NOT NULL DEFAULT '',
+  data BLOB NOT NULL,
+  created_at TEXT NOT NULL DEFAULT (datetime('now'))
 );
 
 CREATE TABLE IF NOT EXISTS messages (
@@ -153,6 +165,13 @@ export type { Param, Row, Driver };
 export const SCHEMA_STATEMENTS = SCHEMA_SQL.split(";")
   .map((s) => s.trim())
   .filter(Boolean);
+
+/**
+ * Bump this whenever SCHEMA_SQL gains a table or column. Existing databases
+ * (Turso included) are upgraded in place on the next request — no terminal,
+ * no manual migration step.
+ */
+const SCHEMA_VERSION = 2;
 
 declare global {
   // eslint-disable-next-line no-var
@@ -185,19 +204,40 @@ function createDriver(): Driver {
   return createFileDriver(file);
 }
 
+async function ensureColumn(driver: Driver, table: string, column: string, ddl: string) {
+  const columns = await driver.all(`SELECT name FROM pragma_table_info('${table}')`, []);
+  if (!columns.some((row) => String(row.name) === column)) {
+    await driver.run(`ALTER TABLE ${table} ADD COLUMN ${column} ${ddl}`, []);
+  }
+}
+
+/** Creates the schema once, then upgrades older databases in place. */
+async function migrate(driver: Driver) {
+  await driver.run("CREATE TABLE IF NOT EXISTS meta (key TEXT PRIMARY KEY, value TEXT NOT NULL DEFAULT '')", []);
+
+  const row = await driver.get("SELECT value FROM meta WHERE key = 'schema_version'", []);
+  const current = row ? Number(row.value) || 0 : 0;
+  if (current >= SCHEMA_VERSION) return;
+
+  // Everything here is idempotent, so running the full script on an existing
+  // database only fills in what is missing.
+  for (const statement of SCHEMA_STATEMENTS) await driver.run(statement, []);
+
+  await ensureColumn(driver, "projects", "cover_url", "TEXT NOT NULL DEFAULT ''");
+  await ensureColumn(driver, "notes", "cover_url", "TEXT NOT NULL DEFAULT ''");
+
+  await driver.run(
+    "INSERT INTO meta (key, value) VALUES ('schema_version', ?) ON CONFLICT(key) DO UPDATE SET value = excluded.value",
+    [String(SCHEMA_VERSION)]
+  );
+}
+
 /** Opens the database once per process and makes sure the schema exists. */
 function ready(): Promise<Driver> {
   if (!globalThis.__nbReady) {
     globalThis.__nbReady = (async () => {
       const driver = createDriver();
-      const existing = await driver.get(
-        "SELECT name FROM sqlite_master WHERE type = 'table' AND name = 'meta'",
-        []
-      );
-
-      if (!existing) {
-        for (const statement of SCHEMA_STATEMENTS) await driver.run(statement, []);
-      }
+      await migrate(driver);
 
       await driver.run(
         "INSERT OR IGNORE INTO profile (id, brand, full_name, headline, tagline) VALUES (1, ?, ?, ?, ?)",

@@ -28,6 +28,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
       glyph: c.icon,
       count: c.slug === "notes" ? drafts : 0,
     })),
+    { href: "/admin/media", label: "Media", glyph: "▣" },
     { href: "/admin/messages", label: "Inbox", glyph: "✉", count: unread },
     { href: "/admin/profile", label: "Site & profile", glyph: "⚙" },
     { href: "/admin/backup", label: "Backup", glyph: "⇩" },
