@@ -465,6 +465,99 @@ details.new-panel .panel-body {
   color: var(--accent);
 }
 
+/* ------------------------------------------------------------------- media */
+
+.media-upload {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+}
+
+.media-upload .btn {
+  cursor: pointer;
+}
+
+.media-upload .btn.is-busy {
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+.media-upload .help {
+  flex: 1 1 240px;
+  max-width: 52ch;
+  line-height: 1.55;
+}
+
+.media-error {
+  flex-basis: 100%;
+  margin: 0;
+  color: #b3261e;
+  font-size: 13px;
+}
+
+.media-ok {
+  flex-basis: 100%;
+  margin: 0;
+  font-size: 13px;
+  color: var(--moss);
+}
+
+.media-ok code {
+  font-family: var(--font-mono);
+  font-size: 12px;
+}
+
+.media-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: 14px;
+}
+
+.media-card {
+  margin: 0;
+  border: 1px solid var(--rule);
+  background: var(--paper-2);
+  display: flex;
+  flex-direction: column;
+}
+
+.media-card img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-bottom: 1px solid var(--rule);
+  background: var(--paper-3);
+}
+
+.media-card figcaption {
+  padding: 10px 12px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.media-name {
+  font-size: 13px;
+  font-weight: 550;
+  letter-spacing: -0.01em;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.media-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 2px;
+}
+
+.media-actions .media-delete {
+  margin-left: auto;
+}
+
 /* --------------------------------------------------------------- responsive */
 
 @media (max-width: 1080px) {
@@ -617,6 +710,19 @@ details.new-panel .panel-body {
   .table .cell-actions .btn {
     min-height: 36px;
     padding-inline: 15px;
+  }
+
+  .media-grid {
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 10px;
+  }
+
+  .media-card img {
+    aspect-ratio: 1 / 1;
+  }
+
+  .media-actions .media-delete {
+    margin-left: 0;
   }
 
   /* 16px inputs stop iOS from zooming the page when a field gets focus. */

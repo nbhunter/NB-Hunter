@@ -48,6 +48,13 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
           <h1 className="display" style={{ maxWidth: "20ch" }}>{project.title}</h1>
           <p className="lead">{project.summary}</p>
 
+          {project.cover_url && (
+            <figure className="figure-cover">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={project.cover_url} alt={`${project.title} cover`} />
+            </figure>
+          )}
+
           <div className="row wrap mt-3" style={{ gap: 10 }}>
             {project.live_url && (
               <a href={project.live_url} target="_blank" rel="noopener noreferrer" className="btn btn-primary">

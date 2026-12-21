@@ -11,7 +11,7 @@ import type { Client, InValue } from "@libsql/client";
  */
 
 export type Row = Record<string, unknown>;
-export type Param = string | number | null;
+export type Param = string | number | null | Uint8Array;
 
 export interface Driver {
   kind: "file" | "libsql";
