@@ -140,7 +140,7 @@ export default async function CollectionList({
                       <td className="mono faint" style={{ fontSize: 11.5 }}>
                         {formatDate(String(row.updated_at || row.created_at || ""))}
                       </td>
-                      <td>
+                      <td className="cell-actions-cell">
                         <div className="cell-actions">
                           {publicHref && (
                             <Link href={publicHref} target="_blank" className="btn btn-ghost btn-sm">

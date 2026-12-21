@@ -17,7 +17,8 @@ export interface Driver {
   kind: "file" | "libsql";
   all(sql: string, params: Param[]): Promise<Row[]>;
   get(sql: string, params: Param[]): Promise<Row | undefined>;
-  run(sql: string, params: Param[]): Promise<void>;
+  /** Returns the number of rows the statement changed (INSERT OR IGNORE → 0 or 1). */
+  run(sql: string, params: Param[]): Promise<number>;
 }
 
 export function createFileDriver(file: string): Driver {
@@ -34,7 +35,8 @@ export function createFileDriver(file: string): Driver {
       return db.prepare(sql).get(...(params as never[])) as Row | undefined;
     },
     async run(sql: string, params: Param[]) {
-      db.prepare(sql).run(...(params as never[]));
+      const result = db.prepare(sql).run(...(params as never[]));
+      return Number(result.changes ?? 0);
     },
   };
 }
@@ -54,7 +56,8 @@ export function createLibsqlDriver(client: Client): Driver {
       return (result.rows[0] as unknown as Row) ?? undefined;
     },
     async run(sql: string, params: Param[]) {
-      await exec(sql, params);
+      const result = await exec(sql, params);
+      return Number(result.rowsAffected ?? 0);
     },
   };
 }
