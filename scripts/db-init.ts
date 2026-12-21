@@ -40,6 +40,7 @@ async function main() {
 
   const tables = [
     "profile",
+    "meta",
     "users",
     "sessions",
     "notes",

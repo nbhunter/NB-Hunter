@@ -138,6 +138,11 @@ CREATE TABLE IF NOT EXISTS messages (
   created_at TEXT NOT NULL DEFAULT (datetime('now'))
 );
 
+CREATE TABLE IF NOT EXISTS meta (
+  key TEXT PRIMARY KEY,
+  value TEXT NOT NULL DEFAULT ''
+);
+
 CREATE INDEX IF NOT EXISTS idx_notes_pub ON notes(published, published_at);
 CREATE INDEX IF NOT EXISTS idx_projects_sort ON projects(sort, id);
 CREATE INDEX IF NOT EXISTS idx_messages_read ON messages(is_read, created_at);
@@ -186,18 +191,27 @@ function ready(): Promise<Driver> {
     globalThis.__nbReady = (async () => {
       const driver = createDriver();
       const existing = await driver.get(
-        "SELECT name FROM sqlite_master WHERE type = 'table' AND name = 'profile'",
+        "SELECT name FROM sqlite_master WHERE type = 'table' AND name = 'meta'",
         []
       );
 
       if (!existing) {
         for (const statement of SCHEMA_STATEMENTS) await driver.run(statement, []);
-        await driver.run(
-          "INSERT INTO profile (id, brand, full_name, headline, tagline) VALUES (1, ?, ?, ?, ?)",
-          ["NB Hunter", "NB Hunter", "Student · Builder · Founder in progress", "One place for everything."]
-        );
-        await seedIfEmpty(driver);
       }
+
+      await driver.run(
+        "INSERT OR IGNORE INTO profile (id, brand, full_name, headline, tagline) VALUES (1, ?, ?, ?, ?)",
+        ["NB Hunter", "NB Hunter", "Student · Builder · Founder in progress", "One place for everything."]
+      );
+
+      // Exactly one process may claim the seed. `INSERT OR IGNORE` on a primary
+      // key is atomic, so two cold starts racing on a fresh database can never
+      // both load the starter content.
+      const claimed = await driver.run(
+        "INSERT OR IGNORE INTO meta (key, value) VALUES ('seed', datetime('now'))",
+        []
+      );
+      if (claimed > 0) await seedIfEmpty(driver);
 
       globalThis.__nbDriver = driver;
       return driver;

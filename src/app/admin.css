@@ -538,4 +538,91 @@ details.new-panel .panel-body {
   .panel-body {
     padding: 14px 12px;
   }
+
+  /* A phone is the only device this panel is edited from, so the nav sticks
+     to the top and scrolls sideways instead of wrapping into three rows. */
+  .admin-side {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    background: var(--paper-2);
+    padding-bottom: 8px;
+  }
+
+  .admin-nav {
+    width: 100%;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .admin-nav::-webkit-scrollbar {
+    display: none;
+  }
+
+  .admin-nav a {
+    white-space: nowrap;
+    font-size: 11px;
+    padding: 10px 11px;
+  }
+
+  /* List tables turn into stacked cards: every row is a block with its own
+     title, meta and full-width action buttons — no sideways scrolling. */
+  .table-wrap {
+    overflow-x: visible;
+  }
+
+  .table thead {
+    display: none;
+  }
+
+  .table,
+  .table tbody,
+  .table tr,
+  .table td {
+    display: block;
+    width: 100%;
+  }
+
+  .table tbody tr {
+    padding: 14px 14px 16px;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .table td {
+    padding: 0;
+    border: 0;
+  }
+
+  .table td + td {
+    margin-top: 7px;
+  }
+
+  .table .cell-title {
+    font-size: 16px;
+    line-height: 1.25;
+  }
+
+  .table .cell-actions-cell {
+    margin-top: 13px;
+  }
+
+  .table .cell-actions {
+    justify-content: flex-start;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .table .cell-actions .btn {
+    min-height: 36px;
+    padding-inline: 15px;
+  }
+
+  /* 16px inputs stop iOS from zooming the page when a field gets focus. */
+  .input,
+  .select,
+  .textarea {
+    font-size: 16px;
+  }
 }
