@@ -1,4 +1,4 @@
-import { all, get, parseTags } from "./db";
+import { all, get, parseTags, type Param } from "./db";
 import { readingMinutes } from "./markdown";
 
 export type Profile = {
@@ -105,27 +105,29 @@ export type Message = {
   created_at: string;
 };
 
-export function getProfile(): Profile {
-  return get<Profile>("SELECT * FROM profile WHERE id = 1")!;
+export async function getProfile(): Promise<Profile> {
+  return (await get<Profile>("SELECT * FROM profile WHERE id = 1"))!;
 }
 
-export function listEducation(includeHidden = false): Education[] {
+export async function listEducation(includeHidden = false): Promise<Education[]> {
   return all<Education>(
     `SELECT * FROM education ${includeHidden ? "" : "WHERE visible = 1"} ORDER BY sort ASC, id ASC`
   );
 }
 
-export function listCertifications(): Certification[] {
+export async function listCertifications(): Promise<Certification[]> {
   return all<Certification>("SELECT * FROM certifications ORDER BY sort ASC, id DESC");
 }
 
-export function listSkills(): Skill[] {
+export async function listSkills(): Promise<Skill[]> {
   return all<Skill>("SELECT * FROM skills ORDER BY sort ASC, id ASC");
 }
 
-export function listProjects(opts: { featured?: boolean; status?: string; limit?: number } = {}): Project[] {
+export async function listProjects(
+  opts: { featured?: boolean; status?: string; limit?: number } = {}
+): Promise<Project[]> {
   const where: string[] = [];
-  const params: (string | number)[] = [];
+  const params: Param[] = [];
   if (opts.featured) where.push("featured = 1");
   if (opts.status) {
     where.push("status = ?");
@@ -136,15 +138,15 @@ export function listProjects(opts: { featured?: boolean; status?: string; limit?
   return all<Project>(sql, ...params);
 }
 
-export function getProject(slug: string): Project | undefined {
+export async function getProject(slug: string): Promise<Project | undefined> {
   return get<Project>("SELECT * FROM projects WHERE slug = ?", slug);
 }
 
-export function listNotes(
+export async function listNotes(
   opts: { category?: string; limit?: number; includeDrafts?: boolean } = {}
-): Note[] {
+): Promise<Note[]> {
   const where: string[] = [];
-  const params: (string | number)[] = [];
+  const params: Param[] = [];
   if (!opts.includeDrafts) where.push("published = 1");
   if (opts.category) {
     where.push("category = ?");
@@ -156,41 +158,45 @@ export function listNotes(
   return all<Note>(sql, ...params);
 }
 
-export function getNote(slug: string): Note | undefined {
+export async function getNote(slug: string): Promise<Note | undefined> {
   return get<Note>("SELECT * FROM notes WHERE slug = ? AND published = 1", slug);
 }
 
-export function adjacentNotes(id: number) {
-  const older = get<Note>(
+export async function adjacentNotes(id: number) {
+  const older = await get<Note>(
     "SELECT * FROM notes WHERE published = 1 AND id < ? ORDER BY id DESC LIMIT 1",
     id
   );
-  const newer = get<Note>(
+  const newer = await get<Note>(
     "SELECT * FROM notes WHERE published = 1 AND id > ? ORDER BY id ASC LIMIT 1",
     id
   );
   return { older, newer };
 }
 
-export function listServices(): Service[] {
+export async function listServices(): Promise<Service[]> {
   return all<Service>("SELECT * FROM services ORDER BY sort ASC, id ASC");
 }
 
-export function listMilestones(kind?: string): Milestone[] {
+export async function listMilestones(kind?: string): Promise<Milestone[]> {
   return kind
     ? all<Milestone>("SELECT * FROM milestones WHERE kind = ? ORDER BY sort ASC, year ASC", kind)
     : all<Milestone>("SELECT * FROM milestones ORDER BY sort ASC, year ASC");
 }
 
-export function listMessages(opts: { archived?: boolean } = {}): Message[] {
+export async function listMessages(opts: { archived?: boolean } = {}): Promise<Message[]> {
   return all<Message>(
     `SELECT * FROM messages WHERE is_archived = ? ORDER BY is_read ASC, created_at DESC`,
     opts.archived ? 1 : 0
   );
 }
 
-export function unreadCount(): number {
-  return get<{ n: number }>("SELECT COUNT(*) AS n FROM messages WHERE is_read = 0 AND is_archived = 0")?.n ?? 0;
+export async function unreadCount(): Promise<number> {
+  return (
+    (await get<{ n: number }>(
+      "SELECT COUNT(*) AS n FROM messages WHERE is_read = 0 AND is_archived = 0"
+    ))?.n ?? 0
+  );
 }
 
 export type SearchHit = {
@@ -201,16 +207,18 @@ export type SearchHit = {
   meta: string;
 };
 
-export function search(q: string): SearchHit[] {
+export async function search(q: string): Promise<SearchHit[]> {
   const term = `%${q.trim()}%`;
   if (!q.trim()) return [];
-  const notes = all<Note>(
-    `SELECT * FROM notes WHERE published = 1 AND (title LIKE ? OR excerpt LIKE ? OR body LIKE ? OR tags LIKE ?)
-     ORDER BY COALESCE(published_at, created_at) DESC LIMIT 20`,
-    term,
-    term,
-    term,
-    term
+  const notes = (
+    await all<Note>(
+      `SELECT * FROM notes WHERE published = 1 AND (title LIKE ? OR excerpt LIKE ? OR body LIKE ? OR tags LIKE ?)
+       ORDER BY COALESCE(published_at, created_at) DESC LIMIT 20`,
+      term,
+      term,
+      term,
+      term
+    )
   ).map<SearchHit>((n) => ({
     kind: "note",
     title: n.title,
@@ -219,14 +227,16 @@ export function search(q: string): SearchHit[] {
     meta: `${n.category} · ${readingMinutes(n.body)} min read`,
   }));
 
-  const projects = all<Project>(
-    `SELECT * FROM projects WHERE title LIKE ? OR summary LIKE ? OR body LIKE ? OR tags LIKE ? OR stack LIKE ?
-     ORDER BY sort ASC LIMIT 20`,
-    term,
-    term,
-    term,
-    term,
-    term
+  const projects = (
+    await all<Project>(
+      `SELECT * FROM projects WHERE title LIKE ? OR summary LIKE ? OR body LIKE ? OR tags LIKE ? OR stack LIKE ?
+       ORDER BY sort ASC LIMIT 20`,
+      term,
+      term,
+      term,
+      term,
+      term
+    )
   ).map<SearchHit>((p) => ({
     kind: "project",
     title: p.title,
@@ -238,8 +248,8 @@ export function search(q: string): SearchHit[] {
   return [...projects, ...notes];
 }
 
-export function stats() {
-  const row = get<{
+export async function stats() {
+  const row = await get<{
     notes: number;
     projects: number;
     education: number;

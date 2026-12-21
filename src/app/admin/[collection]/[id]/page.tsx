@@ -19,13 +19,13 @@ export default async function CollectionEdit({
   const rowId = Number(id);
   if (!coll || !Number.isFinite(rowId)) notFound();
 
-  const row = get<Record<string, string | number>>(`SELECT * FROM ${coll.table} WHERE id = ?`, rowId);
+  const row = await get<Record<string, string | number>>(`SELECT * FROM ${coll.table} WHERE id = ?`, rowId);
   if (!row) notFound();
 
   const publicHref =
     coll.slug === "notes" ? `/notes/${row.slug}` : coll.slug === "projects" ? `/projects/${row.slug}` : null;
 
-  const siblings = all<{ id: number }>(`SELECT id FROM ${coll.table} ORDER BY ${coll.orderBy}`);
+  const siblings = await all<{ id: number }>(`SELECT id FROM ${coll.table} ORDER BY ${coll.orderBy}`);
   const position = siblings.findIndex((s) => s.id === rowId) + 1;
 
   return (

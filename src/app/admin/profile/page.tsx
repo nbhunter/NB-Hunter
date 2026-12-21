@@ -1,9 +1,9 @@
-import { getProfile } from "@/lib/queries";
+import { getProfile, type Profile } from "@/lib/queries";
 import { saveProfileAction } from "@/lib/actions";
 
 export const dynamic = "force-dynamic";
 
-const TEXT_FIELDS: { name: keyof ReturnType<typeof getProfile>; label: string; help?: string; span?: boolean }[] = [
+const TEXT_FIELDS: { name: keyof Profile; label: string; help?: string; span?: boolean }[] = [
   { name: "brand", label: "Site brand", help: "Shown in the header and footer." },
   { name: "full_name", label: "Full name" },
   { name: "headline", label: "Headline", help: "Small line under the brand. e.g. Student · Builder · Founder" },
@@ -19,8 +19,8 @@ const TEXT_FIELDS: { name: keyof ReturnType<typeof getProfile>; label: string; h
   { name: "website", label: "Website URL" },
 ];
 
-export default function ProfileAdmin() {
-  const p = getProfile();
+export default async function ProfileAdmin() {
+  const p = await getProfile();
 
   return (
     <>

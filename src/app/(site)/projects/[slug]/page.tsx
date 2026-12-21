@@ -12,17 +12,17 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const project = getProject(slug);
+  const project = await getProject(slug);
   if (!project) return { title: "Project not found" };
   return { title: project.title, description: project.summary };
 }
 
 export default async function ProjectPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  const project = getProject(slug);
+  const project = await getProject(slug);
   if (!project) notFound();
 
-  const others = listProjects().filter((p) => p.id !== project.id).slice(0, 3);
+  const others = (await listProjects()).filter((p) => p.id !== project.id).slice(0, 3);
 
   return (
     <>

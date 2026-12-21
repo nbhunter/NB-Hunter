@@ -1,12 +1,10 @@
-import { DatabaseSync } from "node:sqlite";
 import fs from "node:fs";
 import path from "node:path";
+import { createClient } from "@libsql/client";
+import { createFileDriver, createLibsqlDriver, type Driver, type Param, type Row } from "./db-adapters";
 import { seedIfEmpty } from "./seed";
 
-const SCHEMA = `
-PRAGMA journal_mode = WAL;
-PRAGMA foreign_keys = ON;
-
+const SCHEMA_SQL = `
 CREATE TABLE IF NOT EXISTS users (
   id INTEGER PRIMARY KEY AUTOINCREMENT,
   username TEXT NOT NULL UNIQUE,
@@ -145,53 +143,93 @@ CREATE INDEX IF NOT EXISTS idx_projects_sort ON projects(sort, id);
 CREATE INDEX IF NOT EXISTS idx_messages_read ON messages(is_read, created_at);
 `;
 
+export type { Param, Row, Driver };
+
+export const SCHEMA_STATEMENTS = SCHEMA_SQL.split(";")
+  .map((s) => s.trim())
+  .filter(Boolean);
+
 declare global {
   // eslint-disable-next-line no-var
-  var __nbDb: DatabaseSync | undefined;
+  var __nbDriver: Driver | undefined;
+  // eslint-disable-next-line no-var
+  var __nbReady: Promise<Driver> | undefined;
 }
 
-function open(): DatabaseSync {
-  const file = process.env.DB_PATH || path.join(process.cwd(), "data", "nbhunter.db");
-  fs.mkdirSync(path.dirname(file), { recursive: true });
-  const db = new DatabaseSync(file);
-  db.exec(SCHEMA);
-  const row = db.prepare("SELECT COUNT(*) AS n FROM profile").get() as { n: number };
-  if (!row || row.n === 0) {
-    db.exec(
-      "INSERT INTO profile (id, brand, full_name, headline, tagline) VALUES (1, 'NB Hunter', 'NB Hunter', 'Student · Builder · Founder in progress', 'One place for my academics, my work and the company I am building.')"
+function createDriver(): Driver {
+  const url = process.env.TURSO_DATABASE_URL || process.env.DATABASE_URL;
+
+  if (url && !url.startsWith("file:")) {
+    const authToken = process.env.TURSO_AUTH_TOKEN;
+    if (!authToken) {
+      throw new Error("TURSO_AUTH_TOKEN is not set — it is required for a remote libSQL database.");
+    }
+    return createLibsqlDriver(createClient({ url, authToken }));
+  }
+
+  if (process.env.VERCEL) {
+    throw new Error(
+      "TURSO_DATABASE_URL is not set. Add TURSO_DATABASE_URL and TURSO_AUTH_TOKEN in Vercel → Settings → Environment Variables."
     );
   }
-  seedIfEmpty(db);
-  return db;
+
+  const file = url?.startsWith("file:")
+    ? url.slice("file:".length)
+    : process.env.DB_PATH || path.join(process.cwd(), "data", "nbhunter.db");
+  fs.mkdirSync(path.dirname(path.resolve(file)), { recursive: true });
+  return createFileDriver(file);
 }
 
-export function getDb(): DatabaseSync {
-  if (!globalThis.__nbDb) globalThis.__nbDb = open();
-  return globalThis.__nbDb;
+/** Opens the database once per process and makes sure the schema exists. */
+function ready(): Promise<Driver> {
+  if (!globalThis.__nbReady) {
+    globalThis.__nbReady = (async () => {
+      const driver = createDriver();
+      const existing = await driver.get(
+        "SELECT name FROM sqlite_master WHERE type = 'table' AND name = 'profile'",
+        []
+      );
+
+      if (!existing) {
+        for (const statement of SCHEMA_STATEMENTS) await driver.run(statement, []);
+        await driver.run(
+          "INSERT INTO profile (id, brand, full_name, headline, tagline) VALUES (1, ?, ?, ?, ?)",
+          ["NB Hunter", "NB Hunter", "Student · Builder · Founder in progress", "One place for everything."]
+        );
+        await seedIfEmpty(driver);
+      }
+
+      globalThis.__nbDriver = driver;
+      return driver;
+    })().catch((error) => {
+      globalThis.__nbReady = undefined;
+      throw error;
+    });
+  }
+  return globalThis.__nbReady;
 }
 
-type Param = string | number | null | undefined;
-
-export function all<T = Record<string, unknown>>(sql: string, ...params: Param[]): T[] {
-  return getDb()
-    .prepare(sql)
-    .all(...(params as never[])) as T[];
+export function getDriver(): Promise<Driver> {
+  return ready();
 }
 
-export function get<T = Record<string, unknown>>(sql: string, ...params: Param[]): T | undefined {
-  return getDb()
-    .prepare(sql)
-    .get(...(params as never[])) as T | undefined;
+export async function all<T = Row>(sql: string, ...params: Param[]): Promise<T[]> {
+  const driver = await ready();
+  return (await driver.all(sql, params)) as T[];
 }
 
-export function run(sql: string, ...params: Param[]) {
-  return getDb()
-    .prepare(sql)
-    .run(...(params as never[]));
+export async function get<T = Row>(sql: string, ...params: Param[]): Promise<T | undefined> {
+  const driver = await ready();
+  return (await driver.get(sql, params)) as T | undefined;
 }
 
-export function count(table: string, where = "1 = 1", ...params: Param[]): number {
-  const row = get<{ n: number }>(`SELECT COUNT(*) AS n FROM ${table} WHERE ${where}`, ...params);
+export async function run(sql: string, ...params: Param[]) {
+  const driver = await ready();
+  await driver.run(sql, params);
+}
+
+export async function count(table: string, where = "1 = 1", ...params: Param[]): Promise<number> {
+  const row = await get<{ n: number }>(`SELECT COUNT(*) AS n FROM ${table} WHERE ${where}`, ...params);
   return row?.n ?? 0;
 }
 

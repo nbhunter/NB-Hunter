@@ -9,10 +9,10 @@ export const metadata: Metadata = {
   description: "Who I am, how I got here, and what I am building next.",
 };
 
-export default function AboutPage() {
-  const profile = getProfile();
-  const milestones = listMilestones();
-  const skills = listSkills();
+export default async function AboutPage() {
+  const profile = await getProfile();
+  const milestones = await listMilestones();
+  const skills = await listSkills();
   const grouped = skills.reduce<Record<string, typeof skills>>((acc, s) => {
     (acc[s.category || "General"] ||= []).push(s);
     return acc;

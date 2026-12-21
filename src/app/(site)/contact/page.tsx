@@ -14,7 +14,7 @@ export default async function ContactPage({
   searchParams: Promise<{ sent?: string; error?: string; subject?: string; kind?: string }>;
 }) {
   const { sent, error, subject, kind } = await searchParams;
-  const profile = getProfile();
+  const profile = await getProfile();
   const socials = [
     { href: profile.github, label: "GitHub" },
     { href: profile.linkedin, label: "LinkedIn" },

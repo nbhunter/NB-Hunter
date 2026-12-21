@@ -18,7 +18,7 @@ export default async function SetupPage({
 }: {
   searchParams: Promise<{ error?: string }>;
 }) {
-  if (adminExists()) redirect("/login");
+  if (await adminExists()) redirect("/login");
   const { error } = await searchParams;
 
   return (

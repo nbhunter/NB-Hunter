@@ -25,8 +25,9 @@ export default async function MessagesPage({
 }) {
   const { view } = await searchParams;
   const archived = view === "archived";
-  const messages = listMessages({ archived });
-  const unread = listMessages().filter((m) => !m.is_read).length;
+  const messages = await listMessages({ archived });
+  const inbox = await listMessages();
+  const unread = inbox.filter((m) => !m.is_read).length;
 
   return (
     <>

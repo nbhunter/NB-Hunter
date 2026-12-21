@@ -16,7 +16,9 @@ export const metadata: Metadata = {
 
 export default async function AdminLayout({ children }: { children: React.ReactNode }) {
   const user = await requireUser();
-  const unread = get<{ n: number }>("SELECT COUNT(*) AS n FROM messages WHERE is_read = 0 AND is_archived = 0")?.n ?? 0;
+  const unread =
+    (await get<{ n: number }>("SELECT COUNT(*) AS n FROM messages WHERE is_read = 0 AND is_archived = 0"))?.n ?? 0;
+  const drafts = await count("notes", "published = 0");
 
   const items: NavItem[] = [
     { href: "/admin", label: "Dashboard", glyph: "◈" },
@@ -24,7 +26,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
       href: `/admin/${c.slug}`,
       label: c.label,
       glyph: c.icon,
-      count: c.slug === "notes" ? count("notes", "published = 0") : 0,
+      count: c.slug === "notes" ? drafts : 0,
     })),
     { href: "/admin/messages", label: "Inbox", glyph: "✉", count: unread },
     { href: "/admin/profile", label: "Site & profile", glyph: "⚙" },

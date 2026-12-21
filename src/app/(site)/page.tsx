@@ -2,17 +2,17 @@ import Link from "next/link";
 import { getProfile, listCertifications, listEducation, listNotes, listProjects, listServices, stats } from "@/lib/queries";
 import { brandMark, categoryLabel, formatDate, statusLabel, statusTone, yearRange } from "@/lib/format";
 
-export default function HomePage() {
-  const profile = getProfile();
-  const education = listEducation();
-  const certificates = listCertifications();
-  const projects = listProjects();
+export default async function HomePage() {
+  const profile = await getProfile();
+  const education = await listEducation();
+  const certificates = await listCertifications();
+  const projects = await listProjects();
   const featured = projects.filter((p) => p.featured && p.status !== "archived");
   const rest = projects.filter((p) => !p.featured && p.status !== "archived");
   const rows = [...featured, ...rest].slice(0, 4);
-  const notes = listNotes({ limit: 4 });
-  const services = listServices();
-  const s = stats();
+  const notes = await listNotes({ limit: 4 });
+  const services = await listServices();
+  const s = await stats();
   const year = new Date().getFullYear();
 
   return (

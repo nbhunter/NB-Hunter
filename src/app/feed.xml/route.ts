@@ -9,10 +9,10 @@ const esc = (s: string) =>
     .replace(/>/g, "&gt;")
     .replace(/"/g, "&quot;");
 
-export function GET() {
+export async function GET() {
   const base = (process.env.NEXT_PUBLIC_SITE_URL || "https://nbhunter.2bd.net").replace(/\/$/, "");
-  const profile = getProfile();
-  const notes = listNotes({ limit: 30 });
+  const profile = await getProfile();
+  const notes = await listNotes({ limit: 30 });
 
   const items = notes
     .map(

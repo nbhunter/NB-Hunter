@@ -8,10 +8,10 @@ export const metadata: Metadata = {
   description: "The company being built — vision, services and roadmap.",
 };
 
-export default function CompanyPage() {
-  const profile = getProfile();
-  const services = listServices();
-  const roadmap = listMilestones().filter((m) => m.kind === "company" || m.kind === "work");
+export default async function CompanyPage() {
+  const profile = await getProfile();
+  const services = await listServices();
+  const roadmap = (await listMilestones()).filter((m) => m.kind === "company" || m.kind === "work");
 
   const facts = [
     ["Stage", profile.company_status],

@@ -1,25 +1,29 @@
-import type { DatabaseSync } from "node:sqlite";
+import type { Driver } from "./db-adapters";
 
 /**
  * Demo / starter content. Everything here is editable from /admin.
  * The seed only runs once, when the notes table is still empty.
  */
-export function seedIfEmpty(db: DatabaseSync) {
-  const row = db.prepare("SELECT COUNT(*) AS n FROM notes").get() as { n: number };
-  if (row && row.n > 0) return;
+export async function seedIfEmpty(driver: Driver) {
+  const row = await driver.get("SELECT COUNT(*) AS n FROM notes", []);
+  if (row && Number(row.n) > 0) return;
+
+  // Statements are queued while the demo content is declared, then executed in
+  // order — small enough to run comfortably over a remote libSQL connection.
+  const queue: { sql: string; params: (string | number | null)[] }[] = [];
 
   const insert = (table: string, data: Record<string, unknown>) => {
     const keys = Object.keys(data);
     const sql = `INSERT INTO ${table} (${keys.join(", ")}) VALUES (${keys.map(() => "?").join(", ")})`;
-    db.prepare(sql).run(...(Object.values(data) as never[]));
+    queue.push({ sql, params: Object.values(data) as (string | number | null)[] });
   };
 
-  db.prepare(
-    `UPDATE profile SET
+  queue.push({
+    sql: (`UPDATE profile SET
       brand = ?, full_name = ?, headline = ?, tagline = ?, bio = ?, now = ?, location = ?, email = ?,
       github = ?, linkedin = ?, website = ?, company_name = ?, company_tagline = ?, company_vision = ?, company_status = ?
-     WHERE id = 1`
-  ).run(
+     WHERE id = 1`),
+    params: [
     "NB Hunter",
     "NB Hunter",
     "Student · Builder · Founder in progress",
@@ -49,8 +53,9 @@ Start absurdly small. Ship in weeks, not quarters. Charge for outcomes, not seat
 
 **Where we are**
 In planning. One product in private beta, one person, zero funding, and a notebook full of things to try.`,
-    "In planning"
-  );
+    "In planning",
+    ],
+  });
 
   const education = [
     {
@@ -336,4 +341,8 @@ I still check my inbox at the beach. But now I know what the alternative feels l
       created_at: "2026-12-17 21:05:00",
     },
   ].forEach((m) => insert("messages", m));
+
+  for (const statement of queue) {
+    await driver.run(statement.sql, statement.params);
+  }
 }

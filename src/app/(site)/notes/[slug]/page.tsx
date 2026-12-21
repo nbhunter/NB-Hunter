@@ -12,7 +12,7 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const note = getNote(slug);
+  const note = await getNote(slug);
   if (!note) return { title: "Note not found" };
   return {
     title: note.title,
@@ -23,10 +23,10 @@ export async function generateMetadata({
 
 export default async function NotePage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  const note = getNote(slug);
+  const note = await getNote(slug);
   if (!note) notFound();
 
-  const { older, newer } = adjacentNotes(note.id);
+  const { older, newer } = await adjacentNotes(note.id);
 
   return (
     <>

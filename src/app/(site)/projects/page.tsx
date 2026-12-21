@@ -18,7 +18,7 @@ export default async function ProjectsPage({
 }) {
   const { status } = await searchParams;
   const active = status && FILTERS.includes(status) ? status : "all";
-  const all = listProjects();
+  const all = await listProjects();
   const projects = active === "all" ? all : all.filter((p) => p.status === active);
 
   return (

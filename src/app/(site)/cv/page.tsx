@@ -8,12 +8,12 @@ export const metadata: Metadata = {
   description: "A printable, one-page summary of education, skills and work.",
 };
 
-export default function CvPage() {
-  const profile = getProfile();
-  const education = listEducation();
-  const certificates = listCertifications();
-  const projects = listProjects().filter((p) => p.status !== "archived").slice(0, 4);
-  const skills = listSkills();
+export default async function CvPage() {
+  const profile = await getProfile();
+  const education = await listEducation();
+  const certificates = await listCertifications();
+  const projects = (await listProjects()).filter((p) => p.status !== "archived").slice(0, 4);
+  const skills = await listSkills();
   const grouped = skills.reduce<Record<string, string[]>>((acc, s) => {
     (acc[s.category || "General"] ||= []).push(s.name);
     return acc;
