@@ -16,10 +16,10 @@ const Moon = () => (
 );
 
 export default function ThemeToggle() {
-  const [theme, setTheme] = useState<"dark" | "light">("light");
+  const [theme, setTheme] = useState<"dark" | "light">("dark");
 
   useEffect(() => {
-    const current = (document.documentElement.dataset.theme as "dark" | "light") || "light";
+    const current = (document.documentElement.dataset.theme as "dark" | "light") || "dark";
     setTheme(current);
   }, []);
 

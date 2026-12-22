@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Reveal from "@/components/reveal";
 import { getProfile, listCertifications, listEducation, listNotes, listProjects, listServices, stats } from "@/lib/queries";
 import { brandMark, categoryLabel, formatDate, statusLabel, statusTone, yearRange } from "@/lib/format";
 
@@ -22,7 +23,7 @@ export default async function HomePage() {
         <div className="container">
           <div className="hero-top">
             <span className="kicker">
-              <b>◆</b> {profile.brand} — Index {year}
+              <b>◆</b> {profile.brand} · Index {year}
             </span>
             <span className="kicker">
               {profile.location || "Bangladesh"}
@@ -35,26 +36,36 @@ export default async function HomePage() {
             <span className="line">I study,</span>
             <span className="line indent">I build,</span>
             <span className="line">
-              <em>I document</em> it.
+              then I <em>write</em> it down.
             </span>
           </h1>
 
           <div className="hero-bottom">
             <div>
               <p className="lead">{profile.tagline}</p>
+
               <div className="row wrap mt-3" style={{ gap: 10 }}>
                 <Link href="/projects" className="btn btn-primary">
-                  Selected work
+                  See the work
                   <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
                     <path d="M5 12h13M12 5l7 7-7 7" />
                   </svg>
                 </Link>
-                <Link href="/notes" className="btn btn-ghost">Read the notes</Link>
-                <Link href="/cv" className="btn btn-ghost">CV</Link>
+                <Link href="/notes" className="btn btn-ghost">
+                  Read the notes
+                </Link>
+                <Link href="/tools" className="btn btn-ghost">
+                  Tools
+                </Link>
               </div>
+
+              <p className="hero-note mt-4">
+                I keep this site by hand: the marks I earned, the things I built, the notes I wrote to
+                understand a chapter. Nothing here is a template, and nothing is finished.
+              </p>
             </div>
 
-            <div>
+            <div className="hero-side">
               <div className="hero-figure">
                 <div className="portrait">
                   {profile.avatar_url ? (
@@ -65,17 +76,30 @@ export default async function HomePage() {
                   )}
                 </div>
                 <div className="figure-caption">
-                  <span>Fig. 01 — {profile.full_name || profile.brand}</span>
+                  <span>Fig. 01 · {profile.full_name || profile.brand}</span>
                   <span>{year}</span>
                 </div>
               </div>
-              <p className="hero-note mt-2">
-                This page is the index. Everything else — degrees, code, writing, the studio — is filed behind it.
-              </p>
             </div>
           </div>
 
-          <div className="stats mt-5">
+          <nav className="hero-index" aria-label="Sections">
+            {[
+              { href: "/academics", n: "02", label: "Academics", note: `${education.length} institutions` },
+              { href: "/projects", n: "03", label: "Projects", note: `${projects.length} entries` },
+              { href: "/notes", n: "04", label: "Writing", note: `${s.notes} published` },
+              { href: "/tools", n: "05", label: "Tools", note: "12 in the browser" },
+              { href: "/company", n: "06", label: "Studio", note: profile.company_status },
+            ].map((item) => (
+              <Link key={item.href} href={item.href} className="hero-index-row">
+                <span className="n">{item.n}</span>
+                <span className="label">{item.label}</span>
+                <span className="note">{item.note}</span>
+              </Link>
+            ))}
+          </nav>
+
+          <div className="stats">
             <div className="stat">
               <b>{s.projects}</b>
               <span>Projects</span>
@@ -122,7 +146,7 @@ export default async function HomePage() {
                 <b>01</b> Selected work
               </span>
               <h2 className="h2">
-                Shipped, shipping, and <em className="serif">sketched</em>.
+                Work that exists, <em className="serif">not just ideas</em>.
               </h2>
             </div>
             <div className="section-head-meta">
@@ -133,6 +157,7 @@ export default async function HomePage() {
             </div>
           </div>
 
+          <Reveal>
           <div className="index-list">
             {rows.map((p, i) => (
               <Link key={p.id} href={`/projects/${p.slug}`} className="index-row">
@@ -148,6 +173,7 @@ export default async function HomePage() {
               </Link>
             ))}
           </div>
+          </Reveal>
         </div>
       </section>
 
@@ -160,7 +186,7 @@ export default async function HomePage() {
                 <b>02</b> Academic record
               </span>
               <h2 className="h2">
-                The paper trail, <em className="serif">not just the story</em>.
+                The paper trail behind <em className="serif">the story</em>.
               </h2>
             </div>
             <div className="section-head-meta">
@@ -171,6 +197,7 @@ export default async function HomePage() {
             </div>
           </div>
 
+          <Reveal>
           <div className="split">
             <div className="table-wrap">
               <table className="table">
@@ -217,6 +244,7 @@ export default async function HomePage() {
             </aside>
             )}
           </div>
+          </Reveal>
         </div>
       </section>
 
@@ -229,7 +257,7 @@ export default async function HomePage() {
                 <b>03</b> Writing
               </span>
               <h2 className="h2">
-                Notes from the <em className="serif">workbench</em>.
+                Notes from <em className="serif">the workbench</em>.
               </h2>
             </div>
             <div className="section-head-meta">
@@ -240,6 +268,7 @@ export default async function HomePage() {
             </div>
           </div>
 
+          <Reveal>
           <div className="index-list">
             {notes.map((n, i) => (
               <Link key={n.id} href={`/notes/${n.slug}`} className="index-row">
@@ -256,6 +285,7 @@ export default async function HomePage() {
             ))}
             {!notes.length && <div className="empty">Nothing published yet.</div>}
           </div>
+          </Reveal>
         </div>
       </section>
 
@@ -268,7 +298,7 @@ export default async function HomePage() {
                 <b>04</b> {profile.company_name || "The studio"}
               </span>
               <h2 className="h2">
-                A company built <em className="serif">quietly</em>, in public.
+                A company built <em className="serif">slowly</em>, in public.
               </h2>
             </div>
             <div className="section-head-meta">
@@ -279,6 +309,7 @@ export default async function HomePage() {
             </div>
           </div>
 
+          <Reveal>
           <div className="split">
             <div>
               <p className="lead">{profile.company_tagline}</p>
@@ -320,6 +351,7 @@ export default async function HomePage() {
               </p>
             </aside>
           </div>
+          </Reveal>
         </div>
       </section>
 
@@ -332,11 +364,10 @@ export default async function HomePage() {
                 <b>05</b> Contact
               </span>
               <h2 className="display" style={{ marginTop: 16 }}>
-                Tell me the <em className="serif">problem</em>.
+                Tell me the <em className="serif">problem</em>, not the brief.
               </h2>
               <p className="lead mt-2">
-                Two paragraphs is enough. I reply with an honest read, a rough timeline and a price range — even if
-                the answer is no.
+                Two paragraphs is enough. You get an honest read, a rough timeline and a price range, even when the answer is no.
               </p>
             </div>
             <div className="stack" style={{ gap: 10 }}>
