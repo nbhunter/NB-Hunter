@@ -84,10 +84,12 @@ export default async function HomePage() {
               <b>{s.notes}</b>
               <span>Notes published</span>
             </div>
-            <div className="stat">
-              <b>{s.certificates}</b>
-              <span>Certificates</span>
-            </div>
+            {s.certificates > 0 && (
+              <div className="stat">
+                <b>{s.certificates}</b>
+                <span>Certificates</span>
+              </div>
+            )}
             <div className="stat">
               <b>{`${Math.max(1, year - 2022)}+`}</b>
               <span>Years building</span>
@@ -195,6 +197,7 @@ export default async function HomePage() {
               </table>
             </div>
 
+            {s.certificates > 0 && (
             <aside>
               <div className="aside-block">
                 <h4>Certificates on file</h4>
@@ -212,6 +215,7 @@ export default async function HomePage() {
                 </div>
               </div>
             </aside>
+            )}
           </div>
         </div>
       </section>
