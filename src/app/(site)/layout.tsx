@@ -54,14 +54,14 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
         Skip to content
       </a>
 
-      <aside className="rail" aria-hidden="true">
-        <span className="rail-mark">{mark}</span>
-        <span className="rail-text">Portfolio &amp; archive · MMXXVI</span>
-        <span className="rail-text rail-text-bottom">Est. 2022</span>
-      </aside>
-
       <CopyGuard />
       <ScrollProgress />
+
+      <div className="aurora" aria-hidden="true">
+        <span />
+        <span />
+        <span />
+      </div>
 
       <div className="frame no-select">
         <SiteHeader brand={profile.brand} initials={mark} subtitle={profile.headline} />

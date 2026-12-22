@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import { search } from "@/lib/queries";
+import { TOOLS } from "@/lib/tools";
 
 export const metadata: Metadata = { title: "Search", robots: { index: false } };
 
@@ -12,6 +13,11 @@ export default async function SearchPage({
   const { q } = await searchParams;
   const query = (q || "").trim();
   const results = query ? await search(query) : [];
+  const needle = query.toLowerCase();
+  const toolHits = needle
+    ? TOOLS.filter((t) => `${t.title} ${t.short} ${t.blurb} ${t.slug}`.toLowerCase().includes(needle))
+    : [];
+  const total = results.length + toolHits.length;
 
   return (
     <>
@@ -53,7 +59,7 @@ export default async function SearchPage({
             <>
               <div className="row-between wrap" style={{ marginBottom: 18 }}>
                 <span className="meta">
-                  {results.length} result{results.length === 1 ? "" : "s"} for “{query}”
+                  {total} result{total === 1 ? "" : "s"} for “{query}”
                 </span>
                 <Link href="/notes" className="link-arrow">Browse writing →</Link>
               </div>
@@ -70,9 +76,20 @@ export default async function SearchPage({
                     <span className="arrow">→</span>
                   </Link>
                 ))}
+                {toolHits.map((t, i) => (
+                  <Link key={t.slug} href={`/tools/${t.slug}`} className="index-row">
+                    <span className="idx">T{String(i + 1).padStart(2, "0")}</span>
+                    <span>
+                      <span className="title">{t.title}</span>
+                      <span className="desc">{t.blurb}</span>
+                    </span>
+                    <span className="side">Tool</span>
+                    <span className="arrow">→</span>
+                  </Link>
+                ))}
               </div>
 
-              {!results.length && (
+              {!total && (
                 <div className="empty">
                   Nothing matched. Try a shorter word, or browse /notes.
                 </div>
