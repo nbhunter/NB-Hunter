@@ -83,7 +83,7 @@
   letter-spacing: 0;
   padding: 2px 5px;
   background: var(--accent);
-  color: #fff;
+  color: var(--accent-ink);
   min-width: 16px;
   text-align: center;
 }
@@ -492,7 +492,7 @@ details.new-panel .panel-body {
 .media-error {
   flex-basis: 100%;
   margin: 0;
-  color: #b3261e;
+  color: #ef4a35;
   font-size: 13px;
 }
 

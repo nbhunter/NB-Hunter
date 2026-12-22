@@ -11,3 +11,6 @@ data/*.db-shm
 .DS_Store
 next-env.d.ts
 tsconfig.tsbuildinfo
+
+# local design screenshots (rendered with headless chromium)
+.shots

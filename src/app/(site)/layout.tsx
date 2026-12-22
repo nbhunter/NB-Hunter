@@ -1,4 +1,5 @@
 import CopyGuard from "@/components/copy-guard";
+import ScrollProgress from "@/components/scroll-progress";
 import SiteHeader from "@/components/site-header";
 import SiteFooter from "@/components/site-footer";
 import { getProfile } from "@/lib/queries";
@@ -10,13 +11,6 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
   const profile = await getProfile();
   const base = process.env.NEXT_PUBLIC_SITE_URL || "https://nbhunter.dpdns.org";
   const mark = brandMark(profile.brand);
-  const socials = [
-    { href: profile.github, label: "GitHub" },
-    { href: profile.linkedin, label: "LinkedIn" },
-    { href: profile.facebook, label: "Facebook" },
-    { href: profile.x_url, label: "X" },
-  ].filter((s) => s.href);
-
   const jsonLd = {
     "@context": "https://schema.org",
     "@graph": [
@@ -42,33 +36,32 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
   const ticker = [
     "Academic record",
     "Selected work",
-    profile.company_name ? `${profile.company_name} — ${profile.company_status}` : "Studio in planning",
-    "Cox's Bazar · Bangladesh",
-    "Open for small projects",
     "Writing in public",
+    "Twelve browser tools",
+    profile.company_name ? `${profile.company_name} · ${profile.company_status}` : "Studio in planning",
+    "Cox's Bazar, Bangladesh",
+    "Taking on small projects",
     "এক জায়গায় সবকিছু",
   ];
 
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <noscript>
+        <style>{".reveal{opacity:1 !important;transform:none !important}"}</style>
+      </noscript>
       <a href="#main" className="skip-link">
         Skip to content
       </a>
 
       <aside className="rail" aria-hidden="true">
         <span className="rail-mark">{mark}</span>
-        <span className="rail-text">Portfolio &amp; archive — MMXXVI</span>
-        <div className="rail-socials">
-          {socials.slice(0, 3).map((s) => (
-            <a key={s.label} href={s.href} target="_blank" rel="noopener noreferrer" tabIndex={-1}>
-              {s.label}
-            </a>
-          ))}
-        </div>
+        <span className="rail-text">Portfolio &amp; archive · MMXXVI</span>
+        <span className="rail-text rail-text-bottom">Est. 2022</span>
       </aside>
 
       <CopyGuard />
+      <ScrollProgress />
 
       <div className="frame no-select">
         <SiteHeader brand={profile.brand} initials={mark} subtitle={profile.headline} />
@@ -79,7 +72,7 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
               <span key={pass} style={{ display: "flex" }}>
                 {ticker.map((t) => (
                   <span key={`${pass}-${t}`}>
-                    <b>◆</b>&nbsp;&nbsp;{t}
+                    <b>◆</b>{t}
                   </span>
                 ))}
               </span>

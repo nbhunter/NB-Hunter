@@ -66,7 +66,7 @@ npm run dev          # http://localhost:3000
 - **TypeScript** — strict mode
 - **SQLite** — লোকালে Node 22-এর বিল্ট-ইন `node:sqlite` (নেটিভ মডিউল লাগে না), আর হোস্টিং-এ একই কোড দিয়ে **Turso / libSQL** (`@libsql/client`) — শুধু `TURSO_DATABASE_URL` বসালেই ডেটাবেস ক্লাউডে চলে যায়
 - **হাতে লেখা CSS** — কোনো Tailwind/UI লাইব্রেরি নেই, তাই সাইট হালকা ও সম্পূর্ণ নিয়ন্ত্রণে
-- **ডিজাইন ল্যাঙ্গুয়েজ** — "paper & ink" এডিটরিয়াল আর্কাইভ: ওয়ার্ম পেপার, হেয়ারলাইন রুল, নম্বরযুক্ত সেকশন, ইনডেক্স-রো, ক্রপ-মার্ক প্লেট, একটা ভের্মিলিয়ন অ্যাকসেন্ট। লাইট = Paper Edition, ডার্ক = Night Edition (একই জ্যামিতি, উল্টো রঙ)
+- **ডিজাইন ল্যাঙ্গুয়েজ** — "Night Studio": warm-black ক্যানভাস, bone-white টাইপ, একটা ember অ্যাকসেন্ট, hairline ড্রাফটিং রুল, বড় এডিটোরিয়াল হিরো, স্ক্রল-মিটার আর রিভিল মোশন। ডিফল্ট Night, টগলে Daylight Edition। বিস্তারিত: `DESIGN.md`
 - **টাইপোগ্রাফি** — Archivo (variable, width+weight axis) · Instrument Serif italic · JetBrains Mono · Noto Sans Bengali
 - **কোনো ORM নেই**, ছোট `src/lib/db.ts` লেয়ার
 - Markdown রেন্ডারার নিজের লেখা (HTML আগে escape হয় — XSS নিরাপদ)
@@ -98,7 +98,7 @@ sessions     লগইন সেশন (token + expiry)
 | কী বদলাবেন | কোথায় |
 | --- | --- |
 | নাম, ট্যাগলাইন, বায়ো, সোশ্যাল | `/admin/profile` |
-| রঙ, ফন্ট, স্পেসিং | `src/app/globals.css` — উপরের `:root` ভ্যারিয়েবলগুলো (`--paper`, `--ink`, `--accent`) |
+| রঙ, ফন্ট, স্পেসিং | `src/app/globals.css` — উপরের `:root` ভ্যারিয়েবলগুলো (`--paper`, `--ink`, `--accent`); সিস্টেমের ডকুমেন্টেশন `DESIGN.md` |
 | ফন্ট বদলানো | `src/app/layout.tsx`-এ `@fontsource` import + CSS-এর `--font-*` ভ্যারিয়েবল |
 | ডিফল্ট থিম (লাইট/ডার্ক) | `src/app/layout.tsx`-এর `themeScript` |
 | নতুন কনটেন্ট টাইপ | `src/lib/collections.ts`-এ একটি অবজেক্ট যোগ করুন (টেবিল + ফিল্ড লিস্ট) → অ্যাডমিনে অটোমেটিক পেজ তৈরি হবে |
