@@ -18,6 +18,35 @@ function str(v: FormDataEntryValue | null): string {
   return typeof v === "string" ? v.trim() : "";
 }
 
+/**
+ * Very small brute-force brake for the login form. Serverless instances keep
+ * their own map, so this is a speed bump rather than a wall — the real
+ * protection is scrypt + a long password.
+ */
+const attempts = new Map<string, { count: number; first: number }>();
+const WINDOW_MS = 15 * 60 * 1000;
+const MAX_ATTEMPTS = 8;
+
+function tooManyAttempts(key: string): boolean {
+  const now = Date.now();
+  const record = attempts.get(key);
+  if (!record || now - record.first > WINDOW_MS) {
+    attempts.set(key, { count: 0, first: now });
+    return false;
+  }
+  return record.count >= MAX_ATTEMPTS;
+}
+
+function noteFailure(key: string) {
+  const now = Date.now();
+  const record = attempts.get(key);
+  if (!record || now - record.first > WINDOW_MS) {
+    attempts.set(key, { count: 1, first: now });
+    return;
+  }
+  record.count += 1;
+}
+
 function refreshAll() {
   revalidatePath("/", "layout");
 }
@@ -43,12 +72,19 @@ export async function setupAction(formData: FormData) {
 
 export async function loginAction(formData: FormData) {
   if (!(await adminExists())) redirect("/setup");
-  const username = str(formData.get("username"));
+  const username = str(formData.get("username")).toLowerCase();
   const password = str(formData.get("password"));
+
+  if (tooManyAttempts(username)) redirect("/login?error=locked");
+  if (!username || !password) redirect("/login?error=invalid");
+
   const user = await findUser(username);
   if (!user || !verifyPassword(password, user.password_hash)) {
+    noteFailure(username);
     redirect("/login?error=invalid");
   }
+
+  attempts.delete(username);
   await startSession(user.id);
   redirect("/admin");
 }

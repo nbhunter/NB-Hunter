@@ -1,4 +1,4 @@
-# Vercel + Turso — ডিপ্লয় গাইড (nbhunter.2bd.net)
+# Vercel + Turso — ডিপ্লয় গাইড (nbhunter.dpdns.org)
 
 > সংক্ষেপে: **Vercel (ফ্রি) + Turso (ফ্রি)** — এই সাইটের জন্য সবচেয়ে কম ঝামেলার, সবচেয়ে দ্রুত ফ্রি ডিপ্লয়। কার্ড লাগে না, ডোমেইন ফ্রি, HTTPS অটো।
 >
@@ -34,7 +34,7 @@ Render তখনই নেবেন যদি **লম্বা সময় ধ
 - GitHub অ্যাকাউন্ট — আছে (`nbhunter/NB-Hunter`)
 - Vercel অ্যাকাউন্ট — [vercel.com/signup](https://vercel.com/signup) → **Continue with GitHub**
 - Turso অ্যাকাউন্ট — [turso.tech](https://turso.tech) → GitHub দিয়ে সাইন-ইন (কার্ড লাগে না)
-- `2bd.net`-এর DNS প্যানেলের অ্যাক্সেস (যেখানে ডোমেইনটা নিয়েছেন)
+- `dpdns.org`-এর DNS প্যানেলের অ্যাক্সেস (যেখানে ডোমেইনটা নিয়েছেন)
 
 কোডে যা যা বদলেছে (আগেই করা হয়ে গেছে):
 
@@ -82,7 +82,7 @@ turso db tokens create nbhunter             # টোকেন কপি কর�
 ```bash
 TURSO_DATABASE_URL=libsql://nbhunter-yourname.turso.io
 TURSO_AUTH_TOKEN=eyJhbGciOi...
-NEXT_PUBLIC_SITE_URL=https://nbhunter.2bd.net
+NEXT_PUBLIC_SITE_URL=https://nbhunter.dpdns.org
 ```
 
 তারপর:
@@ -142,7 +142,7 @@ git push origin main
    | --- | --- | --- |
    | `TURSO_DATABASE_URL` | `libsql://nbhunter-xxxx.turso.io` | Production, Preview, Development |
    | `TURSO_AUTH_TOKEN` | `eyJhbGciOi...` | Production, Preview, Development |
-   | `NEXT_PUBLIC_SITE_URL` | `https://nbhunter.2bd.net` | Production |
+   | `NEXT_PUBLIC_SITE_URL` | `https://nbhunter.dpdns.org` | Production |
 
 4. **Deploy** চাপুন → ১–২ মিনিটে লাইভ: `https://nb-hunter-xxxx.vercel.app`
 
@@ -160,14 +160,14 @@ git push origin main
 
 ---
 
-## ৮. ধাপ ৬ — `nbhunter.2bd.net` ডোমেইন জুড়ে দেওয়া
+## ৮. ধাপ ৬ — `nbhunter.dpdns.org` ডোমেইন জুড়ে দেওয়া
 
 ### ৮.১ Vercel-এ ডোমেইন যোগ
 
-Vercel → আপনার প্রজেক্ট → **Settings → Domains** → `nbhunter.2bd.net` লিখে **Add**।
+Vercel → আপনার প্রজেক্ট → **Settings → Domains** → `nbhunter.dpdns.org` লিখে **Add**।
 Vercel বলবে *Invalid Configuration* আর যে রেকর্ড লাগবে সেটা দেখাবে।
 
-### ৮.২ DNS রেকর্ড (2bd.net-এর প্যানেলে)
+### ৮.২ DNS রেকর্ড (dpdns.org-এর প্যানেলে)
 
 সাধারণত এটাই লাগে:
 
@@ -181,19 +181,19 @@ Vercel বলবে *Invalid Configuration* আর যে রেকর্ড ল
 | --- | --- | --- |
 | `A` | `nbhunter` | `76.76.21.21` |
 
-> `Name` ফিল্ডে শুধু `nbhunter` লিখবেন (পুরো ডোমেইন নয়)। কোথাও `nbhunter.2bd.net` লিখতে বললে পুরোটা লিখুন। `@` বা `www` **হাত দেবেন না** — সেগুলো আপনার অন্য সাইটের জন্য।
+> `Name` ফিল্ডে শুধু `nbhunter` লিখবেন (পুরো ডোমেইন নয়)। কোথাও `nbhunter.dpdns.org` লিখতে বললে পুরোটা লিখুন। `@` বা `www` **হাত দেবেন না** — সেগুলো আপনার অন্য সাইটের জন্য।
 
 ### ৮.৩ যাচাই
 
 ```bash
-dig nbhunter.2bd.net CNAME +short     # cname.vercel-dns.com দেখাবে
+dig nbhunter.dpdns.org CNAME +short     # cname.vercel-dns.com দেখাবে
 # অথবা
-curl -I https://nbhunter.2bd.net
+curl -I https://nbhunter.dpdns.org
 ```
 
 DNS ছড়াতে ৫ মিনিট থেকে ২ ঘণ্টা লাগতে পারে। Vercel-এ ডোমেইনের পাশে সবুজ ✅ এলে HTTPS সার্টিফিকেটও নিজে থেকেই বসে যাবে (Let's Encrypt)।
 
-> `www.nbhunter.2bd.net`-ও চাইলে সেটাও Domains-এ যোগ করে একইভাবে CNAME দিন, তারপর একটাকে অন্যটায় redirect করুন (Vercel নিজেই অপশন দেয়)।
+> `www.nbhunter.dpdns.org`-ও চাইলে সেটাও Domains-এ যোগ করে একইভাবে CNAME দিন, তারপর একটাকে অন্যটায় redirect করুন (Vercel নিজেই অপশন দেয়)।
 
 ---
 
@@ -201,7 +201,7 @@ DNS ছড়াতে ৫ মিনিট থেকে ২ ঘণ্টা ল�
 
 | চেক | কী দেখবেন |
 | --- | --- |
-| `https://nbhunter.2bd.net/` | হোমপেজ, নেভিগেশন, টিকার |
+| `https://nbhunter.dpdns.org/` | হোমপেজ, নেভিগেশন, টিকার |
 | `/academics`, `/projects`, `/notes`, `/company`, `/cv`, `/contact` | কনটেন্টসহ লোড হয় |
 | `/admin` (লগইন ছাড়া) | `/login`-এ redirect |
 | `/admin` (লগইনের পর) | ড্যাশবোর্ড, কাউন্টার |
@@ -209,7 +209,7 @@ DNS ছড়াতে ৫ মিনিট থেকে ২ ঘণ্টা ল�
 | `/admin/profile` | নিজের নাম/বায়ো বদলে Save |
 | `/contact` → ফর্ম পূরণ → Send | `/admin/messages`-এ মেসেজ আসে |
 | `/admin/backup/export` | `nbhunter-backup.json` ডাউনলোড হয় |
-| `/feed.xml`, `/sitemap.xml` | ভ্যালিড XML, লিংকগুলো `https://nbhunter.2bd.net/...` |
+| `/feed.xml`, `/sitemap.xml` | ভ্যালিড XML, লিংকগুলো `https://nbhunter.dpdns.org/...` |
 | `/setup` (অ্যাকাউন্ট বানানোর পর) | `/login`-এ redirect |
 
 ---
@@ -221,7 +221,7 @@ DNS ছড়াতে ৫ মিনিট থেকে ২ ঘণ্টা ল�
 turso db shell nbhunter .dump > nbhunter-$(date +%F).sql
 
 # অথবা অ্যাডমিন প্যানেল থেকে JSON
-# https://nbhunter.2bd.net/admin/backup/export
+# https://nbhunter.dpdns.org/admin/backup/export
 ```
 
 Turso Free-তে **১ দিনের point-in-time restore** আছে — ভুলে কিছু মুছে গেলে ড্যাশবোর্ড থেকে আগের অবস্থায় ফেরা যায়।
@@ -276,7 +276,7 @@ Turso ডেটাবেস একই থাকবে (§৩), শুধু হ�
    - **Instance Type:** Free
 3. **Environment → Add Environment Variable**: `TURSO_DATABASE_URL`, `TURSO_AUTH_TOKEN`, `NEXT_PUBLIC_SITE_URL`
 4. **Create Web Service** → লাইভ `https://nb-hunter.onrender.com`
-5. **Settings → Custom Domains** → `nbhunter.2bd.net` → Render যে CNAME টার্গেট দেবে সেটা 2bd.net-এর DNS-এ বসান
+5. **Settings → Custom Domains** → `nbhunter.dpdns.org` → Render যে CNAME টার্গেট দেবে সেটা dpdns.org-এর DNS-এ বসান
 6. `/setup`-এ গিয়ে অ্যাডমিন অ্যাকাউন্ট
 
 মনে রাখুন: free ইনস্ট্যান্স **১৫ মিনিট নিষ্ক্রিয় থাকলে ঘুমায়** (পরের ভিজিটে ৩০–৬০ সেকেন্ড দেরি), RAM ৫১২ MB, মাসে ৭৫০ ঘণ্টা। সাইটের ডেটা Turso-তে থাকায় ঘুম থেকে উঠলেও কিছু হারাবে না। ফ্রি Render-এ **disk নেই** — তাই ডেটাবেস অবশ্যই Turso/Postgres-এ থাকতে হবে (এই রিপোতে Turso রেডি)।
@@ -296,7 +296,7 @@ Vercel → Import → env 3টি → Deploy
         ↓
 /setup → অ্যাডমিন অ্যাকাউন্ট
         ↓
-Settings → Domains → nbhunter.2bd.net → DNS CNAME
+Settings → Domains → nbhunter.dpdns.org → DNS CNAME
         ↓
-https://nbhunter.2bd.net  ✅
+https://nbhunter.dpdns.org  ✅
 ```

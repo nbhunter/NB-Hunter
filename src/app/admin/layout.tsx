@@ -41,7 +41,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
           <span className="brand-mark">{brandMark(user.name)}</span>
           <span>
             Admin
-            <span className="brand-sub">nbhunter.2bd.net</span>
+            <span className="brand-sub">nbhunter.dpdns.org</span>
           </span>
         </Link>
 

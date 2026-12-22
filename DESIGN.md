@@ -1,6 +1,6 @@
 # Design system — Paper & Ink
 
-`nbhunter.2bd.net` uses one art direction across the public site and the admin panel: **an editorial archive, not a startup landing page**.
+`nbhunter.dpdns.org` uses one art direction across the public site and the admin panel: **an editorial archive, not a startup landing page**.
 
 No gradients. No rounded floating cards. No drop shadows. Instead: paper, ink, hairlines, numbers and type.
 

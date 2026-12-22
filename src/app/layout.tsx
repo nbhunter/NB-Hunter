@@ -7,7 +7,7 @@ import "@fontsource-variable/noto-sans-bengali";
 import "./globals.css";
 import "./admin.css";
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://nbhunter.2bd.net";
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://nbhunter.dpdns.org";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),

@@ -1,6 +1,6 @@
 # NB Hunter — এক জায়গায় সবকিছু
 
-**nbhunter.2bd.net**-এর জন্য বানানো ফুল-স্ট্যাক ওয়েবসাইট: একাডেমিক রেকর্ড, প্রজেক্ট, লেখালেখি, ব্যক্তিগত তথ্য এবং ভবিষ্যতের কোম্পানি — সব এক ড্যাশবোর্ড থেকে নিয়ন্ত্রণ করা যায়।
+**nbhunter.dpdns.org**-এর জন্য বানানো ফুল-স্ট্যাক ওয়েবসাইট: একাডেমিক রেকর্ড, প্রজেক্ট, লেখালেখি, ব্যক্তিগত তথ্য এবং ভবিষ্যতের কোম্পানি — সব এক ড্যাশবোর্ড থেকে নিয়ন্ত্রণ করা যায়।
 
 > A full-stack personal platform: academic record, portfolio, writing and a company page — all editable from one admin panel. No CMS subscription, no third-party database, no vendor lock-in. One SQLite file holds everything.
 
@@ -36,9 +36,22 @@ npm run dev          # http://localhost:3000
 | `/company` | কোম্পানির ভিশন, সার্ভিস, রোডম্যাপ, প্রজেক্ট এনকোয়ারি |
 | `/contact` | মেসেজ ফর্ম → সরাসরি অ্যাডমিন ইনবক্সে |
 | `/cv` | প্রিন্ট/PDF-রেডি ওয়ান-পেজ সিভি |
+| `/tools` | ওয়ার্কবেঞ্চ: একাডেমিক, সিকিউরিটি, ডেভেলপার ও জেনারেল — ১২টি টুল |
+| `/tools/<slug>` | প্রতিটি টুলের আলাদা পেজ (`cgpa`, `marks`, `timer`, `password`, `hash`, `jwt`, `cipher`, `subnet`, `encoding`, `json`, `units`, `text`) |
 | `/search` | নোট ও প্রজেক্টের ভেতরে ফুল-টেক্সট খোঁজা |
 | `/feed.xml` | RSS ফিড |
 | `/sitemap.xml`, `/robots.txt` | SEO |
+
+### টুলস (সবই ব্রাউজারে চলে)
+
+| ক্যাটাগরি | টুল |
+| --- | --- |
+| Academic | CGPA ক্যালকুলেটর (সেমিস্টার + আগের CGPA মিলিয়ে), নম্বর → গ্রেড/GPA, Pomodoro স্টাডি টাইমার |
+| Security | পাসওয়ার্ড জেনারেটর (crypto.getRandomValues), SHA-1/256/384/512 হ্যাশ, JWT ডিকোডার, Caesar/ROT13/Atbash সাইফার, IPv4 সাবনেট ক্যালকুলেটর |
+| Developer | Base64 / URL / Hex / HTML-entity এনকোডার, JSON ফরম্যাটার ও মিনিফায়ার |
+| General | একক রূপান্তর (দৈর্ঘ্য, ভর, স্টোরেজ, সময়), টেক্সট টুলস (কেস, slug, শব্দ/অক্ষর গণনা, পড়ার সময়) |
+
+কোনো ইনপুট সার্ভারে যায় না — সব হিসাব ক্লায়েন্টেই। নতুন টুল যোগ করতে: `src/lib/tools.ts`-এ ডেফিনিশন, `src/components/tools/<name>.tsx`-এ কম্পোনেন্ট, তারপর `tool-view.tsx`-এ রেজিস্টার।
 
 ### অ্যাডমিন
 - `/admin` — ড্যাশবোর্ড: কাউন্ট, আনরিড মেসেজ, ক্যাটাগরি চার্ট, কুইক অ্যাকশন
@@ -101,7 +114,7 @@ sessions     লগইন সেশন (token + expiry)
 
 - আপলোডের আগে ব্রাউজারই ছবিটা **max 1600px, JPEG ~86%** করে ছোট করে নেয় (ফোনের ৫ MB ছবি ~৩০০ KB হয়ে যায়), তাই ধীর ইন্টারনেটেও ঠিকঠাক যায়।
 - ছবি **ডেটাবেসের ভেতরেই** (`media` টেবিল, BLOB) থাকে — Vercel-এ আলাদা স্টোরেজ/কার্ড লাগে না, ব্যাকআপেও একসাথে চলে যায়।
-- প্রতিটি ছবির নিচে **Copy URL** — `/media/3` (শর্ট) বা পুরো `https://nbhunter.2bd.net/media/3`।
+- প্রতিটি ছবির নিচে **Copy URL** — `/media/3` (শর্ট) বা পুরো `https://nbhunter.dpdns.org/media/3`।
 - কোথায় বসাবেন: profile-এর **Avatar URL**, note/project-এর **Cover image** ফিল্ড, অথবা নোটের Markdown-এ `![caption](/media/3)`।
 - সীমা: প্রতি ছবি সর্বোচ্চ ৪ MB (resize-এর পরে), ফরম্যাট JPG/PNG/WebP/GIF/AVIF। `media` রুটটা immutable ক্যাশ দেয়, তাই ছবি বারবার লোড হয় না।
 
@@ -112,10 +125,10 @@ sessions     লগইন সেশন (token + expiry)
 
 ---
 
-## ৫. সার্ভারে ডিপ্লয় (nbhunter.2bd.net)
+## ৫. সার্ভারে ডিপ্লয় (nbhunter.dpdns.org)
 
 ### ধাপ ১ — DNS
-`2bd.net`-এর DNS প্যানেলে একটি **A রেকর্ড** যোগ করুন:
+`dpdns.org`-এর DNS প্যানেলে (freedomain.one) একটি **CNAME/A রেকর্ড** যোগ করুন:
 
 ```
 Type: A    Name: nbhunter    Value: <আপনার সার্ভারের IP>    TTL: 300
@@ -148,11 +161,11 @@ sudo systemctl status nbhunter      # 127.0.0.1:3000-এ চলছে
 ### ধাপ ৪ — Nginx + HTTPS
 
 ```bash
-sudo cp deploy/nginx.conf /etc/nginx/sites-available/nbhunter.2bd.net
-sudo ln -s /etc/nginx/sites-available/nbhunter.2bd.net /etc/nginx/sites-enabled/
+sudo cp deploy/nginx.conf /etc/nginx/sites-available/nbhunter.dpdns.org
+sudo ln -s /etc/nginx/sites-available/nbhunter.dpdns.org /etc/nginx/sites-enabled/
 sudo nginx -t && sudo systemctl reload nginx
 sudo apt install -y certbot python3-certbot-nginx
-sudo certbot --nginx -d nbhunter.2bd.net      # ফ্রি SSL, অটো রিনিউ
+sudo certbot --nginx -d nbhunter.dpdns.org      # ফ্রি SSL, অটো রিনিউ
 ```
 
 Caddy পছন্দ হলে `deploy/Caddyfile` ব্যবহার করুন — HTTPS নিজেই সেট করে নেবে।
@@ -163,14 +176,14 @@ Caddy পছন্দ হলে `deploy/Caddyfile` ব্যবহার কর�
 docker build -t nbhunter .
 docker run -d --name nbhunter -p 127.0.0.1:3000:3000 \
   -v nbhunter-data:/data \
-  -e NEXT_PUBLIC_SITE_URL=https://nbhunter.2bd.net \
+  -e NEXT_PUBLIC_SITE_URL=https://nbhunter.dpdns.org \
   nbhunter
 ```
 
 `/data` ভলিউমটাই আপনার ডেটাবেস — এটাই ব্যাকআপ করবেন।
 
 ### ধাপ ৫ — প্রথম লগইন
-ব্রাউজারে `https://nbhunter.2bd.net/setup` খুলে ওনার অ্যাকাউন্ট বানান। তারপর `/admin`।
+ব্রাউজারে `https://nbhunter.dpdns.org/setup` খুলে ওনার অ্যাকাউন্ট বানান। তারপর `/admin`।
 
 ---
 
@@ -199,14 +212,14 @@ docker run -d --name nbhunter -p 127.0.0.1:3000:3000 \
 fly launch --no-deploy --copy-config --name nbhunter
 fly volumes create nbhunter_data -s 1 -r sin      # SQLite এই ভলিউমে থাকবে
 fly deploy --ha=false                              # একটা মেশিনই → $৫ allowance-এর ভেতরে
-fly certs add nbhunter.2bd.net
+fly certs add nbhunter.dpdns.org
 ```
 
 3. **ডেটাবেস সরিয়ে দিতে রাজি হলে** — **Vercel + Turso** (কোড এখন রেডি, ধাপগুলো §৫.২ + [`DEPLOY-VERCEL.md`](DEPLOY-VERCEL.md)-এ) বা Heroku student credit। আর দ্রুততম, ঝামেলাহীন ফ্রি ডিপ্লয় চাইলে সোজা **§৫.২** পড়ুন।
 
 > ⚠️ **Render free / Vercel / Netlify**-তে শুধু ফাইল-ভিত্তিক SQLite নিয়ে দিলে **আপনার লেখা ডেটা প্রতি ডিপ্লয়ে মুছে যাবে**। ডেটাবেস Turso-তে নিলে এই সমস্যা নেই।
 
-**ডোমেইন:** যেখানেই হোস্ট করুন, `2bd.net`-এর DNS-এ `nbhunter` নামে **A রেকর্ড** (সার্ভারের IP) বা প্ল্যাটফর্মের hostname-এ **CNAME** বসাবেন। HTTPS Let's Encrypt/certbot বা প্ল্যাটফর্ম নিজেই দেবে।
+**ডোমেইন:** যেখানেই হোস্ট করুন, `dpdns.org`-এর DNS-এ `nbhunter` নামে **A রেকর্ড** (সার্ভারের IP) বা প্ল্যাটফর্মের hostname-এ **CNAME** বসাবেন। HTTPS Let's Encrypt/certbot বা প্ল্যাটফর্ম নিজেই দেবে।
 
 ## ৫.২. Vercel + Turso — সবচেয়ে সহজ ফ্রি ডিপ্লয় (সুপারিশ)
 
@@ -229,7 +242,7 @@ npm run db:init
 # ৩. GitHub-এ পুশ, তারপর vercel.com/new → Import → env ৩টি → Deploy
 ```
 
-তারপর Vercel → **Settings → Domains** → `nbhunter.2bd.net` → DNS-এ `CNAME nbhunter → cname.vercel-dns.com`। ডিপ্লয়ের পর `/setup` খুলে নিজের অ্যাডমিন অ্যাকাউন্ট বানান।
+তারপর Vercel → **Settings → Domains** → `nbhunter.dpdns.org` → DNS-এ `CNAME nbhunter → cname.vercel-dns.com`। ডিপ্লয়ের পর `/setup` খুলে নিজের অ্যাডমিন অ্যাকাউন্ট বানান।
 
 | | ফ্রি লিমিট |
 | --- | --- |
@@ -265,6 +278,11 @@ sqlite3 data/nbhunter.db ".backup ~/backups/nbhunter-$(date +%F).db"
 - কন্টাক্ট ফর্মে honeypot + প্রতি ইমেইলে রেট-লিমিট
 - `/setup` শুধু তখনই কাজ করে যখন কোনো ইউজার নেই
 - `robots.txt` অ্যাডমিন রুট ব্লক করে, অ্যাডমিন পেজে `noindex`
+- **সিকিউরিটি হেডার** (`next.config.ts`): CSP, HSTS (২ বছর), `X-Frame-Options: DENY`, `nosniff`, Referrer-Policy, Permissions-Policy, COOP, `X-Powered-By` বন্ধ
+- **লগইন থ্রটল**: একই ইউজারনেমে ১৫ মিনিটে ৮ বার ভুল হলে `/login?error=locked`
+- **কপি প্রোটেকশন** (`copy-guard.tsx`): রাইট-ক্লিক, সিলেকশন, ড্র্যাগ, Ctrl+C/X/A/S/P ব্লক; ইনপুট/টেক্সটএরিয়া আর `.allow-copy` বাদে কপি করলে ওয়েবসাইটের নাম বসে যায়
+
+> সৎ কথা: ব্রাউজারে যা দেখা যায় তা কেউ কপি করতেই পারে — screenshot, view-source, বা JavaScript বন্ধ করে। এই ব্যবস্থা শুধু সাধারণ কপি-পেস্টের effort বাড়ায়, কোনো DRM নয়।
 
 > `.env`, `data/*.db`, সেশন কুকি — এগুলো কখনো গিটে কমিট করবেন না (`.gitignore`-এ আছে)।
 

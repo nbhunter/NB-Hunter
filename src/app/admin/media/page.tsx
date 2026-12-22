@@ -68,7 +68,7 @@ export default async function MediaAdmin({ searchParams }: { searchParams: Promi
                 </div>
                 <div className="media-actions">
                   <CopyButton value={`/media/${item.id}`} />
-                  <CopyButton value={`${process.env.NEXT_PUBLIC_SITE_URL || "https://nbhunter.2bd.net"}/media/${item.id}`} label="Full URL" />
+                  <CopyButton value={`${process.env.NEXT_PUBLIC_SITE_URL || "https://nbhunter.dpdns.org"}/media/${item.id}`} label="Full URL" />
                   <form
                     action={deleteMediaAction}
                     style={{ display: "inline" }}

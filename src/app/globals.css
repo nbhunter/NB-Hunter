@@ -1832,6 +1832,423 @@ html[data-theme="dark"] .portrait-initials {
   }
 }
 
+/* ----------------------------------------------------------------- tools */
+
+.tool-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1px;
+  background: var(--rule);
+  border: 1px solid var(--rule);
+}
+
+.tool-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 22px 20px 20px;
+  background: var(--paper);
+  color: var(--ink);
+  transition: background 0.18s ease, transform 0.18s ease;
+}
+
+.tool-card:hover {
+  background: var(--paper-2);
+}
+
+.tool-card-glyph {
+  font-family: var(--font-mono);
+  font-size: 20px;
+  color: var(--accent);
+  line-height: 1;
+}
+
+.tool-card-index {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  font-size: 9.5px;
+  letter-spacing: 0.16em;
+  color: var(--ink-3);
+}
+
+.tool-card-title {
+  font-size: 1.06rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+
+.tool-card-blurb {
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: var(--ink-3);
+}
+
+.tool-card-cta {
+  margin-top: auto;
+  padding-top: 10px;
+  font-size: 9.5px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.tool-head {
+  display: flex;
+  gap: clamp(16px, 2.4vw, 28px);
+  align-items: flex-start;
+  margin-top: 18px;
+}
+
+.tool-head-glyph {
+  font-family: var(--font-mono);
+  font-size: clamp(30px, 5vw, 52px);
+  line-height: 0.8;
+  color: var(--accent);
+}
+
+.tool-bench {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: 1px;
+  background: var(--rule);
+  border: 1px solid var(--ink);
+}
+
+.tool-pane {
+  background: var(--paper);
+  padding: clamp(18px, 2.2vw, 26px);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+
+.tool-pane-out {
+  background: var(--paper-2);
+}
+
+.tool-field {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  min-width: 0;
+}
+
+.tool-label {
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+
+.tool-hint {
+  font-size: 11.5px;
+  color: var(--ink-3);
+}
+
+.tool-row,
+.tool-grid-2 {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.tool-row > * {
+  flex: 1 1 140px;
+  min-width: 0;
+}
+
+.tool-grid-2 > * {
+  flex: 1 1 200px;
+  min-width: 0;
+}
+
+.tool-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.tool-out {
+  border: 1px solid var(--rule);
+  background: var(--paper);
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.tool-out-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+
+.tool-out-value {
+  font-size: 1.5rem;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  overflow-wrap: anywhere;
+  line-height: 1.2;
+}
+
+.tool-out-value.mono,
+.tool-pre {
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  font-weight: 400;
+  letter-spacing: 0;
+  line-height: 1.6;
+}
+
+.tool-pre {
+  margin: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  max-height: 320px;
+  overflow: auto;
+}
+
+.hash-value {
+  font-size: 11.5px !important;
+  line-height: 1.55;
+}
+
+.password-value {
+  font-size: 1.1rem !important;
+  word-break: break-all;
+  user-select: text;
+}
+
+.tool-note {
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--ink-3);
+  margin: 0;
+  border-left: 1px solid var(--rule-2);
+  padding-left: 12px;
+}
+
+.tool-error {
+  margin: 0;
+  font-size: 12.5px;
+  color: #b3261e;
+}
+
+.tool-ok {
+  margin: 0;
+  font-size: 12.5px;
+  color: var(--moss);
+}
+
+.kv-table {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.kv-table .kv {
+  border-bottom: 1px solid var(--rule);
+  padding: 9px 0;
+  font-size: 13px;
+}
+
+.kv-table .kv:last-child {
+  border-bottom: 0;
+}
+
+/* timer */
+
+.timer-face {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 18px 0 6px;
+}
+
+.timer-phase {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.timer-clock {
+  font-size: clamp(3.4rem, 9vw, 5.2rem);
+  line-height: 1;
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+}
+
+.timer-bar {
+  width: min(320px, 100%);
+  height: 3px;
+  background: var(--rule);
+  overflow: hidden;
+}
+
+.timer-bar span {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+  transition: width 0.25s linear;
+}
+
+/* password strength */
+
+.strength {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 4px;
+}
+
+.strength span {
+  flex: 1;
+  height: 4px;
+  background: var(--rule);
+}
+
+.strength span[data-on="true"] {
+  background: var(--moss);
+}
+
+.strength[data-level="1"] span[data-on="true"] {
+  background: #b3261e;
+}
+
+.strength em {
+  font-style: normal;
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+  margin-left: 6px;
+}
+
+/* course rows inside the CGPA tool */
+
+.tool-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.tool-list-head,
+.tool-list-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) 78px minmax(0, 1.2fr) 36px;
+  gap: 8px;
+  align-items: center;
+}
+
+.tool-list-head {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+
+@media (max-width: 900px) {
+  .tool-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .tool-bench {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .tool-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .tool-card {
+    padding: 18px 16px;
+  }
+
+  .tool-list-head {
+    display: none;
+  }
+
+  .tool-list-row {
+    grid-template-columns: minmax(0, 1fr) 70px;
+    grid-template-areas:
+      "name name"
+      "credits grade";
+    gap: 6px;
+  }
+
+  .tool-list-row > *:nth-child(1) {
+    grid-area: name;
+  }
+
+  .tool-list-row > *:nth-child(2) {
+    grid-area: credits;
+  }
+
+  .tool-list-row > *:nth-child(3) {
+    grid-area: grade;
+  }
+
+  .tool-list-row > *:nth-child(4) {
+    display: none;
+  }
+
+  .tool-head {
+    gap: 12px;
+  }
+}
+
+/* --------------------------------------------------------- copy protection */
+
+.no-select,
+.no-select * {
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  user-select: none;
+}
+
+.no-select input,
+.no-select textarea,
+.no-select select,
+.no-select .allow-copy,
+.no-select .allow-copy *,
+.no-select .tool-out-value,
+.no-select .tool-pre,
+.no-select .prose code,
+.no-select .prose pre {
+  -webkit-user-select: text;
+  -moz-user-select: text;
+  user-select: text;
+}
+
+.no-select img {
+  -webkit-user-drag: none;
+  pointer-events: none;
+}
+
+.no-select .prose img {
+  pointer-events: auto;
+}
+
 /* ------------------------------------------------------------- cover image */
 
 .figure-cover {

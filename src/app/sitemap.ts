@@ -1,13 +1,14 @@
 import type { MetadataRoute } from "next";
 import { listNotes, listProjects } from "@/lib/queries";
+import { TOOLS } from "@/lib/tools";
 
 export const dynamic = "force-dynamic";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const base = (process.env.NEXT_PUBLIC_SITE_URL || "https://nbhunter.2bd.net").replace(/\/$/, "");
+  const base = (process.env.NEXT_PUBLIC_SITE_URL || "https://nbhunter.dpdns.org").replace(/\/$/, "");
   const now = new Date();
 
-  const pages = ["", "/about", "/academics", "/projects", "/notes", "/company", "/contact", "/cv"].map((p) => ({
+  const pages = ["", "/about", "/academics", "/projects", "/notes", "/tools", "/company", "/contact", "/cv"].map((p) => ({
     url: `${base}${p || "/"}`,
     lastModified: now,
     changeFrequency: "weekly" as const,
@@ -28,5 +29,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.7,
   }));
 
-  return [...pages, ...projects, ...notes];
+  const tools = TOOLS.map((tool) => ({
+    url: `${base}/tools/${tool.slug}`,
+    lastModified: now,
+    changeFrequency: "monthly" as const,
+    priority: 0.7,
+  }));
+
+  return [...pages, ...projects, ...notes, ...tools];
 }

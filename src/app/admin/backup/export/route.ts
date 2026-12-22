@@ -21,7 +21,7 @@ export async function GET() {
 
   const dump: Record<string, unknown> = {
     exported_at: new Date().toISOString(),
-    site: process.env.NEXT_PUBLIC_SITE_URL || "https://nbhunter.2bd.net",
+    site: process.env.NEXT_PUBLIC_SITE_URL || "https://nbhunter.dpdns.org",
   };
   for (const table of TABLES) {
     dump[table] = await all(`SELECT * FROM ${table}`);

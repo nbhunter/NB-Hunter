@@ -32,7 +32,7 @@ export default async function CvPage() {
               <span>Curriculum vitae</span>
             </nav>
             <span className="kicker">
-              <b>06</b> One page
+              <b>07</b> One page
             </span>
           </div>
           <h1 className="display">
@@ -133,7 +133,7 @@ export default async function CvPage() {
               </section>
 
               <div className="meta" style={{ paddingTop: 10, borderTop: "1px solid var(--rule)" }}>
-                Last updated {formatDate(profile.updated_at)} · generated from nbhunter.2bd.net
+                Last updated {formatDate(profile.updated_at)} · generated from nbhunter.dpdns.org
               </div>
             </div>
           </div>

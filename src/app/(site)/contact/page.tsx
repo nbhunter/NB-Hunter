@@ -33,7 +33,7 @@ export default async function ContactPage({
               <span>Contact</span>
             </nav>
             <span className="kicker">
-              <b>07</b> Correspondence
+              <b>08</b> Correspondence
             </span>
           </div>
           <h1 className="display">
