@@ -95,11 +95,19 @@ export default function SiteHeader({
           </Link>
         ))}
         <Link href="/cv" data-active={isActive("/cv")}>
-          Curriculum vitae <span>06</span>
+          Curriculum vitae <span>07</span>
         </Link>
         <Link href="/contact" data-active={isActive("/contact")}>
-          Contact <span>07</span>
+          Contact <span>08</span>
         </Link>
+        <div className="mobile-nav-actions">
+          <Link href="/search" className="btn btn-ghost btn-sm">
+            Search
+          </Link>
+          <Link href="/contact" className="btn btn-primary btn-sm">
+            Get in touch
+          </Link>
+        </div>
       </nav>
     </header>
   );
