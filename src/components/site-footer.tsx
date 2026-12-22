@@ -84,7 +84,7 @@ export default function SiteFooter({ profile }: { profile: Profile }) {
           <span>
             © {year} {profile.full_name || profile.brand}. All rights reserved.
           </span>
-          <span>Set in Archivo, Instrument Serif &amp; JetBrains Mono</span>
+          <span>Set in Bricolage Grotesque, Instrument Serif &amp; JetBrains Mono</span>
           <span className="row" style={{ gap: 16 }}>
             <a href="/feed.xml">RSS</a>
             <Link href="/sitemap.xml">Sitemap</Link>

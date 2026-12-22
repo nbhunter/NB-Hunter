@@ -63,26 +63,29 @@ export default async function AcademicsPage() {
             <table className="table">
               <thead>
                 <tr>
-                  <th style={{ width: "32%" }}>Institution</th>
-                  <th>Programme</th>
-                  <th>Years</th>
-                  <th>Result</th>
-                  <th>Notes</th>
+                  <th style={{ width: "24%" }}>Institution</th>
+                  <th style={{ width: "40%" }}>Programme</th>
+                  <th style={{ width: "18%" }}>Years</th>
+                  <th style={{ width: "18%" }}>Result</th>
                 </tr>
               </thead>
               <tbody>
                 {education.map((e) => (
                   <tr key={e.id}>
-                    <td>
+                    <td data-label="Institution">
                       <div className="cell-title">{e.institution}</div>
                     </td>
-                    <td>
+                    <td data-label="Programme">
                       {e.degree}
                       {e.field && <span className="faint"> · {e.field}</span>}
+                      {e.description && <span className="cell-note">{e.description}</span>}
                     </td>
-                    <td className="num">{yearRange(e.start_year, e.end_year)}</td>
-                    <td className="num">{e.grade || "—"}</td>
-                    <td style={{ maxWidth: "38ch", fontSize: 13 }}>{e.description}</td>
+                    <td data-label="Years" className="num">
+                      {yearRange(e.start_year, e.end_year)}
+                    </td>
+                    <td data-label="Result" className="num">
+                      {e.grade || "—"}
+                    </td>
                   </tr>
                 ))}
               </tbody>

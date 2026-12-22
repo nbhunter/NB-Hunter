@@ -79,14 +79,16 @@ export default async function CvPage() {
                   <tbody>
                     {education.map((e) => (
                       <tr key={e.id}>
-                        <td style={{ width: "30%", paddingInline: 0 }}>
+                        <td data-label="Institution" style={{ width: "30%", paddingInline: 0 }}>
                           <div className="cell-title" style={{ fontSize: 14 }}>{e.institution}</div>
                         </td>
-                        <td style={{ paddingInline: 0 }}>
+                        <td data-label="Programme" style={{ paddingInline: 0 }}>
                           {[e.degree, e.field].filter(Boolean).join(" · ")}
                           <span className="faint"> — {e.grade}</span>
                         </td>
-                        <td className="num" style={{ paddingInline: 0 }}>{yearRange(e.start_year, e.end_year)}</td>
+                        <td data-label="Years" className="num" style={{ paddingInline: 0 }}>
+                          {yearRange(e.start_year, e.end_year)}
+                        </td>
                       </tr>
                     ))}
                   </tbody>
