@@ -1,3 +1,4 @@
+import CopyGuard from "@/components/copy-guard";
 import SiteHeader from "@/components/site-header";
 import SiteFooter from "@/components/site-footer";
 import { getProfile } from "@/lib/queries";
@@ -7,7 +8,7 @@ export const dynamic = "force-dynamic";
 
 export default async function SiteLayout({ children }: { children: React.ReactNode }) {
   const profile = await getProfile();
-  const base = process.env.NEXT_PUBLIC_SITE_URL || "https://nbhunter.2bd.net";
+  const base = process.env.NEXT_PUBLIC_SITE_URL || "https://nbhunter.dpdns.org";
   const mark = brandMark(profile.brand);
   const socials = [
     { href: profile.github, label: "GitHub" },
@@ -67,7 +68,9 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
         </div>
       </aside>
 
-      <div className="frame">
+      <CopyGuard />
+
+      <div className="frame no-select">
         <SiteHeader brand={profile.brand} initials={mark} subtitle={profile.headline} />
 
         <div className="ticker" aria-hidden="true">

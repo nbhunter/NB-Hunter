@@ -37,6 +37,7 @@ export default function SiteFooter({ profile }: { profile: Profile }) {
             <Link href="/academics">Academics</Link>
             <Link href="/projects">Projects</Link>
             <Link href="/notes">Writing</Link>
+            <Link href="/tools">Tools</Link>
             <Link href="/cv">Curriculum vitae</Link>
           </div>
 

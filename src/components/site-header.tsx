@@ -10,7 +10,8 @@ const LINKS = [
   { href: "/academics", label: "Academics", n: "02" },
   { href: "/projects", label: "Projects", n: "03" },
   { href: "/notes", label: "Writing", n: "04" },
-  { href: "/company", label: "Studio", n: "05" },
+  { href: "/tools", label: "Tools", n: "05" },
+  { href: "/company", label: "Studio", n: "06" },
 ];
 
 export default function SiteHeader({
@@ -51,7 +52,7 @@ export default function SiteHeader({
             </Link>
           ))}
           <Link href="/cv" data-active={isActive("/cv")}>
-            <i>06</i>
+            <i>07</i>
             CV
           </Link>
         </nav>

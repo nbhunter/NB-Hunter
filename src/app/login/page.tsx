@@ -33,7 +33,11 @@ export default async function LoginPage({
         {error && (
           <div className="alert alert-error" style={{ marginTop: 20 }}>
             <span>!</span>
-            <span>Wrong username or password. Try again.</span>
+            <span>
+              {error === "locked"
+                ? "Too many attempts. Wait 15 minutes, then try again."
+                : "Wrong username or password. Try again."}
+            </span>
           </div>
         )}
 

@@ -10,7 +10,7 @@ const esc = (s: string) =>
     .replace(/"/g, "&quot;");
 
 export async function GET() {
-  const base = (process.env.NEXT_PUBLIC_SITE_URL || "https://nbhunter.2bd.net").replace(/\/$/, "");
+  const base = (process.env.NEXT_PUBLIC_SITE_URL || "https://nbhunter.dpdns.org").replace(/\/$/, "");
   const profile = await getProfile();
   const notes = await listNotes({ limit: 30 });
 

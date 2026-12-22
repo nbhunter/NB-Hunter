@@ -51,7 +51,7 @@ eyJhbGciOi...        (টোকেন)
    | --- | --- |
    | `TURSO_DATABASE_URL` | `libsql://nbhunter-xxxx.turso.io` |
    | `TURSO_AUTH_TOKEN` | `eyJhbGciOi...` |
-   | `NEXT_PUBLIC_SITE_URL` | `https://nbhunter.2bd.net` |
+   | `NEXT_PUBLIC_SITE_URL` | `https://nbhunter.dpdns.org` |
 
    > স্ক্রিনে "Key / Value" দুটো ঘর + **Add** বাটন থাকবে। তাড়াহুড়ো করবেন না — এক জায়গায় ভুল হলে সাইট ৫০০ এরর দেবে (সমাধান নিচে)।
 
@@ -79,21 +79,18 @@ eyJhbGciOi...        (টোকেন)
 
 ---
 
-## ধাপ ৫ — `nbhunter.2bd.net` জুড়ে দেওয়া (১০ মিনিট)
+## ধাপ ৫ — `nbhunter.dpdns.org` জুড়ে দেওয়া (✅ হয়ে গেছে)
 
-1. Vercel → আপনার প্রজেক্ট → **Settings → Domains** → `nbhunter.2bd.net` লিখে **Add**
-   → স্ক্রিনে *Invalid Configuration* আর যে রেকর্ড লাগবে সেটা দেখাবে।
-2. এবার যে সাইট থেকে `2bd.net` ডোমেইনটা নিয়েছেন, সেটা ফোনে খুলে **DNS / DNS Management / Name Servers** অংশে যান।
-3. নতুন রেকর্ড:
+এই ধাপটা একবারই লাগে — আপনার সাইট এখন **https://nbhunter.dpdns.org** ঠিকানায় চলছে (`nbhunter.dpdns.org` আর দরকার নেই, `dpdns.org`-এর সাবডোমেইন Vercel-এ verify হয় না)।
 
-   | Type | Name / Host | Value / Target | TTL |
-   | --- | --- | --- | --- |
-   | `CNAME` | `nbhunter` | `cname.vercel-dns.com` | Auto |
+দরকার হলে আবার যেভাবে করবেন:
 
-   Name-এ শুধু `nbhunter` লিখবেন (পুরো ডোমেইন নয়)। Provider যদি সাবডোমেইনে CNAME না নেয়, তাহলে **A** রেকর্ড: `nbhunter` → `76.76.21.21`
-4. **Save** → ৫ মিনিট থেকে ২ ঘণ্টা অপেক্ষা। Vercel-এ ডোমেইনের পাশে সবুজ ✅ এলে HTTPS সার্টিফিকেটও নিজে থেকেই বসে যাবে।
+1. **freedomain.one** → `dpdns.org` → **Subdomains** → `nbhunter` নামে সাবডোমেইন তৈরি (DNS-এ আলাদা CNAME বসাতে হয় না)।
+2. Vercel → প্রজেক্ট → **Settings → Domains** → `nbhunter.dpdns.org` → **Add**।
+3. DNS ছড়াতে ৫ মিনিট থেকে ২ ঘণ্টা। সবুজ ✅ আর HTTPS নিজে থেকেই বসে যাবে।
+4. Vercel → **Settings → Environment Variables** → `NEXT_PUBLIC_SITE_URL=https://nbhunter.dpdns.org` → Redeploy।
 
-> DNS প্যানেলটা ফোনে ব্যবহার করতে কষ্ট হলে: `2bd.net`-এর নেমসার্ভার Cloudflare-এ সরিয়ে নিন (ফ্রি, ফোনে সহজ)। তারপর Cloudflare-এ একই CNAME বসাবেন।
+> `www.nbhunter.dpdns.org` লাগবে না — শুধু মূল ডোমেইনটাই ব্যবহার করুন।
 
 ---
 
@@ -125,7 +122,7 @@ eyJhbGciOi...        (টোকেন)
 | ৫০০, `401 / LIBSQL_…` | টোকেন কপিতে শুরু/শেষে স্পেস ঢুকেছে, বা ভুল টোকেন | Turso-তে নতুন টোকেন বানিয়ে পুরোটা কপি করুন |
 | সাইট খুলছে কিন্তু লেখা সেভ হচ্ছে না | read-only টোকেন | নতুন টোকেন (default read-write) |
 | পুরোনো সাইট দেখাচ্ছে | ব্রাউজার ক্যাশ | Chrome: ⋮ → Reload / Safari: ট্যাব বন্ধ করে আবার খুলুন |
-| ডোমেইন *Invalid Configuration* | DNS ছড়ায়নি | `dig`/DNS checker সাইটে `nbhunter.2bd.net` CNAME দেখুন, ২ ঘণ্টা পর্যন্ত অপেক্ষা |
+| ডোমেইন *Invalid Configuration* | DNS ছড়ায়নি | `dig`/DNS checker সাইটে `nbhunter.dpdns.org` CNAME দেখুন, ২ ঘণ্টা পর্যন্ত অপেক্ষা |
 | Vercel-এ ফর্ম হারিয়ে গেল | স্ক্রিন বদলালে ফর্ম খালি হয় | আগেই Notes-এ ভ্যালুগুলো লিখে রাখুন |
 | পেজ জুম হয়ে যায় | iOS-এর ডিফল্ট | আপডেটের পর ঠিক হয়ে গেছে (ইনপুট ১৬px) |
 | "Site can't be reached" শুধু মোবাইল ডাটায় | DNS cache | Wi-Fi/ডাটা বদলে ট্রাই করুন |
@@ -147,4 +144,4 @@ eyJhbGciOi...        (টোকেন)
 - [ ] `/setup` → অ্যাডমিন অ্যাকাউন্ট ✅
 - [ ] `/admin`-এ ঢুকে একটা নোট এডিট ✅
 - [ ] Domain যোগ + DNS CNAME ✅
-- [ ] `https://nbhunter.2bd.net` খুলছে ✅
+- [ ] `https://nbhunter.dpdns.org` খুলছে ✅

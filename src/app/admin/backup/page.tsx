@@ -94,7 +94,7 @@ cp data/nbhunter.db ~/backups/nbhunter-$(date +%F).db
 
 # or pull the JSON export
 curl -b "nb_session=<your cookie>" \\
-  https://nbhunter.2bd.net/admin/backup/export > backup.json`}</pre>
+  https://nbhunter.dpdns.org/admin/backup/export > backup.json`}</pre>
         </div>
       </div>
     </>
