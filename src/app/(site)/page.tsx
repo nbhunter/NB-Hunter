@@ -112,7 +112,7 @@ export default async function HomePage() {
                 <div className="portrait">
                   {profile.avatar_url ? (
                     // eslint-disable-next-line @next/next/no-img-element
-                    <img src={profile.avatar_url} alt={profile.full_name} />
+                    <img src={profile.avatar_url} alt={profile.full_name} fetchPriority="high" decoding="async" />
                   ) : (
                     <span className="portrait-initials">{brandMark(profile.full_name || profile.brand)}</span>
                   )}

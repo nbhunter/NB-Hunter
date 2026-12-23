@@ -51,7 +51,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
           {project.cover_url && (
             <figure className="figure-cover">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={project.cover_url} alt={`${project.title} cover`} />
+              <img src={project.cover_url} alt={`${project.title} cover`} loading="lazy" decoding="async" />
             </figure>
           )}
 

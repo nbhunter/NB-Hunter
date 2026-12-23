@@ -20,8 +20,21 @@ export const metadata: Metadata = {
     title: "NB Hunter — Academics, Work & Studio",
     description: "Academic record, projects, writing and a company in the making.",
     siteName: "NB Hunter",
+    images: [
+      {
+        url: "/brand/og.png",
+        width: 1200,
+        height: 630,
+        alt: "NB Hunter — I study, I build, I write it down.",
+      },
+    ],
   },
-  twitter: { card: "summary_large_image", title: "NB Hunter", description: "Academics, work and a studio in the making." },
+  twitter: {
+    card: "summary_large_image",
+    title: "NB Hunter",
+    description: "Academics, work and a studio in the making.",
+    images: ["/brand/og.png"],
+  },
   alternates: { canonical: "/", types: { "application/rss+xml": "/feed.xml" } },
   icons: {
     icon: [

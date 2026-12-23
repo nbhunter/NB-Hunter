@@ -62,7 +62,7 @@ export default async function AboutPage() {
                 <div className="portrait" style={{ aspectRatio: "1 / 1" }}>
                   {profile.avatar_url ? (
                     // eslint-disable-next-line @next/next/no-img-element
-                    <img src={profile.avatar_url} alt={profile.full_name} />
+                    <img src={profile.avatar_url} alt={profile.full_name} loading="lazy" decoding="async" />
                   ) : (
                     <span className="portrait-initials" style={{ fontSize: 40 }}>
                       {brandMark(profile.full_name || profile.brand)}
