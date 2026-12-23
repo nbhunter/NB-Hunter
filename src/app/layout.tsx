@@ -1,13 +1,6 @@
 import type { Metadata, Viewport } from "next";
-import "@fontsource-variable/bricolage-grotesque";
-import "@fontsource-variable/archivo/standard.css";
-import "@fontsource/instrument-serif/400.css";
-import "@fontsource/instrument-serif/400-italic.css";
-import "@fontsource-variable/jetbrains-mono";
-import "@fontsource-variable/noto-sans-bengali";
+import "./fonts.css";
 import "./globals.css";
-import "./console.css";
-import "./admin.css";
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://nbhunter.dpdns.org";
 
@@ -58,6 +51,21 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en" data-theme="light" suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+        {/* The two faces the first screen always uses — everything else is lazy. */}
+        <link
+          rel="preload"
+          href="/fonts/bricolage-grotesque.woff2"
+          as="font"
+          type="font/woff2"
+          crossOrigin="anonymous"
+        />
+        <link
+          rel="preload"
+          href="/fonts/archivo.woff2"
+          as="font"
+          type="font/woff2"
+          crossOrigin="anonymous"
+        />
       </head>
       <body>{children}</body>
     </html>

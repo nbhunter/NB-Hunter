@@ -1,6 +1,8 @@
 import CopyGuard from "@/components/copy-guard";
+import "../console.css";
 
-export const dynamic = "force-dynamic";
+// The console is client-side tools on a static shell — prerender it.
+export const revalidate = 3600;
 
 /**
  * The tools live in their own world: no masthead, no ticker, no footer.

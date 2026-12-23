@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { loginAction } from "@/lib/actions";
 import { adminExists, currentUser } from "@/lib/auth";
+import "../admin.css";
 
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = { title: "Sign in", robots: { index: false } };

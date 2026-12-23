@@ -99,24 +99,27 @@ sessions     লগইন সেশন (token + expiry)
 | --- | --- |
 | নাম, ট্যাগলাইন, বায়ো, সোশ্যাল | `/admin/profile` |
 | রঙ, ফন্ট, স্পেসিং | `src/app/globals.css` — উপরের `:root` ভ্যারিয়েবলগুলো (`--paper`, `--ink`, `--accent`); সিস্টেমের ডকুমেন্টেশন `DESIGN.md` |
-| ফন্ট বদলানো | `src/app/layout.tsx`-এ `@fontsource` import + CSS-এর `--font-*` ভ্যারিয়েবল |
+| ফন্ট বদলানো | `src/app/layout.tsx`-এ `fonts.css` import + CSS-এর `--font-*` ভ্যারিয়েবল (ফাইল: `public/fonts/`) |
 | ডিফল্ট থিম (লাইট/ডার্ক) | `src/app/layout.tsx`-এর `themeScript` |
 | নতুন কনটেন্ট টাইপ | `src/lib/collections.ts`-এ একটি অবজেক্ট যোগ করুন (টেবিল + ফিল্ড লিস্ট) → অ্যাডমিনে অটোমেটিক পেজ তৈরি হবে |
 | হোমপেজের সেকশন | `src/app/(site)/page.tsx` |
 | নেভিগেশন | `src/components/site-header.tsx` |
 | ডেমো ডেটা | `src/lib/seed.ts` (শুধু ফাঁকা ডেটাবেসে চলে) |
 | সাইটের URL | `.env`-এ `NEXT_PUBLIC_SITE_URL` |
-| ছবি (avatar, cover) | `/admin/media` — আপলোড করে URL কপি করুন |
+| ছবি, PDF, ভিডিও, ডকুমেন্ট | `/admin/media` — আপলোড করে URL কপি করুন |
 
-### ছবি ও মিডিয়া
+### মিডিয়া লাইব্রেরি (ছবি, PDF, ভিডিও, ডকুমেন্ট…)
 
-ফোনের গ্যালারি বা ক্যামেরা থেকে সোজা ছবি আপলোড — `/admin/media` → **Upload a photo**।
+`/admin/media` এখন শুধু ছবির জন্য নয় — যেকোনো ফাইল রাখার শেলফ।
 
-- আপলোডের আগে ব্রাউজারই ছবিটা **max 1600px, JPEG ~86%** করে ছোট করে নেয় (ফোনের ৫ MB ছবি ~৩০০ KB হয়ে যায়), তাই ধীর ইন্টারনেটেও ঠিকঠাক যায়।
-- ছবি **ডেটাবেসের ভেতরেই** (`media` টেবিল, BLOB) থাকে — Vercel-এ আলাদা স্টোরেজ/কার্ড লাগে না, ব্যাকআপেও একসাথে চলে যায়।
-- প্রতিটি ছবির নিচে **Copy URL** — `/media/3` (শর্ট) বা পুরো `https://nbhunter.dpdns.org/media/3`।
-- কোথায় বসাবেন: profile-এর **Avatar URL**, note/project-এর **Cover image** ফিল্ড, অথবা নোটের Markdown-এ `![caption](/media/3)`।
-- সীমা: প্রতি ছবি সর্বোচ্চ ৪ MB (resize-এর পরে), ফরম্যাট JPG/PNG/WebP/GIF/AVIF। `media` রুটটা immutable ক্যাশ দেয়, তাই ছবি বারবার লোড হয় না।
+- **কী কী চলে:** JPG · PNG · WebP · GIF · AVIF · SVG · ICO, PDF, DOC/DOCX · ODT · RTF, XLS/XLSX · ODS, PPT/PPTX · ODP, TXT · MD · CSV · JSON · XML, MP4 · WebM · MOV · OGV, MP3 · WAV · OGG · M4A · AAC · FLAC, ZIP · RAR · 7Z · TAR · GZ।
+- **একসাথে ১০টা ফাইল**, ড্র্যাগ-অ্যান্ড-ড্রপ বা ফাইল পিকার — প্রতিটার আলাদা প্রগ্রেস লাইন।
+- **ছবি** ব্রাউজারেই ছোট হয় (max 1600px), বাকি ফাইল অপরিবর্তিত থাকে।
+- **ভিডিও/অডিও** `/media/<id>` থেকে **Range রিকোয়েস্ট** সাপোর্ট নিয়ে আসে, তাই প্লেয়ারে সিক করা যায় (পুরো ফাইল ডাউনলোডের অপেক্ষা নেই)।
+- **PDF** ব্রাউজারেই খোলে; Office ফাইল আর ZIP `?download=1` লিংকে ডাউনলোড হয়।
+- ফাইলগুলো **ডেটাবেসের ভেতরেই** (`media` টেবিল, BLOB) — Vercel-এ আলাদা স্টোরেজ লাগে না, ব্যাকআপেও একসাথে যায়।
+- সাইজ সীমা: ছবি ১০ MB, বাকি সব ২৫ MB (`MEDIA_MAX_MB` দিয়ে বদলানো যায়)। **Vercel-এ লিমিট ৪.৫ MB** (তাদের রিকোয়েস্ট বডি ক্যাপ) — বড় ভিডিও রাখতে VPS/Docker/Fly ব্যবহার করুন, ওখানে `MEDIA_MAX_MB` কাজ করে।
+- প্রতিটা কার্ডে **Copy URL**, **Full URL**, **Open**, **Save**, **Delete** — টাইপ অনুযায়ী ট্যাব (Images / PDF / Documents / Sheets / Slides / Video / Audio / Archives)।
 
 ### থেকে যাওয়া ফিচার যোগ করার সহজ রেসিপি
 1. `src/lib/db.ts`-এর `SCHEMA`-তে নতুন `CREATE TABLE IF NOT EXISTS` যোগ করুন।

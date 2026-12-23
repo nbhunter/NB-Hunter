@@ -6,10 +6,12 @@
    ========================================================================== */
 
 :root {
-  --font-display: "Bricolage Grotesque Variable", "Archivo Variable", "Helvetica Neue", sans-serif;
-  --font-text: "Archivo Variable", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-display: "Bricolage Grotesque Variable", "Archivo Variable", "Noto Sans Bengali Variable",
+    "Helvetica Neue", sans-serif;
+  --font-text: "Archivo Variable", "Noto Sans Bengali Variable", "Helvetica Neue", Helvetica, Arial,
+    sans-serif;
   --font-serif: "Instrument Serif", "Iowan Old Style", Georgia, serif;
-  --font-mono: "JetBrains Mono Variable", ui-monospace, "SF Mono", Menlo, monospace;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, "SF Mono", Menlo, monospace, "Noto Sans Bengali Variable";
   --font-bangla: "Noto Sans Bengali Variable", "Noto Sans Bengali", sans-serif;
 
   /* light — daylight studio */
@@ -207,7 +209,6 @@ svg {
   z-index: 0;
   pointer-events: none;
   overflow: hidden;
-  filter: blur(40px) saturate(1.1);
   opacity: 0.9;
 }
 
@@ -243,6 +244,16 @@ svg {
   left: 22vw;
   background: radial-gradient(circle at 50% 50%, var(--aura-3), transparent 66%);
   animation: drift-c 38s ease-in-out infinite alternate;
+}
+
+/* Phones: keep the glow, drop the motion. A fixed, fully repainted wash behind a
+   scrolling page is the single most expensive thing here, and on a 390px screen
+   nobody sees the drift anyway. */
+@media (max-width: 760px) {
+  .aurora span {
+    animation: none !important;
+    will-change: auto;
+  }
 }
 
 @keyframes drift-a {

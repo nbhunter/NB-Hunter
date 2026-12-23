@@ -1,10 +1,21 @@
 import { currentUser } from "@/lib/auth";
 import { get } from "@/lib/db";
+import { maxBytesFor, mimeFor, prettyBytes, specFor, tooBigMessage } from "@/lib/media";
 
 export const dynamic = "force-dynamic";
 
-const MAX_BYTES = 4 * 1024 * 1024; // Vercel caps a request body at 4.5 MB
-const ALLOWED = ["image/jpeg", "image/png", "image/webp", "image/gif", "image/avif"];
+const MAX_FILES = 10;
+
+type Stored = {
+  id: number;
+  url: string;
+  name: string;
+  mime: string;
+  kind: string;
+  size: number;
+};
+
+type Rejected = { name: string; reason: string };
 
 export async function POST(request: Request) {
   const user = await currentUser();
@@ -17,32 +28,72 @@ export async function POST(request: Request) {
     return Response.json({ error: "Could not read the upload" }, { status: 400 });
   }
 
-  const file = form.get("file");
-  if (!(file instanceof File) || file.size === 0) {
-    return Response.json({ error: "No image received" }, { status: 400 });
-  }
-  if (!ALLOWED.includes(file.type)) {
-    return Response.json({ error: "Only JPG, PNG, WebP, GIF or AVIF images" }, { status: 415 });
-  }
-  if (file.size > MAX_BYTES) {
-    return Response.json({ error: "That image is over 4 MB even after resizing" }, { status: 413 });
-  }
-
-  const bytes = new Uint8Array(await file.arrayBuffer());
-  const alt = String(form.get("alt") || "").slice(0, 160);
-  const filename = (file.name || "upload").slice(0, 120);
-
-  const row = await get<{ id: number }>(
-    "INSERT INTO media (filename, mime, size, alt, data) VALUES (?, ?, ?, ?, ?) RETURNING id",
-    filename,
-    file.type,
-    bytes.byteLength,
-    alt,
-    bytes
+  // The form posts `files` (many); older single-file callers post `file`.
+  const incoming = [...form.getAll("files"), form.get("file")].filter(
+    (entry): entry is File => entry instanceof File && entry.size > 0
   );
+  if (!incoming.length) {
+    return Response.json({ error: "No file received" }, { status: 400 });
+  }
+  if (incoming.length > MAX_FILES) {
+    return Response.json({ error: `Upload ${MAX_FILES} files at a time, please` }, { status: 413 });
+  }
 
-  const id = Number(row?.id ?? 0);
-  if (!id) return Response.json({ error: "The image could not be saved" }, { status: 500 });
+  const alt = String(form.get("alt") || "").slice(0, 160);
+  const stored: Stored[] = [];
+  const rejected: Rejected[] = [];
 
-  return Response.json({ id, url: `/media/${id}`, size: bytes.byteLength });
+  for (const file of incoming) {
+    const name = (file.name || "upload").split(/[\\/]/).pop()!.slice(0, 120);
+    const spec = specFor(name, file.type);
+    if (!spec) {
+      rejected.push({
+        name,
+        reason: "That format is not on the list yet — images, PDFs, Office/OpenDocument files, text, video, audio or archives.",
+      });
+      continue;
+    }
+    if (file.size > maxBytesFor(spec.kind)) {
+      rejected.push({ name, reason: tooBigMessage(spec.kind, file.size) });
+      continue;
+    }
+
+    const mime = mimeFor(name, file.type);
+    const bytes = new Uint8Array(await file.arrayBuffer());
+
+    const row = await get<{ id: number }>(
+      "INSERT INTO media (filename, mime, size, alt, data) VALUES (?, ?, ?, ?, ?) RETURNING id",
+      name,
+      mime,
+      bytes.byteLength,
+      alt,
+      bytes
+    );
+
+    const id = Number(row?.id ?? 0);
+    if (!id) {
+      rejected.push({ name, reason: "The file could not be saved" });
+      continue;
+    }
+    stored.push({ id, url: `/media/${id}`, name, mime, kind: spec.kind, size: bytes.byteLength });
+  }
+
+  if (!stored.length) {
+    return Response.json(
+      { error: rejected[0]?.reason || "Nothing could be saved", rejected },
+      { status: 415 }
+    );
+  }
+
+  return Response.json({
+    uploaded: stored,
+    rejected,
+    // kept for older callers that only looked at the first file
+    id: stored[0].id,
+    url: stored[0].url,
+    size: stored[0].size,
+    message: `${stored.length} file${stored.length === 1 ? "" : "s"} saved (${prettyBytes(
+      stored.reduce((sum, f) => sum + f.size, 0)
+    )})`,
+  });
 }

@@ -1,4 +1,5 @@
 import { all, get, parseTags, type Param } from "./db";
+import { cachedRead } from "./cache";
 import { readingMinutes } from "./markdown";
 
 export type Profile = {
@@ -107,25 +108,25 @@ export type Message = {
   created_at: string;
 };
 
-export async function getProfile(): Promise<Profile> {
+async function getProfileRaw(): Promise<Profile> {
   return (await get<Profile>("SELECT * FROM profile WHERE id = 1"))!;
 }
 
-export async function listEducation(includeHidden = false): Promise<Education[]> {
+async function listEducationRaw(includeHidden = false): Promise<Education[]> {
   return all<Education>(
     `SELECT * FROM education ${includeHidden ? "" : "WHERE visible = 1"} ORDER BY sort ASC, id ASC`
   );
 }
 
-export async function listCertifications(): Promise<Certification[]> {
+async function listCertificationsRaw(): Promise<Certification[]> {
   return all<Certification>("SELECT * FROM certifications ORDER BY sort ASC, id DESC");
 }
 
-export async function listSkills(): Promise<Skill[]> {
+async function listSkillsRaw(): Promise<Skill[]> {
   return all<Skill>("SELECT * FROM skills ORDER BY sort ASC, id ASC");
 }
 
-export async function listProjects(
+async function listProjectsRaw(
   opts: { featured?: boolean; status?: string; limit?: number } = {}
 ): Promise<Project[]> {
   const where: string[] = [];
@@ -140,11 +141,11 @@ export async function listProjects(
   return all<Project>(sql, ...params);
 }
 
-export async function getProject(slug: string): Promise<Project | undefined> {
+async function getProjectRaw(slug: string): Promise<Project | undefined> {
   return get<Project>("SELECT * FROM projects WHERE slug = ?", slug);
 }
 
-export async function listNotes(
+async function listNotesRaw(
   opts: { category?: string; limit?: number; includeDrafts?: boolean } = {}
 ): Promise<Note[]> {
   const where: string[] = [];
@@ -160,11 +161,11 @@ export async function listNotes(
   return all<Note>(sql, ...params);
 }
 
-export async function getNote(slug: string): Promise<Note | undefined> {
+async function getNoteRaw(slug: string): Promise<Note | undefined> {
   return get<Note>("SELECT * FROM notes WHERE slug = ? AND published = 1", slug);
 }
 
-export async function adjacentNotes(id: number) {
+async function adjacentNotesRaw(id: number) {
   const older = await get<Note>(
     "SELECT * FROM notes WHERE published = 1 AND id < ? ORDER BY id DESC LIMIT 1",
     id
@@ -176,11 +177,11 @@ export async function adjacentNotes(id: number) {
   return { older, newer };
 }
 
-export async function listServices(): Promise<Service[]> {
+async function listServicesRaw(): Promise<Service[]> {
   return all<Service>("SELECT * FROM services ORDER BY sort ASC, id ASC");
 }
 
-export async function listMilestones(kind?: string): Promise<Milestone[]> {
+async function listMilestonesRaw(kind?: string): Promise<Milestone[]> {
   return kind
     ? all<Milestone>("SELECT * FROM milestones WHERE kind = ? ORDER BY sort ASC, year ASC", kind)
     : all<Milestone>("SELECT * FROM milestones ORDER BY sort ASC, year ASC");
@@ -250,7 +251,7 @@ export async function search(q: string): Promise<SearchHit[]> {
   return [...projects, ...notes];
 }
 
-export async function stats() {
+async function statsRaw() {
   const row = await get<{
     notes: number;
     projects: number;
@@ -271,3 +272,24 @@ export async function stats() {
 export function tagsOf(note: Pick<Note, "tags"> | Pick<Project, "tags">): string[] {
   return parseTags(note.tags);
 }
+/* ------------------------------------------------------------------------- *
+ * Cached surface
+ *
+ * The Raw functions above are the queries. Everything the public pages import
+ * is the same query behind Next's data cache (lib/cache.ts): a warm visit reads
+ * from memory instead of paying a round trip per query. `search` and the admin
+ * message list stay uncached on purpose — they are per-request.
+ * ------------------------------------------------------------------------- */
+
+export const getProfile = cachedRead("profile", getProfileRaw);
+export const listEducation = cachedRead("education", listEducationRaw);
+export const listCertifications = cachedRead("certifications", listCertificationsRaw);
+export const listSkills = cachedRead("skills", listSkillsRaw);
+export const listProjects = cachedRead("projects", listProjectsRaw);
+export const getProject = cachedRead("project", getProjectRaw);
+export const listNotes = cachedRead("notes", listNotesRaw);
+export const getNote = cachedRead("note", getNoteRaw);
+export const adjacentNotes = cachedRead("adjacent-notes", adjacentNotesRaw);
+export const listServices = cachedRead("services", listServicesRaw);
+export const listMilestones = cachedRead("milestones", listMilestonesRaw);
+export const stats = cachedRead("stats", statsRaw);

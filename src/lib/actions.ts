@@ -1,7 +1,8 @@
 "use server";
 
 import { redirect } from "next/navigation";
-import { revalidatePath } from "next/cache";
+import { revalidatePath, revalidateTag } from "next/cache";
+import { CONTENT_TAG } from "./cache";
 import { all, get, run } from "./db";
 import { getCollection, slugify, type FieldDef } from "./collections";
 import {
@@ -48,6 +49,9 @@ function noteFailure(key: string) {
 }
 
 function refreshAll() {
+  // Drop the cached reads (lib/cache.ts) and every rendered page in one go, so
+  // an edit in /admin is visible on the very next request.
+  revalidateTag(CONTENT_TAG);
   revalidatePath("/", "layout");
 }
 
@@ -262,6 +266,7 @@ export async function deleteMediaAction(formData: FormData) {
   if (Number.isInteger(id) && id > 0) {
     await run("DELETE FROM media WHERE id = ?", id);
   }
+  refreshAll();
   revalidatePath("/admin/media");
   redirect("/admin/media?deleted=1");
 }
