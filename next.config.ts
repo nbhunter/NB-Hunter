@@ -49,6 +49,15 @@ const nextConfig: NextConfig = {
       { source: "/admin/:path*", headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }] },
       { source: "/api/:path*", headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }] },
       { source: "/media/:path*", headers: [{ key: "Cross-Origin-Resource-Policy", value: "same-origin" }] },
+      // Fonts and icons never change name, so they can be cached for a year.
+      {
+        source: "/fonts/:path*",
+        headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }],
+      },
+      {
+        source: "/:file(icon.*|apple-icon.*|favicon.*)",
+        headers: [{ key: "Cache-Control", value: "public, max-age=604800" }],
+      },
     ];
   },
 };

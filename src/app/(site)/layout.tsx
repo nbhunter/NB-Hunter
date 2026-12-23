@@ -5,7 +5,10 @@ import SiteFooter from "@/components/site-footer";
 import { getProfile } from "@/lib/queries";
 import { brandMark } from "@/lib/format";
 
-export const dynamic = "force-dynamic";
+// The public site is content, not a dashboard: let Next prerender it and
+// refresh on demand (lib/actions.ts busts the cache on every edit). The old
+// `force-dynamic` meant a cold render plus seven database round trips per hit.
+export const revalidate = 3600;
 
 export default async function SiteLayout({ children }: { children: React.ReactNode }) {
   const profile = await getProfile();

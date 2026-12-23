@@ -22,6 +22,11 @@ export async function generateMetadata({
 
 const RULE = "─".repeat(72);
 
+/** Twelve known slugs — prerender all of them at build time. */
+export function generateStaticParams() {
+  return TOOLS.map((tool) => ({ slug: tool.slug }));
+}
+
 export default async function ToolPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const tool = getTool(slug);

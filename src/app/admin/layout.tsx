@@ -6,6 +6,7 @@ import { logoutAction } from "@/lib/actions";
 import { collections } from "@/lib/collections";
 import { count, get } from "@/lib/db";
 import { brandMark, initials } from "@/lib/format";
+import "../admin.css";
 
 export const dynamic = "force-dynamic";
 

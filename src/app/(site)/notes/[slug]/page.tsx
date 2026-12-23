@@ -52,7 +52,7 @@ export default async function NotePage({ params }: { params: Promise<{ slug: str
           {note.cover_url && (
             <figure className="figure-cover">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={note.cover_url} alt={`${note.title} cover`} />
+              <img src={note.cover_url} alt={`${note.title} cover`} loading="lazy" decoding="async" />
             </figure>
           )}
         </div>

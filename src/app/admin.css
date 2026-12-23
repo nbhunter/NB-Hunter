@@ -773,3 +773,305 @@ details.new-panel .panel-body {
     font-size: 16px;
   }
 }
+
+/* ------------------------------------------------------------- media shelf */
+/*
+ * The library is no longer photos-only, so the uploader and the grid have to
+ * speak for PDFs, video, audio and archives too. Drop zone, a per-file queue,
+ * type tabs, and a thumbnail frame that carries a file badge when there is
+ * nothing to show.
+ */
+
+.media-uploader {
+  display: grid;
+  gap: 14px;
+}
+
+.media-uploader.is-dragging .media-drop {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 7%, var(--paper-2));
+}
+
+.media-drop {
+  display: grid;
+  gap: 10px;
+  padding: 18px;
+  border: 1px dashed color-mix(in srgb, var(--ink) 22%, transparent);
+  border-radius: 14px;
+  background: var(--paper-3);
+  transition: border-color 0.18s ease, background 0.18s ease;
+}
+
+.media-drop .btn {
+  cursor: pointer;
+}
+
+.media-drop-icon {
+  color: var(--accent);
+  opacity: 0.8;
+}
+
+.media-drop-hint {
+  font-size: 13px;
+  color: var(--ink-3);
+  margin-left: 8px;
+}
+
+.media-drop .help {
+  margin: 0;
+  max-width: 68ch;
+  line-height: 1.6;
+}
+
+.media-kinds {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.media-kinds span {
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+  padding: 4px 8px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--paper-2);
+}
+
+.media-queue {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 4px;
+}
+
+.media-queue li {
+  display: grid;
+  grid-template-columns: 10px minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--paper-2);
+  font-size: 12.5px;
+}
+
+.media-queue-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.media-queue-size,
+.media-queue-state {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+
+.media-queue li[data-state="done"] .media-queue-state {
+  color: var(--mint);
+}
+
+.media-queue li[data-state="error"] .media-queue-state {
+  color: #d94a35;
+  text-transform: none;
+  letter-spacing: 0;
+  font-family: var(--font-text);
+  font-size: 12px;
+}
+
+.media-queue-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--ink-3);
+}
+
+.media-queue-dot.uploading {
+  background: var(--accent);
+  animation: media-pulse 0.9s ease-in-out infinite;
+}
+
+.media-queue-dot.done {
+  background: var(--mint);
+}
+
+.media-queue-dot.error {
+  background: #d94a35;
+}
+
+@keyframes media-pulse {
+  50% {
+    opacity: 0.25;
+  }
+}
+
+.media-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 16px;
+}
+
+.media-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--paper-2);
+  color: var(--ink-2);
+  font-size: 12.5px;
+  text-decoration: none;
+}
+
+.media-tab span {
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  letter-spacing: 0.08em;
+  color: var(--ink-3);
+}
+
+.media-tab[data-active="true"] {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--bg);
+}
+
+.media-tab[data-active="true"] span {
+  color: inherit;
+  opacity: 0.7;
+}
+
+.media-card {
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+.media-thumb {
+  display: block;
+  border-bottom: 1px solid var(--rule);
+  background: var(--paper-3);
+}
+
+.media-thumb img,
+.media-video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  background: var(--paper-3);
+}
+
+.media-video {
+  object-fit: contain;
+  background: #0b0912;
+}
+
+.media-audio {
+  display: grid;
+  gap: 10px;
+  padding: 16px 14px;
+  min-height: 120px;
+  align-content: center;
+}
+
+.media-audio audio {
+  width: 100%;
+}
+
+.media-file {
+  display: grid;
+  place-content: center;
+  gap: 4px;
+  aspect-ratio: 4 / 3;
+  padding: 18px;
+  text-align: center;
+  background:
+    radial-gradient(circle at 30% 20%, color-mix(in srgb, var(--violet) 16%, transparent), transparent 70%),
+    var(--paper-3);
+}
+
+.media-file-label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ink);
+  justify-self: start;
+}
+
+.media-file-hint {
+  font-size: 12.5px;
+  color: var(--ink-3);
+}
+
+.media-file[data-kind="pdf"] .media-file-label {
+  color: #d9452b;
+}
+
+.media-file[data-kind="video"] .media-file-label {
+  color: var(--violet);
+}
+
+@media (max-width: 640px) {
+  .media-grid {
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 10px;
+  }
+
+  .media-queue li {
+    grid-template-columns: 10px minmax(0, 1fr) auto;
+  }
+
+  .media-queue-size {
+    display: none;
+  }
+
+  .media-tabs {
+    overflow-x: auto;
+    flex-wrap: nowrap;
+    padding-bottom: 4px;
+    scrollbar-width: none;
+  }
+
+  .media-tabs::-webkit-scrollbar {
+    display: none;
+  }
+
+  .media-tab {
+    flex: 0 0 auto;
+  }
+}
+
+
+@media (max-width: 640px) {
+  .media-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+  }
+
+  .media-actions .btn {
+    width: 100%;
+    justify-content: center;
+    padding: 7px 6px;
+    font-size: 10.5px;
+    letter-spacing: 0;
+    white-space: nowrap;
+  }
+
+  .media-actions .media-delete {
+    margin-left: 0;
+    display: block;
+  }
+}
