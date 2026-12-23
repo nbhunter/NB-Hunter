@@ -1,459 +1,399 @@
 import Link from "next/link";
 import Reveal from "@/components/reveal";
-import { getProfile, listCertifications, listEducation, listNotes, listProjects, listServices, stats } from "@/lib/queries";
-import { brandMark, categoryLabel, formatDate, statusLabel, yearRange } from "@/lib/format";
+import {
+  getProfile,
+  listCertifications,
+  listEducation,
+  listMilestones,
+  listNotes,
+  listProjects,
+  listServices,
+  stats,
+} from "@/lib/queries";
+import { TOOLS } from "@/lib/tools";
+import { formatDate, statusLabel, yearRange } from "@/lib/format";
 
 export default async function HomePage() {
   const profile = await getProfile();
   const education = await listEducation();
   const certificates = await listCertifications();
   const projects = await listProjects();
-  const featured = projects.filter((p) => p.featured && p.status !== "archived");
-  const rest = projects.filter((p) => !p.featured && p.status !== "archived");
-  const rows = [...featured, ...rest].slice(0, 4);
   const notes = await listNotes({ limit: 3 });
   const services = await listServices();
+  const milestones = await listMilestones();
   const s = await stats();
-  const year = new Date().getFullYear();
 
-  const rooms = [
-    {
-      href: "/academics",
-      n: "01",
-      title: "Academics",
-      desc: "Degrees, marks, certificates and the skills list I actually revise.",
-      note: `${education.length} institutions`,
-      glyph: "◆",
-      tone: "",
-    },
-    {
-      href: "/projects",
-      n: "02",
-      title: "Projects",
-      desc: "Shipped, shipping and sketched. Each one has a page with the why.",
-      note: `${projects.length} entries`,
-      glyph: "◈",
-      tone: "tile-coral",
-    },
-    {
-      href: "/notes",
-      n: "03",
-      title: "Writing",
-      desc: "Notes I wrote to understand a chapter, a bug or a decision.",
-      note: `${s.notes} published`,
-      glyph: "¶",
-      tone: "tile-mint",
-    },
-    {
-      href: "/tools",
-      n: "04",
-      title: "Tools",
-      desc: "Twelve calculators and converters. All of it runs in your browser.",
-      note: "12 tools",
-      glyph: ">_",
-      tone: "",
-    },
-    {
-      href: "/company",
-      n: "05",
-      title: profile.company_name || "Studio",
-      desc: "The small studio I am building out of all of this, in public.",
-      note: profile.company_status,
-      glyph: "◇",
-      tone: "tile-coral",
-    },
+  const live = projects.filter((p) => p.status !== "archived");
+  const featured = [...live.filter((p) => p.featured), ...live.filter((p) => !p.featured)].slice(0, 3);
+  const email = profile.email || "hello@nbhunter.2bd.org";
+  const company = profile.company_name || "NB Hunter Studio";
+
+  const process = [
+    { n: "01", t: "A conversation", d: "You describe the problem in plain words — no spec documents needed. Two paragraphs is enough." },
+    { n: "02", t: "A written plan", d: "Within two working days you get the scope, the timeline and a fixed price. If it is a no, it is an honest no." },
+    { n: "03", t: "Build in the open", d: "A staging link from week one. Weekly notes on what changed, what broke and what is next." },
+    { n: "04", t: "Handover", d: "The repo, the deployment, the copy and a short manual so nobody is locked in. You own all of it." },
+  ];
+
+  const contents = [
+    { href: "/services", n: "01", name: "Services & pricing", count: `${services.length} offers` },
+    { href: "/projects", n: "02", name: "Selected work", count: `${live.length} builds` },
+    { href: "/tools", n: "03", name: "The lab", count: `${TOOLS.length} free tools` },
+    { href: "/notes", n: "04", name: "Guides & notes", count: `${s.notes} entries` },
+    { href: "/academics", n: "05", name: "Education record", count: `${s.education} institutions` },
+    { href: "/company", n: "06", name: "About the studio", count: profile.company_status },
   ];
 
   return (
     <>
-      {/* ------------------------------------------------------------- hero */}
-      <section className="hero">
+      <header className="hero">
         <div className="container">
           <div className="hero-inner">
             <div>
               <span className="kicker">
-                <b>◆</b> {profile.brand} · {year}
+                <b>{company}</b> Cox&rsquo;s Bazar, Bangladesh
               </span>
-
               <h1 className="hero-title">
-                <span className="line">I study,</span>
-                <span className="line">I build,</span>
-                <span className="line">
-                  I <em>write</em> it down.
-                </span>
+                Software for the people
+                <br />
+                the big products <em>forget</em>.
               </h1>
-
-              <p className="hero-lead">{profile.tagline}</p>
-
+              <p className="hero-lead">
+                {company} builds small, useful software for students and local businesses in
+                Bangladesh — results trackers, invoicing, stock, study tools. Bangla-first, offline
+                where it matters, priced so the answer can be yes.
+              </p>
               <div className="hero-actions">
-                <Link href="/projects" className="btn btn-primary">
+                <Link href="/contact?kind=company" className="btn btn-primary">
+                  Start a project
+                </Link>
+                <Link href="/services" className="btn btn-ghost">
+                  Services &amp; pricing
+                </Link>
+                <Link href="/projects" className="btn btn-ghost">
                   See the work
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
-                    <path d="M5 12h13M12 5l7 7-7 7" />
-                  </svg>
-                </Link>
-                <Link href="/notes" className="btn btn-ghost">
-                  Read the notes
-                </Link>
-                <Link href="/tools" className="btn btn-ghost">
-                  Open the tools
                 </Link>
               </div>
-
               <div className="hero-meta">
-                <span>{profile.location || "Bangladesh"}</span>
-                <span>{profile.company_status}</span>
-                <span>Open for small projects</span>
+                <span>
+                  <i className="live" /> Taking on two builds
+                </span>
+                <span>
+                  <i /> {TOOLS.length} free tools
+                </span>
+                <span>
+                  <i /> {live.length} builds shipped
+                </span>
+                <span>
+                  <i /> Replies in 2 days
+                </span>
               </div>
             </div>
 
-            <div className="hero-visual">
-              <div className="float-card">
-                <div className="portrait">
-                  {profile.avatar_url ? (
-                    // eslint-disable-next-line @next/next/no-img-element
-                    <img src={profile.avatar_url} alt={profile.full_name} fetchPriority="high" decoding="async" />
-                  ) : (
-                    <span className="portrait-initials">{brandMark(profile.full_name || profile.brand)}</span>
-                  )}
+            <aside className="hero-visual">
+              <div className="now-card">
+                <div className="now-card-head">
+                  <span>Studio status</span>
+                  <b>{profile.company_status}</b>
                 </div>
-                <div className="figure-caption">
-                  <span>{profile.full_name || profile.brand}</span>
-                  <span>{year}</span>
-                </div>
-              </div>
-
-              <div className="float-card">
-                <span className="meta">Right now</span>
-                <p style={{ marginTop: 8, fontSize: 13.5, lineHeight: 1.6, color: "var(--ink-2)" }}>
-                  {profile.now || "Studying, building and writing it all down in one place."}
+                <p>
+                  {profile.company_tagline ||
+                    "A small studio building useful software for students and local businesses."}
                 </p>
-                <div className="row wrap" style={{ gap: 22, marginTop: 14 }}>
-                  <div className="stat-chip">
-                    <b>{s.projects}</b>
-                    <span>projects</span>
-                  </div>
-                  <div className="stat-chip">
-                    <b>{s.notes}</b>
-                    <span>notes</span>
-                  </div>
-                  <div className="stat-chip">
-                    <b>{`${Math.max(1, year - 2022)}+`}</b>
-                    <span>years</span>
-                  </div>
+                <div className="now-list">
+                  <Link href="/services">
+                    Packages <span>{services.length} offers</span>
+                  </Link>
+                  <Link href="/projects">
+                    Selected work <span>{live.length} builds</span>
+                  </Link>
+                  <Link href="/tools">
+                    Free tools <span>{TOOLS.length} live</span>
+                  </Link>
+                  <a href={`mailto:${email}`}>
+                    {email} <span>write</span>
+                  </a>
                 </div>
               </div>
-            </div>
+            </aside>
           </div>
         </div>
-      </section>
+      </header>
 
-      {/* ------------------------------------------------------------ rooms */}
-      <section className="section">
+      <section className="section" aria-label="Contents">
         <div className="container">
-          <div className="section-head">
-            <div>
-              <span className="kicker">
-                <b>◆</b> Everything in one place
-              </span>
-              <h2 className="h2">
-                Five rooms, <em className="serif">one door</em>.
-              </h2>
-            </div>
-            <div className="section-head-meta">
-              <span className="meta">{s.projects + s.notes} entries and counting</span>
-            </div>
-          </div>
-
-          <div className="bento">
-            {rooms.map((room) => (
-              <Link key={room.href} href={room.href} className={`tile ${room.tone}`}>
-                <span className="tile-glyph" aria-hidden="true">
-                  {room.glyph}
-                </span>
-                <span className="tile-num">{room.n}</span>
-                <span className="tile-title">{room.title}</span>
-                <span className="tile-desc">{room.desc}</span>
-                <span className="tile-foot">
-                  <span>{room.note}</span>
-                  <span className="tile-arrow">
-                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
-                      <path d="M5 12h13M12 5l7 7-7 7" />
-                    </svg>
-                  </span>
-                </span>
+          <div className="toc">
+            {contents.map((c) => (
+              <Link key={c.href} href={c.href}>
+                <span className="toc-num">{c.n}</span>
+                <span className="toc-name">{c.name}</span>
+                <span className="toc-dots" aria-hidden="true" />
+                <span className="toc-count">{c.count}</span>
               </Link>
             ))}
           </div>
         </div>
       </section>
 
-      {/* ------------------------------------------------------ selected work */}
-      <section className="section">
+      <Reveal as="section" className="section" id="services">
         <div className="container">
           <div className="section-head">
             <div>
               <span className="kicker">
-                <b>◆</b> Selected work
+                <b>01</b> What we do
               </span>
-              <h2 className="h2">
-                Things that exist, <em className="serif">not just ideas</em>.
-              </h2>
+              <h2 className="h2">Four things, done properly.</h2>
             </div>
-            <div className="section-head-meta">
-              <Link href="/projects" className="link-arrow">
-                Full index →
-              </Link>
-            </div>
+            <Link href="/services" className="link-arrow">
+              Services &amp; pricing <span className="arrow">→</span>
+            </Link>
           </div>
 
-          <Reveal>
-            <div className="index-list">
-              {rows.map((p, i) => (
-                <Link key={p.id} href={`/projects/${p.slug}`} className="index-row">
-                  <span className="idx">{String(i + 1).padStart(2, "0")}</span>
-                  <span>
-                    <span className="title">{p.title}</span>
-                    <span className="desc">{p.summary}</span>
-                  </span>
-                  <span className="side">
-                    {statusLabel(p.status)} · {p.year || "—"}
-                  </span>
-                  <span className="arrow">→</span>
-                </Link>
-              ))}
-              {!rows.length && <div className="empty">Nothing published yet.</div>}
-            </div>
-          </Reveal>
+          <div className="bento">
+            {services.slice(0, 4).map((service, i) => (
+              <Link key={service.id} href="/services" className={`tile ${i === 0 ? "tile-wide" : ""}`}>
+                <span className="tile-num">{String(i + 1).padStart(2, "0")}</span>
+                <span className="tile-glyph">{service.icon || "◆"}</span>
+                <span className="tile-title">{service.title}</span>
+                <span className="tile-desc">{service.description}</span>
+                <span className="tile-foot">
+                  <span>From a week</span>
+                  <span className="tile-arrow">→</span>
+                </span>
+              </Link>
+            ))}
+          </div>
         </div>
-      </section>
+      </Reveal>
 
-      {/* ---------------------------------------------------------- academics */}
-      <section className="section">
+      <Reveal as="section" className="section" id="process">
         <div className="container">
           <div className="section-head">
             <div>
               <span className="kicker">
-                <b>◆</b> Academic record
+                <b>02</b> How it runs
               </span>
-              <h2 className="h2">
-                The paper trail behind <em className="serif">the story</em>.
-              </h2>
+              <h2 className="h2">Small, written down, in the open.</h2>
             </div>
-            <div className="section-head-meta">
-              <Link href="/academics" className="link-arrow">
-                Full record →
-              </Link>
-            </div>
+            <span className="section-head-meta">Scope → build → handover</span>
           </div>
 
-          <Reveal>
-            <div className="split">
+          <div className="timeline">
+            {process.map((p) => (
+              <div key={p.n} className="tl-row">
+                <span className="tl-year">{p.n}</span>
+                <span className="tl-kind">{p.t}</span>
+                <span className="tl-body">{p.d}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+      </Reveal>
+
+      <Reveal as="section" className="section" id="work">
+        <div className="container">
+          <div className="section-head">
+            <div>
+              <span className="kicker">
+                <b>03</b> Selected work
+              </span>
+              <h2 className="h2">Built, shipping, on paper.</h2>
+            </div>
+            <Link href="/projects" className="link-arrow">
+              All {live.length} builds <span className="arrow">→</span>
+            </Link>
+          </div>
+
+          <div className="cases">
+            {featured.map((p, i) => (
+              <Link key={p.id} href={`/projects/${p.slug}`} className="case">
+                <span className="case-num">{String(i + 1).padStart(2, "0")}</span>
+                <div className="case-cover">
+                  {p.cover_url ? (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img src={p.cover_url} alt={`${p.title} cover`} loading={i === 0 ? "eager" : "lazy"} decoding="async" />
+                  ) : (
+                    <div className="case-cover-int">{p.title.split(" ")[0]}</div>
+                  )}
+                </div>
+                <div className="case-body">
+                  <span className="case-title">{p.title}</span>
+                  <span className="case-problem">{p.summary}</span>
+                  <span className="case-foot">
+                    <span className="badge">
+                      <span className="badge-dot" />
+                      {statusLabel(p.status)}
+                    </span>
+                    <span className="case-stack">{p.stack || "Web"}</span>
+                  </span>
+                </div>
+                <div className="case-side">
+                  <span className="case-year">{p.year || "—"}</span>
+                  <span>Case study</span>
+                  <span className="arrow">↗</span>
+                </div>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </Reveal>
+
+      <Reveal as="section" className="section" id="founder">
+        <div className="container">
+          <div className="section-head">
+            <div>
+              <span className="kicker">
+                <b>04</b> The person behind it
+              </span>
+              <h2 className="h2">
+                One founder, still a <em className="serif">student</em>.
+              </h2>
+            </div>
+            <Link href="/about" className="link-arrow">
+              About {profile.full_name?.split(" ")[0] || "NB Hunter"} <span className="arrow">→</span>
+            </Link>
+          </div>
+
+          <div className="split">
+            <div className="stack-lg">
+              <p className="lead">
+                {profile.bio
+                  ? profile.bio.split("\n")[0]
+                  : `${profile.full_name} studies computer science in Cox's Bazar and builds the studio around what the coursework keeps proving: the cheapest software to maintain is the software that solves one real problem well.`}
+              </p>
+
               <div className="table-wrap">
                 <table className="table">
                   <thead>
                     <tr>
-                      <th style={{ width: "26%" }}>Institution</th>
-                      <th style={{ width: "38%" }}>Programme</th>
-                      <th style={{ width: "18%" }}>Years</th>
-                      <th style={{ width: "18%" }}>Result</th>
+                      <th>Institution</th>
+                      <th>Programme</th>
+                      <th>Years</th>
+                      <th>Result</th>
                     </tr>
                   </thead>
                   <tbody>
-                    {education.map((e) => (
+                    {education.slice(0, 3).map((e) => (
                       <tr key={e.id}>
                         <td data-label="Institution">
-                          <div className="cell-title">{e.institution}</div>
+                          <span className="cell-title">{e.institution}</span>
                         </td>
-                        <td data-label="Programme">{[e.degree, e.field].filter(Boolean).join(" · ")}</td>
-                        <td data-label="Years" className="num">
-                          {yearRange(e.start_year, e.end_year)}
+                        <td data-label="Programme">
+                          {e.degree}
+                          {e.field ? `, ${e.field}` : ""}
                         </td>
-                        <td data-label="Result" className="num">
-                          {e.grade || "—"}
-                        </td>
+                        <td data-label="Years">{yearRange(e.start_year, e.end_year)}</td>
+                        <td data-label="Result">{e.grade || "—"}</td>
                       </tr>
                     ))}
                   </tbody>
                 </table>
               </div>
+            </div>
 
-              {s.certificates > 0 && (
-                <aside>
-                  <div className="aside-block">
-                    <h4>Certificates on file</h4>
-                    {certificates.slice(0, 3).map((c) => (
-                      <div key={c.id} className="kv">
-                        <span>{c.issuer || "Certificate"}</span>
-                        <span>
-                          {c.title} · {c.year}
-                        </span>
-                      </div>
-                    ))}
-                    <div className="row-between">
-                      <span className="meta">{certificates.length} total</span>
-                      <Link href="/academics#certificates" className="link-arrow">
-                        See all →
-                      </Link>
+            <aside className="stack">
+              <div className="aside-block">
+                <h4>Certificates</h4>
+                {certificates.length ? (
+                  certificates.slice(0, 4).map((c) => (
+                    <div key={c.id} className="kv">
+                      <span>{c.issuer || "Course"}</span>
+                      <span>{c.year || c.title}</span>
                     </div>
-                  </div>
-                </aside>
-              )}
-            </div>
-          </Reveal>
-        </div>
-      </section>
-
-      {/* ------------------------------------------------------------ writing */}
-      <section className="section">
-        <div className="container">
-          <div className="section-head">
-            <div>
-              <span className="kicker">
-                <b>◆</b> Writing
-              </span>
-              <h2 className="h2">
-                Notes from <em className="serif">the workbench</em>.
-              </h2>
-            </div>
-            <div className="section-head-meta">
-              <Link href="/notes" className="link-arrow">
-                All writing →
-              </Link>
-            </div>
-          </div>
-
-          <Reveal>
-            <div className="index-list">
-              {notes.map((n, i) => (
-                <Link key={n.id} href={`/notes/${n.slug}`} className="index-row">
-                  <span className="idx">{String(i + 1).padStart(2, "0")}</span>
-                  <span>
-                    <span className="title">{n.title}</span>
-                    <span className="desc">{n.excerpt}</span>
-                  </span>
-                  <span className="side">
-                    {categoryLabel(n.category)} · {formatDate(n.published_at)}
-                  </span>
-                  <span className="arrow">→</span>
-                </Link>
-              ))}
-              {!notes.length && <div className="empty">Nothing published yet.</div>}
-            </div>
-          </Reveal>
-        </div>
-      </section>
-
-      {/* ------------------------------------------------------------- studio */}
-      <section className="section">
-        <div className="container">
-          <div className="section-head">
-            <div>
-              <span className="kicker">
-                <b>◆</b> {profile.company_name || "The studio"}
-              </span>
-              <h2 className="h2">
-                A company built <em className="serif">slowly</em>, in public.
-              </h2>
-            </div>
-            <div className="section-head-meta">
-              <span className="badge badge-accent">
-                <span className="badge-dot" />
-                {profile.company_status}
-              </span>
-            </div>
-          </div>
-
-          <Reveal>
-            <div className="split">
-              <div>
-                <p className="lead">{profile.company_tagline}</p>
-                <div className="mt-3">
-                  {services.slice(0, 4).map((sv, i) => (
-                    <div
-                      key={sv.id}
-                      className="row"
-                      style={{ gap: 16, paddingBlock: 14, borderBottom: "1px solid var(--line)", alignItems: "flex-start" }}
-                    >
-                      <span className="meta" style={{ paddingTop: 4 }}>
-                        {String(i + 1).padStart(2, "0")}
-                      </span>
-                      <span>
-                        <span style={{ display: "block", fontSize: 15.5, fontWeight: 600, color: "var(--ink)", letterSpacing: "-0.02em" }}>
-                          {sv.title}
-                        </span>
-                        <span className="faint" style={{ display: "block", fontSize: 13, marginTop: 3, maxWidth: "58ch" }}>
-                          {sv.description}
-                        </span>
-                      </span>
-                    </div>
-                  ))}
-                </div>
-                <div className="row wrap mt-3" style={{ gap: 10 }}>
-                  <Link href="/company" className="btn btn-primary">
-                    Read the plan
-                  </Link>
-                  <Link href="/contact?kind=company" className="btn btn-ghost">
-                    Start a conversation
-                  </Link>
-                </div>
-              </div>
-
-              <aside>
-                <div className="plate plate-marks">
-                  <h4>Working principles</h4>
-                  <ol style={{ margin: 0, paddingLeft: 18, fontSize: 13.5, color: "var(--ink-2)", lineHeight: 1.8 }}>
-                    <li>One customer at a time.</li>
-                    <li>Ship in weeks, not quarters.</li>
-                    <li>Price outcomes, not hours.</li>
-                    <li>Say no to what I cannot maintain.</li>
-                  </ol>
-                  <div className="figure-caption" style={{ marginTop: 18, paddingTop: 12, borderTop: "1px solid var(--line)" }}>
-                    <span>Studio charter</span>
-                    <span>Rev. 01</span>
-                  </div>
-                </div>
-              </aside>
-            </div>
-          </Reveal>
-        </div>
-      </section>
-
-      {/* ---------------------------------------------------------------- cta */}
-      <section className="cta-block">
-        <div className="container">
-          <div className="cta-inner">
-            <div className="cta-grid">
-              <div>
-                <span className="kicker">
-                  <b>◆</b> Say hello
-                </span>
-                <h2 className="display" style={{ marginTop: 16 }}>
-                  Tell me the <em className="serif">problem</em>.
-                </h2>
-                <p className="lead mt-2">
-                  Two paragraphs is enough. You get an honest read, a rough timeline and a price range, even
-                  when the answer is no.
-                </p>
-              </div>
-              <div className="stack" style={{ gap: 10 }}>
-                <Link href="/contact" className="btn btn-primary btn-block">
-                  Write to me
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
-                    <path d="M5 12h13M12 5l7 7-7 7" />
-                  </svg>
-                </Link>
-                {profile.email && (
-                  <a href={`mailto:${profile.email}`} className="btn btn-ghost btn-block">
-                    {profile.email}
-                  </a>
+                  ))
+                ) : (
+                  <p className="faint" style={{ fontSize: 13 }}>
+                    Coursework first; certificates when they earn the line.
+                  </p>
                 )}
-                <span className="form-note center">Replies within two working days.</span>
               </div>
+              <div className="aside-block">
+                <h4>Next on the record</h4>
+                {milestones.slice(0, 3).map((m) => (
+                  <div key={m.id} className="kv">
+                    <span>{m.year}</span>
+                    <span>{m.title}</span>
+                  </div>
+                ))}
+              </div>
+              <Link href="/cv" className="btn btn-ghost btn-block">
+                Read the full CV
+              </Link>
+            </aside>
+          </div>
+        </div>
+      </Reveal>
+
+      <Reveal as="section" className="section" id="lab">
+        <div className="container">
+          <div className="section-head">
+            <div>
+              <span className="kicker">
+                <b>05</b> Free, useful things
+              </span>
+              <h2 className="h2">
+                The <em className="serif">lab</em>, open to everyone.
+              </h2>
+            </div>
+            <Link href="/tools" className="link-arrow">
+              All {TOOLS.length} tools <span className="arrow">→</span>
+            </Link>
+          </div>
+
+          <div className="lab">
+            {TOOLS.slice(0, 6).map((t) => (
+              <Link key={t.slug} href={`/tools/${t.slug}`}>
+                <span className="lab-name">
+                  {t.short} <span>Open →</span>
+                </span>
+                <span className="lab-desc">{t.cost || t.title}</span>
+              </Link>
+            ))}
+          </div>
+
+          <div className="grid grid-2 mt-4" style={{ gap: 18 }}>
+            {notes.map((n) => (
+              <Link key={n.id} href={`/notes/${n.slug}`} className="quick-link">
+                <span>
+                  <span className="mono faint" style={{ display: "block", marginBottom: 4 }}>
+                    {formatDate(n.published_at || n.created_at)} · note
+                  </span>
+                  {n.title}
+                </span>
+                <span className="arrow">→</span>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </Reveal>
+
+      <div className="cta-block">
+        <div className="container">
+          <div className="cta-grid">
+            <div className="cta-inner">
+              <span className="kicker">
+                <b>06</b> Start here
+              </span>
+              <h2 className="display">
+                Tell us the problem. <em>Two paragraphs</em> is enough.
+              </h2>
+              <p>
+                You get an honest read, a rough timeline and a fixed price — even when the answer
+                is no. {profile.location ? `Cox's Bazar, Bangladesh.` : ""}
+              </p>
+            </div>
+            <div className="cta-actions">
+              <Link href="/contact?kind=company" className="btn btn-primary btn-block">
+                Write to the studio
+              </Link>
+              <a href={`mailto:${email}`} className="btn btn-ghost btn-block">
+                {email}
+              </a>
+              <span className="meta center">Replies within two working days.</span>
             </div>
           </div>
         </div>
-      </section>
+      </div>
     </>
   );
 }
