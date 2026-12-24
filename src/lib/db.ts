@@ -78,24 +78,6 @@ CREATE TABLE IF NOT EXISTS skills (
   sort INTEGER NOT NULL DEFAULT 0
 );
 
-CREATE TABLE IF NOT EXISTS projects (
-  id INTEGER PRIMARY KEY AUTOINCREMENT,
-  title TEXT NOT NULL DEFAULT '',
-  slug TEXT NOT NULL UNIQUE,
-  summary TEXT NOT NULL DEFAULT '',
-  body TEXT NOT NULL DEFAULT '',
-  tags TEXT NOT NULL DEFAULT '[]',
-  stack TEXT NOT NULL DEFAULT '',
-  cover_url TEXT NOT NULL DEFAULT '',
-  repo_url TEXT NOT NULL DEFAULT '',
-  live_url TEXT NOT NULL DEFAULT '',
-  status TEXT NOT NULL DEFAULT 'building',
-  year TEXT NOT NULL DEFAULT '',
-  featured INTEGER NOT NULL DEFAULT 0,
-  sort INTEGER NOT NULL DEFAULT 0,
-  created_at TEXT NOT NULL DEFAULT (datetime('now'))
-);
-
 CREATE TABLE IF NOT EXISTS notes (
   id INTEGER PRIMARY KEY AUTOINCREMENT,
   title TEXT NOT NULL DEFAULT '',
@@ -109,23 +91,6 @@ CREATE TABLE IF NOT EXISTS notes (
   published_at TEXT NOT NULL DEFAULT (datetime('now')),
   created_at TEXT NOT NULL DEFAULT (datetime('now')),
   updated_at TEXT NOT NULL DEFAULT (datetime('now'))
-);
-
-CREATE TABLE IF NOT EXISTS services (
-  id INTEGER PRIMARY KEY AUTOINCREMENT,
-  title TEXT NOT NULL DEFAULT '',
-  description TEXT NOT NULL DEFAULT '',
-  icon TEXT NOT NULL DEFAULT '◆',
-  sort INTEGER NOT NULL DEFAULT 0
-);
-
-CREATE TABLE IF NOT EXISTS milestones (
-  id INTEGER PRIMARY KEY AUTOINCREMENT,
-  year TEXT NOT NULL DEFAULT '',
-  title TEXT NOT NULL DEFAULT '',
-  description TEXT NOT NULL DEFAULT '',
-  kind TEXT NOT NULL DEFAULT 'personal',
-  sort INTEGER NOT NULL DEFAULT 0
 );
 
 CREATE TABLE IF NOT EXISTS media (
@@ -155,6 +120,58 @@ CREATE TABLE IF NOT EXISTS meta (
   value TEXT NOT NULL DEFAULT ''
 );
 
+/* ---------------------------------------------------------------- community */
+CREATE TABLE IF NOT EXISTS members (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  username TEXT NOT NULL UNIQUE,
+  name TEXT NOT NULL,
+  password_hash TEXT NOT NULL,
+  bio TEXT NOT NULL DEFAULT '',
+  avatar_url TEXT NOT NULL DEFAULT '',
+  role TEXT NOT NULL DEFAULT 'member',
+  status TEXT NOT NULL DEFAULT 'active',
+  created_at TEXT NOT NULL DEFAULT (datetime('now')),
+  last_seen TEXT NOT NULL DEFAULT (datetime('now'))
+);
+
+CREATE TABLE IF NOT EXISTS member_sessions (
+  token TEXT PRIMARY KEY,
+  member_id INTEGER NOT NULL REFERENCES members(id) ON DELETE CASCADE,
+  expires_at INTEGER NOT NULL,
+  created_at TEXT NOT NULL DEFAULT (datetime('now'))
+);
+
+CREATE TABLE IF NOT EXISTS chat_rooms (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  slug TEXT NOT NULL UNIQUE,
+  title TEXT NOT NULL,
+  topic TEXT NOT NULL DEFAULT '',
+  kind TEXT NOT NULL DEFAULT 'public',
+  created_by INTEGER,
+  created_at TEXT NOT NULL DEFAULT (datetime('now'))
+);
+
+CREATE TABLE IF NOT EXISTS chat_members (
+  room_id INTEGER NOT NULL REFERENCES chat_rooms(id) ON DELETE CASCADE,
+  member_id INTEGER NOT NULL REFERENCES members(id) ON DELETE CASCADE,
+  joined_at TEXT NOT NULL DEFAULT (datetime('now')),
+  last_read INTEGER NOT NULL DEFAULT 0,
+  PRIMARY KEY (room_id, member_id)
+);
+
+CREATE TABLE IF NOT EXISTS chat_messages (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  room_id INTEGER NOT NULL REFERENCES chat_rooms(id) ON DELETE CASCADE,
+  member_id INTEGER NOT NULL REFERENCES members(id) ON DELETE CASCADE,
+  body TEXT NOT NULL,
+  created_at TEXT NOT NULL DEFAULT (datetime('now')),
+  deleted INTEGER NOT NULL DEFAULT 0
+);
+
+CREATE INDEX IF NOT EXISTS idx_chat_messages_room ON chat_messages(room_id, id);
+CREATE INDEX IF NOT EXISTS idx_chat_members_member ON chat_members(member_id);
+CREATE INDEX IF NOT EXISTS idx_members_session ON member_sessions(expires_at);
+
 CREATE INDEX IF NOT EXISTS idx_notes_pub ON notes(published, published_at);
 CREATE INDEX IF NOT EXISTS idx_projects_sort ON projects(sort, id);
 CREATE INDEX IF NOT EXISTS idx_messages_read ON messages(is_read, created_at);
@@ -171,7 +188,7 @@ export const SCHEMA_STATEMENTS = SCHEMA_SQL.split(";")
  * (Turso included) are upgraded in place on the next request — no terminal,
  * no manual migration step.
  */
-const SCHEMA_VERSION = 2;
+const SCHEMA_VERSION = 3;
 
 declare global {
   // eslint-disable-next-line no-var

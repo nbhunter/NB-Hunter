@@ -52,24 +52,6 @@ export type Certification = {
 
 export type Skill = { id: number; name: string; category: string; level: number; sort: number };
 
-export type Project = {
-  id: number;
-  title: string;
-  slug: string;
-  summary: string;
-  body: string;
-  tags: string;
-  stack: string;
-  cover_url: string;
-  repo_url: string;
-  live_url: string;
-  status: string;
-  year: string;
-  featured: number;
-  sort: number;
-  created_at: string;
-};
-
 export type Note = {
   id: number;
   title: string;
@@ -83,17 +65,6 @@ export type Note = {
   published_at: string;
   created_at: string;
   updated_at: string;
-};
-
-export type Service = { id: number; title: string; description: string; icon: string; sort: number };
-
-export type Milestone = {
-  id: number;
-  year: string;
-  title: string;
-  description: string;
-  kind: string;
-  sort: number;
 };
 
 export type Message = {
@@ -124,25 +95,6 @@ async function listCertificationsRaw(): Promise<Certification[]> {
 
 async function listSkillsRaw(): Promise<Skill[]> {
   return all<Skill>("SELECT * FROM skills ORDER BY sort ASC, id ASC");
-}
-
-async function listProjectsRaw(
-  opts: { featured?: boolean; status?: string; limit?: number } = {}
-): Promise<Project[]> {
-  const where: string[] = [];
-  const params: Param[] = [];
-  if (opts.featured) where.push("featured = 1");
-  if (opts.status) {
-    where.push("status = ?");
-    params.push(opts.status);
-  }
-  const sql = `SELECT * FROM projects ${where.length ? `WHERE ${where.join(" AND ")}` : ""}
-               ORDER BY sort ASC, id DESC ${opts.limit ? `LIMIT ${Number(opts.limit)}` : ""}`;
-  return all<Project>(sql, ...params);
-}
-
-async function getProjectRaw(slug: string): Promise<Project | undefined> {
-  return get<Project>("SELECT * FROM projects WHERE slug = ?", slug);
 }
 
 async function listNotesRaw(
@@ -177,14 +129,21 @@ async function adjacentNotesRaw(id: number) {
   return { older, newer };
 }
 
-async function listServicesRaw(): Promise<Service[]> {
-  return all<Service>("SELECT * FROM services ORDER BY sort ASC, id ASC");
-}
+export type MediaItem = {
+  id: number;
+  filename: string;
+  mime: string;
+  size: number;
+  alt: string;
+  created_at: string;
+};
 
-async function listMilestonesRaw(kind?: string): Promise<Milestone[]> {
-  return kind
-    ? all<Milestone>("SELECT * FROM milestones WHERE kind = ? ORDER BY sort ASC, year ASC", kind)
-    : all<Milestone>("SELECT * FROM milestones ORDER BY sort ASC, year ASC");
+async function listMediaRaw(mimePrefix?: string): Promise<MediaItem[]> {
+  const base =
+    "SELECT id, filename, mime, size, alt, created_at FROM media";
+  return mimePrefix
+    ? all<MediaItem>(`${base} WHERE mime LIKE ? ORDER BY id DESC LIMIT 48`, `${mimePrefix}%`)
+    : all<MediaItem>(`${base} ORDER BY id DESC LIMIT 48`);
 }
 
 export async function listMessages(opts: { archived?: boolean } = {}): Promise<Message[]> {
@@ -203,7 +162,7 @@ export async function unreadCount(): Promise<number> {
 }
 
 export type SearchHit = {
-  kind: "note" | "project";
+  kind: "note";
   title: string;
   href: string;
   snippet: string;
@@ -230,38 +189,18 @@ export async function search(q: string): Promise<SearchHit[]> {
     meta: `${n.category} · ${readingMinutes(n.body)} min read`,
   }));
 
-  const projects = (
-    await all<Project>(
-      `SELECT * FROM projects WHERE title LIKE ? OR summary LIKE ? OR body LIKE ? OR tags LIKE ? OR stack LIKE ?
-       ORDER BY sort ASC LIMIT 20`,
-      term,
-      term,
-      term,
-      term,
-      term
-    )
-  ).map<SearchHit>((p) => ({
-    kind: "project",
-    title: p.title,
-    href: `/projects/${p.slug}`,
-    snippet: p.summary,
-    meta: `${p.status} · ${p.stack}`,
-  }));
-
-  return [...projects, ...notes];
+  return notes;
 }
 
 async function statsRaw() {
   const row = await get<{
     notes: number;
-    projects: number;
     education: number;
     certificates: number;
     messages: number;
     unread: number;
   }>(`SELECT
       (SELECT COUNT(*) FROM notes WHERE published = 1) AS notes,
-      (SELECT COUNT(*) FROM projects) AS projects,
       (SELECT COUNT(*) FROM education WHERE visible = 1) AS education,
       (SELECT COUNT(*) FROM certifications) AS certificates,
       (SELECT COUNT(*) FROM messages) AS messages,
@@ -269,7 +208,7 @@ async function statsRaw() {
   return row!;
 }
 
-export function tagsOf(note: Pick<Note, "tags"> | Pick<Project, "tags">): string[] {
+export function tagsOf(note: Pick<Note, "tags">): string[] {
   return parseTags(note.tags);
 }
 /* ------------------------------------------------------------------------- *
@@ -285,11 +224,8 @@ export const getProfile = cachedRead("profile", getProfileRaw);
 export const listEducation = cachedRead("education", listEducationRaw);
 export const listCertifications = cachedRead("certifications", listCertificationsRaw);
 export const listSkills = cachedRead("skills", listSkillsRaw);
-export const listProjects = cachedRead("projects", listProjectsRaw);
-export const getProject = cachedRead("project", getProjectRaw);
 export const listNotes = cachedRead("notes", listNotesRaw);
 export const getNote = cachedRead("note", getNoteRaw);
 export const adjacentNotes = cachedRead("adjacent-notes", adjacentNotesRaw);
-export const listServices = cachedRead("services", listServicesRaw);
-export const listMilestones = cachedRead("milestones", listMilestonesRaw);
+export const listMedia = cachedRead("media", listMediaRaw);
 export const stats = cachedRead("stats", statsRaw);

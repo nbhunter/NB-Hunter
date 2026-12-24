@@ -6,10 +6,10 @@ import { formatDate } from "@/lib/format";
 export const dynamic = "force-dynamic";
 
 export default async function AdminDashboard() {
-  const [drafts, published, projects, unread, certificates, allMessages, profile] = await Promise.all([
+  const [drafts, published, members, unread, certificates, allMessages, profile] = await Promise.all([
     count("notes", "published = 0"),
     count("notes", "published = 1"),
-    count("projects"),
+    count("members"),
     count("messages", "is_read = 0 AND is_archived = 0"),
     count("certifications"),
     listMessages(),
@@ -24,18 +24,18 @@ export default async function AdminDashboard() {
 
   const cards = [
     { label: "Published notes", value: published, hint: `${drafts} draft${drafts === 1 ? "" : "s"} waiting`, href: "/admin/notes" },
-    { label: "Projects", value: projects, hint: "case studies & ideas", href: "/admin/projects" },
+    { label: "Members", value: members, hint: "in the community", href: "/community" },
     { label: "Unread messages", value: unread, hint: "in the inbox", href: "/admin/messages" },
     { label: "Certificates", value: certificates, hint: "on the academics page", href: "/admin/certifications" },
   ];
 
   const quickLinks = [
     { href: "/admin/notes", label: "Write a note", glyph: "✎" },
-    { href: "/admin/projects", label: "Add a project", glyph: "⌘" },
+    { href: "/community", label: "Open the rooms", glyph: "◆" },
     { href: "/admin/profile", label: "Edit site profile", glyph: "⚙" },
     { href: "/admin/education", label: "Update education", glyph: "🎓" },
     { href: "/admin/messages", label: "Open the inbox", glyph: "✉" },
-    { href: "/admin/milestones", label: "Adjust the timeline", glyph: "◷" },
+    { href: "/admin/backup", label: "Back up the data", glyph: "◷" },
   ];
 
   return (

@@ -27,32 +27,21 @@ export async function seedIfEmpty(driver: Driver) {
     "NB Hunter",
     "NB Hunter",
     "Student · Builder · Founder in progress",
-    "A single home for my academics, my craft and the company I am building — notes, projects and proof of work, all in one place.",
+    "A free workbench and study desk — tools, notes, videos, documents, and a place to talk to other students.",
     `I am a student from Bangladesh who fell for computers somewhere between a broken laptop and a borrowed internet connection. Since then I have been learning in public: writing code, taking notes, and shipping small things that solve problems I actually have.
 
-This site is my **operating system for everything** — the marks I earned, the things I built, the ideas I am testing, and the company I want to grow out of all of it. Nothing lives in scattered folders anymore.
+This site is my **shared desk**. The tools stay free, the notes stay open, and the community is where the questions live.
 
-If you are a student reading this: start before you feel ready. If you are a client or a future teammate: everything you need to evaluate me is one click away.`,
-    `Finishing my undergraduate coursework in Computer Science, shipping two small products, and writing the first draft of a studio that builds useful software for students and small businesses in Bangladesh.`,
+If you are a student reading this: start before you feel ready.`,
+    `Finishing my undergraduate coursework in Computer Science, keeping seven small tools free, and answering questions in the community at night.`,
     "Cox's Bazar, Bangladesh",
     "hello@nbhunter.dpdns.org",
     "https://github.com/nbhunter",
     "https://linkedin.com/in/nbhunter",
     "https://nbhunter.dpdns.org",
-    "NB Hunter Studio",
-    "A small studio building useful software for students and local businesses.",
-    `NB Hunter Studio starts from a simple observation: students and small businesses in Bangladesh run on WhatsApp, paper registers and goodwill. The software they need exists, but it is priced, packaged and written for somewhere else.
-
-**What we will build**
-- Tools students actually use daily: results, notes, routines, scholarships.
-- Boring-but-vital software for small businesses: invoices, stock, customers.
-- Bangla-first interfaces, offline-tolerant, cheap enough to be honest.
-
-**How we work**
-Start absurdly small. Ship in weeks, not quarters. Charge for outcomes, not seats. Keep the team tiny and the promises smaller than the delivery.
-
-**Where we are**
-In planning. One product in private beta, one person, zero funding, and a notebook full of things to try.`,
+    "",
+    "",
+    "",
     "In planning",
     ],
   });
@@ -112,94 +101,6 @@ In planning. One product in private beta, one person, zero funding, and a notebo
     { name: "Teaching & explaining", category: "Craft", level: 78, sort: 9 },
   ].forEach((s) => insert("skills", s));
 
-  [
-    {
-      title: "NB Hunter Hub",
-      slug: "nb-hunter-hub",
-      summary:
-        "The site you are reading: one private admin panel where I keep my academics, writing, projects and company plans.",
-      body: `I was tired of information living in five places — a folder of certificates, a Notion page, a WhatsApp group with myself, and a phone gallery full of result screenshots.
-
-So I built one system instead:
-
-- **SQLite** as the single source of truth, with WAL for safe concurrent reads.
-- **Next.js App Router** with server components for the public pages.
-- **Server actions + a schema-driven admin panel** so adding a new content type is a config change, not a new page.
-- **Cookie sessions with scrypt-hashed passwords** — no third-party auth dependency.
-
-The interesting part is not the stack, it is the constraint: every piece of content must be editable by a tired human at 1am.`,
-      tags: JSON.stringify(["nextjs", "sqlite", "product"]),
-      stack: "Next.js · TypeScript · SQLite",
-      repo_url: "https://github.com/nbhunter",
-      live_url: "https://nbhunter.dpdns.org",
-      status: "live",
-      year: "2026",
-      featured: 1,
-      sort: 0,
-    },
-    {
-      title: "Result Finder",
-      slug: "result-finder",
-      summary: "A fast, ad-free way for students to check board results and compare their subject-wise marks.",
-      body: `Board result sites are slow, ad-heavy and fall over on result day. Result Finder caches the public result feed, renders a clean summary card, and works on a 2G connection.
-
-**In progress:** subject-wise trend view, Bangla interface, and a printable marksheet PDF.`,
-      tags: JSON.stringify(["education", "bangla", "web"]),
-      stack: "Next.js · SQLite · Tailwind",
-      repo_url: "",
-      live_url: "",
-      status: "building",
-      year: "2026",
-      featured: 1,
-      sort: 1,
-    },
-    {
-      title: "Bangla Study Notes",
-      slug: "bangla-study-notes",
-      summary: "Community notes for HSC students — written by seniors, indexed by chapter, free forever.",
-      body: `An attempt to make the thing I needed in class 11: short, correct, Bangla-language notes for each chapter, with past board questions attached.
-
-Currently 40+ notes from 6 contributors. The hard part is moderation, not code.`,
-      tags: JSON.stringify(["education", "community"]),
-      stack: "Next.js · Markdown · SQLite",
-      repo_url: "",
-      live_url: "",
-      status: "building",
-      year: "2025",
-      featured: 1,
-      sort: 2,
-    },
-    {
-      title: "Campus Bus Tracker",
-      slug: "campus-bus-tracker",
-      summary: "A crowdsourced tracker for university shuttle routes, built for unreliable mobile data.",
-      body: `The idea: drivers (or students on the bus) tap one button, everybody else sees where the bus is. Offline-first, no login, no map tiles — just route names and minutes.
-
-Still a sketch on paper. Looking for two people who ride different routes.`,
-      tags: JSON.stringify(["mobility", "idea"]),
-      stack: "Idea · React Native",
-      repo_url: "",
-      live_url: "",
-      status: "planned",
-      year: "2026",
-      featured: 0,
-      sort: 3,
-    },
-    {
-      title: "Personal Portfolio v1",
-      slug: "portfolio-v1",
-      summary: "The first version of this site — a static page that taught me CSS grid, the hard way.",
-      body: `Archived, but kept honest. Three sections, one font, a lot of trial and error. It is where I learned that spacing is the design.`,
-      tags: JSON.stringify(["archive"]),
-      stack: "HTML · CSS",
-      repo_url: "",
-      live_url: "",
-      status: "archived",
-      year: "2023",
-      featured: 0,
-      sort: 4,
-    },
-  ].forEach((p) => insert("projects", p));
 
   [
     {
@@ -250,24 +151,29 @@ The honest summary: fewer resources, more repetitions, and sleep — which is a 
       published_at: "2026-10-02 18:30:00",
     },
     {
-      title: "Why I am starting a studio, not a startup",
-      slug: "studio-not-startup",
+      title: "The seven tools I keep open all semester",
+      slug: "seven-tools",
       excerpt:
-        "A startup needs a market. A studio needs a first customer. I am choosing the smaller, more honest thing.",
-      body: `Everyone around me is writing pitch decks. I wrote an invoice template instead.
+        "GPA, target score, focus timer, countdown, text desk, JSON studio, password maker. Why each one earned its place.",
+      body: `I deleted every bloated tool from my bookmarks and kept seven. Each one does a single thing, loads instantly, and works on the campus wifi that drops every few minutes.
 
-A studio means: I take problems from real people, build the smallest useful version, and charge for it. No funding round, no hockey stick, no pretending to have traction.
+## What survived
 
-## The rules I am giving myself
+- **GPA and CGPA** — because the result sheet never tells you the running number.
+- **Target score** — the arithmetic that decides whether the last week matters.
+- **Focus timer** — 25 minutes is short enough to start when I do not want to.
+- **Exam countdown** — a number that is harder to lie to than a to-do list.
+- **Text desk** — word limits are real, and Bangla counts differently.
+- **JSON studio** — because a missing comma should not cost an hour.
+- **Password maker** — the same password on every site is how one leak becomes five.
 
-- One customer at a time, one problem per customer.
-- Ship within four weeks or shrink the scope.
-- Price the outcome, not the hours. Hours punish competence.
-- Say no to anything I cannot maintain at exam time.
+## What did not
 
-If it works, it becomes a company. If it does not, I become a better engineer with receipts. Either way the portfolio wins.`,
-      tags: JSON.stringify(["founder", "company", "strategy"]),
-      category: "company",
+Dashboards, streak counters, login walls, anything that needed an account before it did something useful.
+
+The rule I keep: a tool is finished when a tired person can use it in ten seconds.`,
+      tags: JSON.stringify(["tools", "study", "habits"]),
+      category: "build",
       published_at: "2026-09-12 11:00:00",
     },
     {
@@ -307,21 +213,7 @@ I still check my inbox at the beach. But now I know what the alternative feels l
     },
   ].forEach((n) => insert("notes", n));
 
-  [
-    { title: "Web development", description: "Marketing sites, dashboards and small web apps — designed and built end to end.", icon: "◆", sort: 0 },
-    { title: "Interface design", description: "Bangla-first layouts, design systems and clickable prototypes in Figma.", icon: "◈", sort: 1 },
-    { title: "Academic tutoring", description: "ICT, mathematics and programming, one-to-one or for a small group.", icon: "▲", sort: 2 },
-    { title: "Automation & scripts", description: "Python tools that kill repetitive work: reports, scraping, data cleanup.", icon: "●", sort: 3 },
-  ].forEach((s) => insert("services", s));
 
-  [
-    { year: "2021", title: "SSC completed with GPA 5.00", description: "Science group, first encounter with HTML in the school computer lab.", kind: "academic", sort: 0 },
-    { year: "2022", title: "First programming contest", description: "Won the inter-college contest with a brute-force solution and a lot of luck.", kind: "academic", sort: 1 },
-    { year: "2023", title: "Started freelancing", description: "Small websites for local businesses; learned invoices, clients and deadlines.", kind: "work", sort: 2 },
-    { year: "2024", title: "Admitted to CSE", description: "Computer Science & Engineering at the University of Chittagong.", kind: "academic", sort: 3 },
-    { year: "2025", title: "Bangla Study Notes launched", description: "40+ community notes, six contributors, zero taka spent.", kind: "work", sort: 4 },
-    { year: "2026", title: "NB Hunter Studio — planning", description: "Turned freelance work into a studio with a name, a rate card and a roadmap.", kind: "company", sort: 5 },
-  ].forEach((m) => insert("milestones", m));
 
   [
     {

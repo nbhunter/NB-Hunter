@@ -22,8 +22,7 @@ export default async function CollectionEdit({
   const row = await get<Record<string, string | number>>(`SELECT * FROM ${coll.table} WHERE id = ?`, rowId);
   if (!row) notFound();
 
-  const publicHref =
-    coll.slug === "notes" ? `/notes/${row.slug}` : coll.slug === "projects" ? `/projects/${row.slug}` : null;
+  const publicHref = coll.slug === "notes" ? `/notes/${row.slug}` : null;
 
   const siblings = await all<{ id: number }>(`SELECT id FROM ${coll.table} ORDER BY ${coll.orderBy}`);
   const position = siblings.findIndex((s) => s.id === rowId) + 1;

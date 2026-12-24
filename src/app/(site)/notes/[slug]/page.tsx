@@ -5,6 +5,7 @@ import { adjacentNotes, getNote } from "@/lib/queries";
 import { readingMinutes, renderMarkdown } from "@/lib/markdown";
 import { parseTags } from "@/lib/db";
 import { categoryLabel, formatDate } from "@/lib/format";
+import "../../../library.css";
 
 export async function generateMetadata({
   params,

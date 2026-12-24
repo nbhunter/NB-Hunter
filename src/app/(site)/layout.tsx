@@ -26,24 +26,17 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
         address: profile.location ? { "@type": "PostalAddress", addressLocality: profile.location } : undefined,
         sameAs: [profile.github, profile.linkedin, profile.facebook, profile.x_url].filter(Boolean),
       },
-      {
-        "@type": "Organization",
-        name: profile.company_name || profile.brand,
-        url: `${base}/company`,
-        description: profile.company_tagline,
-        founder: { "@type": "Person", name: profile.full_name || profile.brand },
-      },
     ],
   };
 
   const ticker = [
-    "Academic record",
-    "Selected work",
-    "Writing in public",
-    "Twelve browser tools",
-    profile.company_name ? `${profile.company_name} · ${profile.company_status}` : "Studio in planning",
+    "Free browser tools",
+    "Academic notes",
+    "Video explainers",
+    "Documents & sheets",
+    "Community rooms",
+    "Free, no account needed",
     "Cox's Bazar, Bangladesh",
-    "Taking on small projects",
     "এক জায়গায় সবকিছু",
   ];
 

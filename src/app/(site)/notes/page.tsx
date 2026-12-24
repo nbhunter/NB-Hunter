@@ -6,10 +6,10 @@ import { categoryLabel, formatDate } from "@/lib/format";
 
 export const metadata: Metadata = {
   title: "Writing",
-  description: "Academic notes, personal logs and studio thinking — written in public.",
+  description: "Academic notes, study guides and build logs — written in public.",
 };
 
-const TABS = ["all", "academic", "personal", "company"];
+const TABS = ["all", "academic", "personal", "build"];
 
 export default async function NotesPage({
   searchParams,
@@ -39,8 +39,8 @@ export default async function NotesPage({
             Notes from the <em className="serif">workbench</em>.
           </h1>
           <p className="lead">
-            I write to find out what I think. Some of it is academic, some personal, some thinking-in-progress about
-            the studio. All of it public.
+            I write to find out what I think. Some of it is academic, some is study method, some is
+            code. All of it public.
           </p>
 
           <div className="row wrap mt-3" style={{ gap: 18 }}>

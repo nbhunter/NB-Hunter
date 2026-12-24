@@ -21,9 +21,9 @@ export default function SiteFooter({ profile }: { profile: Profile }) {
               <em>.</em>
             </p>
             <p>
-              Portfolio of {profile.full_name || profile.brand}
-              {profile.location ? `, ${profile.location}` : ""}. Case studies, a lab of small
-              tools, notes from coursework, and the studio being built on top of it.
+              {profile.full_name || profile.brand}
+              {profile.location ? `, ${profile.location}` : ""}. Free tools, academic notes,
+              videos and documents — plus a community where people can actually talk.
             </p>
             <p className="bangla" style={{ fontSize: 13.5 }}>
               শিক্ষা · নির্মাণ · উদ্ভাবন
@@ -33,24 +33,22 @@ export default function SiteFooter({ profile }: { profile: Profile }) {
           <div>
             <h5>Contents</h5>
             <ul>
-              <li><Link href="/services">Services &amp; pricing</Link></li>
-              <li><Link href="/projects">Selected work</Link></li>
-              <li><Link href="/tools">The lab</Link></li>
-              <li><Link href="/resources">Resources</Link></li>
-              <li><Link href="/notes">Writing</Link></li>
-              <li><Link href="/about">About</Link></li>
-              <li><Link href="/academics">Record</Link></li>
-              <li><Link href="/cv">CV</Link></li>
+              <li><Link href="/tools">Tools</Link></li>
+              <li><Link href="/notes">Notes</Link></li>
+              <li><Link href="/videos">Videos</Link></li>
+              <li><Link href="/resources">Documents</Link></li>
+              <li><Link href="/community">Community</Link></li>
             </ul>
           </div>
 
           <div>
-            <h5>Studio</h5>
+            <h5>Community</h5>
             <ul>
-              <li><Link href="/company">{profile.company_name || "The studio"}</Link></li>
-              <li><Link href="/company#services">Services</Link></li>
-              <li><Link href="/company#roadmap">Roadmap</Link></li>
-              <li><Link href="/contact?kind=company">Project enquiry</Link></li>
+              <li><Link href="/community">Rooms</Link></li>
+              <li><Link href="/join">Join</Link></li>
+              <li><Link href="/signin">Sign in</Link></li>
+              <li><Link href="/about">About</Link></li>
+              <li><Link href="/cv">CV</Link></li>
             </ul>
           </div>
 

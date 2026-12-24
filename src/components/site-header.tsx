@@ -7,12 +7,11 @@ import ThemeToggle from "./theme-toggle";
 
 /* Work first. A portfolio reads as: the work, the lab, the writing, then me. */
 const LINKS = [
-  { href: "/services", label: "Services", n: "01" },
-  { href: "/projects", label: "Work", n: "02" },
-  { href: "/tools", label: "Lab", n: "03" },
-  { href: "/notes", label: "Guides", n: "04" },
-  { href: "/resources", label: "Resources", n: "05" },
-  { href: "/company", label: "Studio", n: "06" },
+  { href: "/tools", label: "Tools", n: "01" },
+  { href: "/notes", label: "Notes", n: "02" },
+  { href: "/videos", label: "Videos", n: "03" },
+  { href: "/resources", label: "Docs", n: "04" },
+  { href: "/community", label: "Community", n: "05" },
 ];
 
 export default function SiteHeader({
@@ -52,9 +51,9 @@ export default function SiteHeader({
               {l.label}
             </Link>
           ))}
-          <Link href="/cv" data-active={isActive("/cv")}>
-            <i>07</i>
-            CV
+          <Link href="/about" data-active={isActive("/about")}>
+            <i>06</i>
+            About
           </Link>
         </nav>
 
@@ -66,8 +65,8 @@ export default function SiteHeader({
             </svg>
           </Link>
           <ThemeToggle />
-          <Link href="/contact" className="btn-header">
-            Available for work
+          <Link href="/community" className="btn-header">
+            Join the community
           </Link>
           <button
             type="button"
@@ -93,23 +92,23 @@ export default function SiteHeader({
           </Link>
         ))}
         <Link href="/about" data-active={isActive("/about")}>
-          About <span>07</span>
+          About <span>06</span>
         </Link>
         <Link href="/academics" data-active={isActive("/academics")}>
-          Record <span>08</span>
+          Record <span>07</span>
         </Link>
         <Link href="/cv" data-active={isActive("/cv")}>
-          CV <span>09</span>
+          CV <span>08</span>
         </Link>
         <Link href="/contact" data-active={isActive("/contact")}>
-          Start a project <span>10</span>
+          Contact <span>09</span>
         </Link>
         <div className="mobile-nav-actions">
           <Link href="/search" className="btn btn-ghost btn-sm">
             Search
           </Link>
-          <Link href="/contact" className="btn btn-primary btn-sm">
-            Get in touch
+          <Link href="/community" className="btn btn-primary btn-sm">
+            The rooms
           </Link>
         </div>
       </nav>

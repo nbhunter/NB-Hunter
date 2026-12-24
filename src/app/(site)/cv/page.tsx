@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import PrintButton from "@/components/print-button";
-import { getProfile, listCertifications, listEducation, listProjects, listSkills } from "@/lib/queries";
+import { getProfile, listCertifications, listEducation, listSkills } from "@/lib/queries";
 import { formatDate, yearRange } from "@/lib/format";
 
 export const metadata: Metadata = {
@@ -12,7 +12,6 @@ export default async function CvPage() {
   const profile = await getProfile();
   const education = await listEducation();
   const certificates = await listCertifications();
-  const projects = (await listProjects()).filter((p) => p.status !== "archived").slice(0, 4);
   const skills = await listSkills();
   const grouped = skills.reduce<Record<string, string[]>>((acc, s) => {
     (acc[s.category || "General"] ||= []).push(s.name);
@@ -93,21 +92,6 @@ export default async function CvPage() {
                     ))}
                   </tbody>
                 </table>
-              </section>
-
-              <section>
-                <h3 className="skill-group-title">Selected projects</h3>
-                <div className="stack" style={{ gap: 14 }}>
-                  {projects.map((p) => (
-                    <div key={p.id}>
-                      <div className="row-between wrap" style={{ gap: 10 }}>
-                        <strong style={{ fontSize: 14, fontWeight: 600 }}>{p.title}</strong>
-                        <span className="meta">{p.year} · {p.status}</span>
-                      </div>
-                      <p style={{ fontSize: 13, color: "var(--ink-3)", marginTop: 4 }}>{p.summary}</p>
-                    </div>
-                  ))}
-                </div>
               </section>
 
               <section>

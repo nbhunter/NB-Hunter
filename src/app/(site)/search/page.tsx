@@ -72,7 +72,7 @@ export default async function SearchPage({
                       <span className="title">{r.title}</span>
                       <span className="desc">{r.snippet.slice(0, 180)}</span>
                     </span>
-                    <span className="side">{r.kind === "note" ? "Writing" : "Project"}</span>
+                    <span className="side">Writing</span>
                     <span className="arrow">→</span>
                   </Link>
                 ))}
