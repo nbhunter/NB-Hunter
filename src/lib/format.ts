@@ -54,7 +54,7 @@ export function categoryLabel(category: string): string {
   const map: Record<string, string> = {
     academic: "Academic",
     personal: "Personal",
-    company: "Studio",
+    build: "Build",
   };
   return map[category] || category;
 }

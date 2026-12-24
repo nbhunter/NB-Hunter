@@ -109,11 +109,7 @@ export default async function CollectionList({
                 {rows.map((row) => {
                   const id = Number(row.id);
                   const publicHref =
-                    coll.slug === "notes"
-                      ? `/notes/${row.slug}`
-                      : coll.slug === "projects"
-                        ? `/projects/${row.slug}`
-                        : null;
+                    coll.slug === "notes" ? `/notes/${row.slug}` : null;
                   return (
                     <tr key={id}>
                       <td>

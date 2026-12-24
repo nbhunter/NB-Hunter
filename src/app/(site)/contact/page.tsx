@@ -5,7 +5,7 @@ import { getProfile } from "@/lib/queries";
 
 export const metadata: Metadata = {
   title: "Contact",
-  description: "Questions, projects, collaborations — or just to say hello.",
+  description: "Questions, corrections, collaborations — or just to say hello.",
 };
 
 export default async function ContactPage({
@@ -40,7 +40,7 @@ export default async function ContactPage({
             Let&apos;s <em className="serif">talk</em>.
           </h1>
           <p className="lead">
-            A question about a project, an offer I should not refuse, or a note that something on this site is wrong —
+            A wrong answer in a note, a bug in a tool, a question you did not want to post in public —
             all welcome. Two working days, always a reply.
           </p>
         </div>

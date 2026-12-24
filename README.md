@@ -1,8 +1,8 @@
-# NB Hunter — এক জায়গায় সবকিছু
+# NB Hunter — টুল, নোট আর একটা কমিউনিটি
 
-**nbhunter.dpdns.org**-এর জন্য বানানো ফুল-স্ট্যাক ওয়েবসাইট: একাডেমিক রেকর্ড, প্রজেক্ট, লেখালেখি, ব্যক্তিগত তথ্য এবং ভবিষ্যতের কোম্পানি — সব এক ড্যাশবোর্ড থেকে নিয়ন্ত্রণ করা যায়।
+**nbhunter.dpdns.org** একটা পাবলিক ডেস্ক: সাতটা ফ্রি টুল, একাডেমিক নোট, ভিডিও, ডকুমেন্ট, আর একটা চ্যাট-কমিউনিটি যেখানে ইউজাররা নিজেদের মধ্যে কথা বলে। কনটেন্ট আর কমিউনিটি — দুটোই চলে এক অ্যাডমিন প্যানেল থেকে।
 
-> A full-stack personal platform: academic record, portfolio, writing and a company page — all editable from one admin panel. No CMS subscription, no third-party database, no vendor lock-in. One SQLite file holds everything.
+> A public study desk and community: seven browser tools, academic notes, videos, documents and a members' chat. No services, no pricing, no portfolio. One admin panel, one SQLite file, no CMS subscription.
 
 ---
 
@@ -19,7 +19,7 @@ npm run dev          # http://localhost:3000
 
 অ্যাডমিন প্যানেল: `http://localhost:3000/admin`
 
-> ডেমো কনটেন্ট (কিছু নমুনা ডিগ্রি, প্রজেক্ট, নোট) আগে থেকেই দেওয়া আছে যাতে সাইটটা খালি না লাগে। অ্যাডমিন প্যানেল থেকে সব মুছে নিজের তথ্য বসিয়ে নিন — প্রতিটি সেকশনে "Delete" আছে।
+> ডেমো কনটেন্ট (কিছু নমুনা ডিগ্রি, নোট, স্কিল) আগে থেকেই দেওয়া আছে যাতে সাইটটা খালি না লাগে। অ্যাডমিন প্যানেল থেকে সব মুছে নিজের তথ্য বসিয়ে নিন — প্রতিটি সেকশনে "Delete" আছে।
 
 ---
 
@@ -28,36 +28,42 @@ npm run dev          # http://localhost:3000
 ### পাবলিক সাইট
 | রুট | কী আছে |
 | --- | --- |
-| `/` | হিরো, "এখন কী করছি", ফিচার্ড প্রজেক্ট, একাডেমিক সারাংশ, সর্বশেষ লেখা, স্টুডিও CTA |
-| `/about` | বায়ো (Markdown), পূর্ণ টাইমলাইন, দক্ষতার বার |
-| `/academics` | ডিগ্রি/ফলাফল টাইমলাইন, সার্টিফিকেট, ক্যাটাগরি-ভিত্তিক স্কিল, একাডেমিক লেখা |
-| `/projects` | স্ট্যাটাস ফিল্টার (live / building / planned / archived) + প্রতিটির কেস-স্টাডি পেজ |
-| `/notes` | ক্যাটাগরি ফিল্টারসহ লেখার তালিকা, প্রতিটি নোটের আলাদা পেজ, prev/next |
-| `/company` | কোম্পানির ভিশন, সার্ভিস, রোডম্যাপ, প্রজেক্ট এনকোয়ারি |
+| `/` | দুই লাইনের হিরো, চার পিলার (টুল / নোট / ভিডিও / ডকুমেন্ট), টুল চিপ, কমিউনিটি ব্যান্ড, শেষ তিনটা নোট |
+| `/tools` | **Workbench** — ৭টা টুল, ক্যাটাগরি ফিল্টার (Grades / Focus / Writing / Code) |
+| `/tools/<slug>` | `gpa` · `target` · `focus` · `countdown` · `text` · `json` · `password` — এক স্ক্রিনে কন্ট্রোল + বড় রিডআউট |
+| `/notes` | ক্যাটাগরি ফিল্টারসহ নোটের তালিকা, প্রতিটির আলাদা পেজ, prev/next |
+| `/videos` | আপলোড করা ক্লিপ, ইনলাইন প্লেয়ার (Range রিকোয়েস্ট) |
+| `/resources` | ডকুমেন্ট শেলফ: PDF/স্লাইড/শিট + সব নোট + সব টুল |
+| `/community` | রুম তালিকা, নতুন সদস্য, house rules; সাইন-ইন করলে নিজের রুম |
+| `/community/r/<id>` | চ্যাট রুম (পাবলিক চ্যানেল বা DM) — মেসেজ ৩ সেকেন্ডে পোল হয় |
+| `/join`, `/signin` | সদস্য অ্যাকাউন্ট — ইমেইল লাগে না, শুধু ইউজারনেম + পাসওয়ার্ড |
+| `/about` | বায়ো, quick facts, স্ট্যাক, যোগাযোগ |
+| `/academics` | ডিগ্রি/ফলাফল টাইমলাইন, সার্টিফিকেট, ক্যাটাগরি-ভিত্তিক স্কিল |
 | `/contact` | মেসেজ ফর্ম → সরাসরি অ্যাডমিন ইনবক্সে |
 | `/cv` | প্রিন্ট/PDF-রেডি ওয়ান-পেজ সিভি |
-| `/tools` | ওয়ার্কবেঞ্চ: একাডেমিক, সিকিউরিটি, ডেভেলপার ও জেনারেল — ১২টি টুল |
-| `/tools/<slug>` | প্রতিটি টুলের আলাদা পেজ (`cgpa`, `marks`, `timer`, `password`, `hash`, `jwt`, `cipher`, `subnet`, `encoding`, `json`, `units`, `text`) |
-| `/search` | নোট ও প্রজেক্টের ভেতরে ফুল-টেক্সট খোঁজা |
+| `/search` | নোটের ভেতরে ফুল-টেক্সট খোঁজা |
 | `/feed.xml` | RSS ফিড |
 | `/sitemap.xml`, `/robots.txt` | SEO |
 
 ### টুলস (সবই ব্রাউজারে চলে)
 
-| ক্যাটাগরি | টুল |
-| --- | --- |
-| Academic | CGPA ক্যালকুলেটর (সেমিস্টার + আগের CGPA মিলিয়ে), নম্বর → গ্রেড/GPA, Pomodoro স্টাডি টাইমার |
-| Security | পাসওয়ার্ড জেনারেটর (crypto.getRandomValues), SHA-1/256/384/512 হ্যাশ, JWT ডিকোডার, Caesar/ROT13/Atbash সাইফার, IPv4 সাবনেট ক্যালকুলেটর |
-| Developer | Base64 / URL / Hex / HTML-entity এনকোডার, JSON ফরম্যাটার ও মিনিফায়ার |
-| General | একক রূপান্তর (দৈর্ঘ্য, ভর, স্টোরেজ, সময়), টেক্সট টুলস (কেস, slug, শব্দ/অক্ষর গণনা, পড়ার সময়) |
+| ক্যাটাগরি | টুল | প্রশ্ন যেটার উত্তর দেয় |
+| --- | --- | --- |
+| Grades | GPA & CGPA (৪.০০ স্কেল, ক্রেডিট-ওয়েটেড, আগের CGPA সহ) | আমার CGPA এখন কত? |
+| Grades | Target score (ফাইনালের ওজন + টার্গেট) | ফাইনালে কত লাগবে? |
+| Focus | Study timer (২৫/৫, ৫০/১০, ৯০/২০ + সেশন কাউন্ট) | বসা শুরু করব কী করে? |
+| Focus | Exam countdown (তারিখ → দিন/ঘণ্টা/মিনিট, ব্রাউজারে সেভ) | হাতে কত সময় আছে? |
+| Writing | Text desk (শব্দ/অক্ষর/পড়ার সময়, case + tidy) | সীমার ভেতরে আছে তো? |
+| Code | JSON studio (format / minify / validate + লাইন নম্বর) | JSON ভাঙল কোথায়? |
+| Code | Password maker (৮–৬৪, crypto.getRandomValues, entropy) | পাসওয়ার্ডটা আসলেই শক্ত? |
 
-কোনো ইনপুট সার্ভারে যায় না — সব হিসাব ক্লায়েন্টেই। নতুন টুল যোগ করতে: `src/lib/tools.ts`-এ ডেফিনিশন, `src/components/tools/<name>.tsx`-এ কম্পোনেন্ট, তারপর `tool-view.tsx`-এ রেজিস্টার।
+কোনো ইনপুট সার্ভারে যায় না — সব হিসাব ক্লায়েন্টেই। নতুন টুল যোগ করতে: `src/lib/tools.ts`-এ ডেফিনিশন, `src/components/tools/<name>.tsx`-এ কম্পোনেন্ট, তারপর `src/app/(site)/tools/[slug]/page.tsx`-এর `VIEWS`-এ রেজিস্টার।
 
 ### অ্যাডমিন
 - `/admin` — ড্যাশবোর্ড: কাউন্ট, আনরিড মেসেজ, ক্যাটাগরি চার্ট, কুইক অ্যাকশন
-- `/admin/notes`, `/projects`, `/education`, `/certifications`, `/skills`, `/services`, `/milestones` — সবই তৈরি (create), সম্পাদনা (edit), সরানো (reorder), মুছে ফেলা (delete) যায়
+- `/admin/notes`, `/education`, `/certifications`, `/skills` — সবই তৈরি (create), সম্পাদনা (edit), সরানো (reorder), মুছে ফেলা (delete) যায়
 - `/admin/messages` — ইনবক্স: read / unread / archive / delete, ইমেইল রিপ্লাই
-- `/admin/profile` — সাইটের নাম, ট্যাগলাইন, বায়ো, সোশ্যাল লিংক, কোম্পানির ভিশন
+- `/admin/profile` — সাইটের নাম, ট্যাগলাইন, বায়ো, সোশ্যাল লিংক
 - `/admin/backup` — পুরো ডেটার JSON ব্যাকআপ ডাউনলোড
 - `/login` — ওনার লগইন (scrypt হ্যাশ + HttpOnly কুকি সেশন, ৩০ দিন)
 
@@ -66,7 +72,7 @@ npm run dev          # http://localhost:3000
 - **TypeScript** — strict mode
 - **SQLite** — লোকালে Node 22-এর বিল্ট-ইন `node:sqlite` (নেটিভ মডিউল লাগে না), আর হোস্টিং-এ একই কোড দিয়ে **Turso / libSQL** (`@libsql/client`) — শুধু `TURSO_DATABASE_URL` বসালেই ডেটাবেস ক্লাউডে চলে যায়
 - **হাতে লেখা CSS** — কোনো Tailwind/UI লাইব্রেরি নেই, তাই সাইট হালকা ও সম্পূর্ণ নিয়ন্ত্রণে
-- **ডিজাইন ল্যাঙ্গুয়েজ** — "Night Studio": warm-black ক্যানভাস, bone-white টাইপ, একটা ember অ্যাকসেন্ট, hairline ড্রাফটিং রুল, বড় এডিটোরিয়াল হিরো, স্ক্রল-মিটার আর রিভিল মোশন। ডিফল্ট Night, টগলে Daylight Edition। বিস্তারিত: `DESIGN.md`
+- **ডিজাইন ল্যাঙ্গুয়েজ** — "Liquid Glass Workbench": হালকা ক্যানভাসে চার রঙের ওয়াশ, কাচের প্যান, প্রতি টুলের নিজের অ্যাকসেন্ট, বড় mono রিডআউট। বিস্তারিত: `DESIGN.md`
 - **টাইপোগ্রাফি** — Archivo (variable, width+weight axis) · Instrument Serif italic · JetBrains Mono · Noto Sans Bengali
 - **কোনো ORM নেই**, ছোট `src/lib/db.ts` লেয়ার
 - Markdown রেন্ডারার নিজের লেখা (HTML আগে escape হয় — XSS নিরাপদ)
@@ -76,17 +82,20 @@ npm run dev          # http://localhost:3000
 ## ৩. ডেটা মডেল
 
 ```
-profile      একটি সারি: ব্র্যান্ড, নাম, বায়ো, সোশ্যাল, কোম্পানির ভিশন
-education    প্রতিষ্ঠান, ডিগ্রি, বছর, ফলাফল, visible
-certifications  টাইটেল, ইস্যুয়ার, বছর, ভেরিফাই লিংক
-skills       নাম, ক্যাটাগরি, লেভেল (0–100)
-projects     টাইটেল, slug, summary, কেস-স্টাডি, stack, repo/live, status, featured
-notes        টাইটেল, slug, excerpt, body, tags, category, published
-services     সার্ভিস কার্ড
-milestones   টাইমলাইন (academic / work / company / personal)
-messages     কন্টাক্ট ফর্মের সব মেসেজ
-users        ওনার অ্যাকাউন্ট (scrypt হ্যাশ)
-sessions     লগইন সেশন (token + expiry)
+profile        একটি সারি: ব্র্যান্ড, নাম, বায়ো, সোশ্যাল
+education      প্রতিষ্ঠান, ডিগ্রি, বছর, ফলাফল, visible
+certifications টাইটেল, ইস্যুয়ার, বছর, ভেরিফাই লিংক
+skills         নাম, ক্যাটাগরি, লেভেল (0–100)
+notes          টাইটেল, slug, excerpt, body, tags, category, published
+media          ফাইল (BLOB), mime, alt — ছবি/ভিডিও/PDF সব এখানেই
+messages       কন্টাক্ট ফর্মের সব মেসেজ
+users          ওনার অ্যাকাউন্ট (scrypt হ্যাশ)
+sessions       ওনার লগইন সেশন (token + expiry)
+members        কমিউনিটির সদস্য — username, name, scrypt hash, bio
+member_sessions  সদস্যের সেশন (32-byte token, expiry)
+chat_rooms     রুম: slug, title, topic, kind (public | dm)
+chat_members   কে কোন রুমে, last_read
+chat_messages  room_id, member_id, body, deleted
 ```
 
 ডেটাবেস ফাইল: `data/nbhunter.db` (WAL মোড)। `DB_PATH` এনভায়রনমেন্ট ভ্যারিয়েবল দিয়ে অন্য জায়গায় রাখতে পারেন।
@@ -103,8 +112,9 @@ sessions     লগইন সেশন (token + expiry)
 | ডিফল্ট থিম (লাইট/ডার্ক) | `src/app/layout.tsx`-এর `themeScript` |
 | নতুন কনটেন্ট টাইপ | `src/lib/collections.ts`-এ একটি অবজেক্ট যোগ করুন (টেবিল + ফিল্ড লিস্ট) → অ্যাডমিনে অটোমেটিক পেজ তৈরি হবে |
 | হোমপেজের সেকশন | `src/app/(site)/page.tsx` |
-| সার্ভিস ও দাম | `src/app/(site)/services/page.tsx` |
-| রিসোর্স | `src/app/(site)/resources/page.tsx` |
+| টুলের তালিকা | `src/lib/tools.ts` |
+| ডকুমেন্ট শেলফ | `src/app/(site)/resources/page.tsx` |
+| কমিউনিটি রুম | `src/lib/community.ts` (`DEFAULT_ROOMS`) |
 | নেভিগেশন | `src/components/site-header.tsx` |
 | ডেমো ডেটা | `src/lib/seed.ts` (শুধু ফাঁকা ডেটাবেসে চলে) |
 | সাইটের URL | `.env`-এ `NEXT_PUBLIC_SITE_URL` |

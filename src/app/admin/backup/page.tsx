@@ -14,7 +14,7 @@ export default async function BackupPage() {
     size = "not created yet";
   }
 
-  const tables = ["notes", "projects", "education", "certifications", "skills", "services", "milestones", "messages"];
+  const tables = ["notes", "education", "certifications", "skills", "messages", "members", "chat_messages"];
   const rows = await Promise.all(
     tables.map(async (table) => ({ name: table, n: (await all(`SELECT id FROM ${table}`)).length }))
   );

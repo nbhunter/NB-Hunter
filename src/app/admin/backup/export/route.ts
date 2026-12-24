@@ -8,11 +8,11 @@ const TABLES = [
   "education",
   "certifications",
   "skills",
-  "projects",
   "notes",
-  "services",
-  "milestones",
   "messages",
+  "members",
+  "chat_rooms",
+    "chat_messages",
 ];
 
 export async function GET() {

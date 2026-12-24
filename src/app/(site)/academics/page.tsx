@@ -151,7 +151,7 @@ export default async function AcademicsPage() {
               </h2>
             </div>
             <div className="section-head-meta">
-              <span className="meta">{skills.length} tracked · revised after every project</span>
+              <span className="meta">{skills.length} tracked · kept current</span>
             </div>
           </div>
 

@@ -35,7 +35,7 @@ export default async function MessagesPage({
         <div>
           <div className="admin-crumbs">Inbox</div>
           <h1>Messages</h1>
-          <p>Every submission from the contact form and the studio page lands here.</p>
+          <p>Every submission from the contact form lands here.</p>
         </div>
         <div className="row" style={{ gap: 8 }}>
           <Link href="/admin/messages" className="btn btn-sm" style={!archived ? { borderColor: "var(--accent)", color: "var(--accent)" } : undefined}>
