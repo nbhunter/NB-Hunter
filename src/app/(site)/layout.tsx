@@ -60,26 +60,19 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
       <CopyGuard />
       <ScrollProgress />
 
-      <div className="aurora" aria-hidden="true">
-        <span />
-        <span />
-        <span />
-      </div>
-
       <div className="frame no-select">
         <SiteHeader brand={profile.brand} initials={mark} subtitle={profile.headline} />
 
         <div className="ticker" aria-hidden="true">
           <div className="ticker-track">
-            {[0, 1].map((pass) => (
-              <span key={pass} style={{ display: "flex" }}>
-                {ticker.map((t) => (
-                  <span key={`${pass}-${t}`}>
-                    <b>◆</b>{t}
-                  </span>
-                ))}
-              </span>
-            ))}
+            <span>
+              {ticker.map((t) => (
+                <span key={t}>
+                  <b>◆</b>
+                  {t}
+                </span>
+              ))}
+            </span>
           </div>
         </div>
 

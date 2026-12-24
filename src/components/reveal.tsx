@@ -11,11 +11,13 @@ export default function Reveal({
   as = "div",
   className = "",
   delay = 0,
+  id,
 }: {
   children: ReactNode;
   as?: "div" | "section" | "article" | "aside";
   className?: string;
   delay?: number;
+  id?: string;
 }) {
   const ref = useRef<HTMLElement | null>(null);
   const Tag = as as "div";
@@ -46,6 +48,7 @@ export default function Reveal({
   return (
     <Tag
       ref={ref as React.Ref<HTMLDivElement>}
+      id={id}
       className={`reveal ${className}`.trim()}
       style={delay ? { transitionDelay: `${delay}ms` } : undefined}
     >

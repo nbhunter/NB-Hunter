@@ -14,81 +14,73 @@ export default function SiteFooter({ profile }: { profile: Profile }) {
   return (
     <footer className="colophon">
       <div className="container">
-        <div className="colophon-cta">
-          <p className="wordmark-huge">
-            {profile.brand}
-            <span className="dot">.</span>
-          </p>
-          <div className="colophon-cta-side">
-            <p className="faint" style={{ fontSize: 13.5, maxWidth: "34ch" }}>
-              Written, designed and maintained by hand{profile.location ? ` in ${profile.location}` : ""}.
-              This site is my notebook, my record and my shopfront in one.
+        <div className="colophon-grid">
+          <div className="colophon-brand">
+            <p className="colophon-word">
+              {profile.brand}
+              <em>.</em>
             </p>
-            <p style={{ marginTop: 16 }}>
-              <Link href="/contact" className="link-arrow">
-                Start a conversation →
-              </Link>
+            <p>
+              Portfolio of {profile.full_name || profile.brand}
+              {profile.location ? `, ${profile.location}` : ""}. Case studies, a lab of small
+              tools, notes from coursework, and the studio being built on top of it.
             </p>
-          </div>
-        </div>
-
-        <div className="colophon-top">
-          <div>
-            <div className="brand" style={{ marginBottom: 16 }}>
-              <span className="brand-mark">{brandMark(profile.brand)}</span>
-              <span className="brand-name">{profile.brand}</span>
-            </div>
-            <p className="faint" style={{ fontSize: 13, maxWidth: "34ch" }}>
-              {profile.tagline}
-            </p>
-            <p className="bangla faint" style={{ fontSize: 13.5, marginTop: 16 }}>
+            <p className="bangla" style={{ fontSize: 13.5 }}>
               শিক্ষা · নির্মাণ · উদ্ভাবন
             </p>
           </div>
 
           <div>
-            <h4>Index</h4>
-            <Link href="/about">About</Link>
-            <Link href="/academics">Academics</Link>
-            <Link href="/projects">Projects</Link>
-            <Link href="/notes">Writing</Link>
-            <Link href="/tools">Tools</Link>
-            <Link href="/cv">Curriculum vitae</Link>
+            <h5>Contents</h5>
+            <ul>
+              <li><Link href="/services">Services &amp; pricing</Link></li>
+              <li><Link href="/projects">Selected work</Link></li>
+              <li><Link href="/tools">The lab</Link></li>
+              <li><Link href="/resources">Resources</Link></li>
+              <li><Link href="/notes">Writing</Link></li>
+              <li><Link href="/about">About</Link></li>
+              <li><Link href="/academics">Record</Link></li>
+              <li><Link href="/cv">CV</Link></li>
+            </ul>
           </div>
 
           <div>
-            <h4>Studio</h4>
-            <Link href="/company">{profile.company_name || "The studio"}</Link>
-            <Link href="/company#services">Services</Link>
-            <Link href="/company#roadmap">Roadmap</Link>
-            <Link href="/contact?kind=company">Project enquiry</Link>
+            <h5>Studio</h5>
+            <ul>
+              <li><Link href="/company">{profile.company_name || "The studio"}</Link></li>
+              <li><Link href="/company#services">Services</Link></li>
+              <li><Link href="/company#roadmap">Roadmap</Link></li>
+              <li><Link href="/contact?kind=company">Project enquiry</Link></li>
+            </ul>
           </div>
 
           <div>
-            <h4>Reach</h4>
-            {profile.email && <a href={`mailto:${profile.email}`}>{profile.email}</a>}
-            {socials.map((s) => (
-              <a key={s.label} href={s.href} target="_blank" rel="noopener noreferrer">
-                {s.label} ↗
-              </a>
-            ))}
-            {profile.location && (
-              <span className="faint" style={{ display: "block", fontSize: 13, paddingBlock: 5 }}>
-                {profile.location}
-              </span>
-            )}
+            <h5>Reach</h5>
+            <ul>
+              {profile.email && <li><a href={`mailto:${profile.email}`}>{profile.email}</a></li>}
+              {socials.map((s) => (
+                <li key={s.label}>
+                  <a href={s.href} target="_blank" rel="noopener noreferrer">
+                    {s.label} ↗
+                  </a>
+                </li>
+              ))}
+              {profile.phone && <li><a href={`tel:${profile.phone}`}>{profile.phone}</a></li>}
+            </ul>
           </div>
         </div>
 
-        <div className="colophon-bottom">
+        <div className="colophon-base">
           <span>
-            © {year} {profile.full_name || profile.brand}. All rights reserved.
+            © {year} {profile.full_name || profile.brand}
           </span>
-          <span>Set in Bricolage Grotesque, Instrument Serif &amp; JetBrains Mono</span>
+          <span>
+            Set in Instrument Serif &amp; Archivo · v. IV
+          </span>
           <span className="row" style={{ gap: 16 }}>
             <a href="/feed.xml">RSS</a>
             <Link href="/sitemap.xml">Sitemap</Link>
-            <Link href="/admin">Owner login</Link>
+            <Link href="/admin">{brandMark(profile.brand)} owner</Link>
           </span>
         </div>
       </div>

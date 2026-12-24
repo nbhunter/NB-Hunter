@@ -5,12 +5,13 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import ThemeToggle from "./theme-toggle";
 
+/* Work first. A portfolio reads as: the work, the lab, the writing, then me. */
 const LINKS = [
-  { href: "/about", label: "About", n: "01" },
-  { href: "/academics", label: "Academics", n: "02" },
-  { href: "/projects", label: "Projects", n: "03" },
-  { href: "/notes", label: "Writing", n: "04" },
-  { href: "/tools", label: "Tools", n: "05" },
+  { href: "/services", label: "Services", n: "01" },
+  { href: "/projects", label: "Work", n: "02" },
+  { href: "/tools", label: "Lab", n: "03" },
+  { href: "/notes", label: "Guides", n: "04" },
+  { href: "/resources", label: "Resources", n: "05" },
   { href: "/company", label: "Studio", n: "06" },
 ];
 
@@ -38,7 +39,7 @@ export default function SiteHeader({
       <div className="container masthead-inner">
         <Link href="/" className="brand" aria-label={`${brand} — home`}>
           <span className="brand-mark">{initials}</span>
-          <span>
+          <span className="brand-text">
             <span className="brand-name">{brand}</span>
             <span className="brand-sub">{subtitle}</span>
           </span>
@@ -57,7 +58,7 @@ export default function SiteHeader({
           </Link>
         </nav>
 
-        <div className="masthead-actions">
+        <div className="mast-tools">
           <Link href="/search" className="icon-btn" aria-label="Search">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round">
               <circle cx="11" cy="11" r="6.6" />
@@ -65,11 +66,8 @@ export default function SiteHeader({
             </svg>
           </Link>
           <ThemeToggle />
-          <Link href="/contact" className="btn btn-primary btn-sm btn-header">
-            Get in touch
-            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
-              <path d="M5 12h13M12 5l7 7-7 7" />
-            </svg>
+          <Link href="/contact" className="btn-header">
+            Available for work
           </Link>
           <button
             type="button"
@@ -94,11 +92,17 @@ export default function SiteHeader({
             {l.label} <span>{l.n}</span>
           </Link>
         ))}
+        <Link href="/about" data-active={isActive("/about")}>
+          About <span>07</span>
+        </Link>
+        <Link href="/academics" data-active={isActive("/academics")}>
+          Record <span>08</span>
+        </Link>
         <Link href="/cv" data-active={isActive("/cv")}>
-          Curriculum vitae <span>07</span>
+          CV <span>09</span>
         </Link>
         <Link href="/contact" data-active={isActive("/contact")}>
-          Contact <span>08</span>
+          Start a project <span>10</span>
         </Link>
         <div className="mobile-nav-actions">
           <Link href="/search" className="btn btn-ghost btn-sm">

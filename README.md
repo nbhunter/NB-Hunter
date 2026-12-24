@@ -98,11 +98,13 @@ sessions     লগইন সেশন (token + expiry)
 | কী বদলাবেন | কোথায় |
 | --- | --- |
 | নাম, ট্যাগলাইন, বায়ো, সোশ্যাল | `/admin/profile` |
-| রঙ, ফন্ট, স্পেসিং | `src/app/globals.css` — উপরের `:root` ভ্যারিয়েবলগুলো (`--paper`, `--ink`, `--accent`); সিস্টেমের ডকুমেন্টেশন `DESIGN.md` |
+| রঙ, ফন্ট, স্পেসিং | `src/app/globals.css` — `:root` ভ্যারিয়েবল (`--paper`, `--ink`, `--accent`, `--glass`, ওয়াশ); সিস্টেমের ডকুমেন্টেশন `DESIGN.md` |
 | ফন্ট বদলানো | `src/app/layout.tsx`-এ `fonts.css` import + CSS-এর `--font-*` ভ্যারিয়েবল (ফাইল: `public/fonts/`) |
 | ডিফল্ট থিম (লাইট/ডার্ক) | `src/app/layout.tsx`-এর `themeScript` |
 | নতুন কনটেন্ট টাইপ | `src/lib/collections.ts`-এ একটি অবজেক্ট যোগ করুন (টেবিল + ফিল্ড লিস্ট) → অ্যাডমিনে অটোমেটিক পেজ তৈরি হবে |
 | হোমপেজের সেকশন | `src/app/(site)/page.tsx` |
+| সার্ভিস ও দাম | `src/app/(site)/services/page.tsx` |
+| রিসোর্স | `src/app/(site)/resources/page.tsx` |
 | নেভিগেশন | `src/components/site-header.tsx` |
 | ডেমো ডেটা | `src/lib/seed.ts` (শুধু ফাঁকা ডেটাবেসে চলে) |
 | সাইটের URL | `.env`-এ `NEXT_PUBLIC_SITE_URL` |

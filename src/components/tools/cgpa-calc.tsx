@@ -106,7 +106,7 @@ export default function CgpaCalc() {
               ])
             }
           >
-            ＋ Add course
+            + Add course
           </button>
         </div>
 
